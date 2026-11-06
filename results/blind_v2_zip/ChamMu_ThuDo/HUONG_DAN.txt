@@ -1,0 +1,12 @@
+CHẤM MÙ ẢNH THỬ ĐỒ — HƯỚNG DẪN
+
+1. Giải nén cả thư mục ChamMu_ThuDo (giữ nguyên thư mục "img" bên cạnh file HTML).
+2. Mở file ChamMu_ThuDo.html bằng Chrome, Edge hoặc Firefox (bấm đúp). Không cần mạng, không cần cài gì.
+3. Mỗi mẫu có ảnh NGƯỜI, ảnh MÓN ĐỒ và 3–4 ảnh thử đồ A/B/C/D (do các model khác nhau tạo, xếp ngẫu nhiên).
+   Với từng ảnh A/B/C/D bấm:
+   - "Dùng được": ảnh đủ tốt để đăng lên web bán hàng.
+   - "Không": đổi mặt người, mặc sai món, sai màu/dáng rõ, hoặc vỡ hình.
+4. Kết quả tự lưu trong trình duyệt — có thể đóng và mở lại file để chấm tiếp (cùng trình duyệt, cùng máy).
+5. Chấm xong: nhập tên vào ô "Tên bạn", bấm "Xuất CSV" → file chamu_<tên>.csv được tải về. Gửi file đó lại cho người nhờ chấm.
+
+Có 150 mẫu (50 áo, 50 quần/chân váy, 50 đầm), khoảng 30–45 phút. Cảm ơn bạn!

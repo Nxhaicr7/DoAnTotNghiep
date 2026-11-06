@@ -1,0 +1,47 @@
+{
+  "model": "runs/siglip/smoke/merged",
+  "n": 2476,
+  "query_ms": 5.4,
+  "vram_query_gb": 0.72,
+  "vram_peak_gb": 0.9,
+  "q_short": {
+    "R@1": 11.7,
+    "R@5": 31.5,
+    "R@10": 43.7,
+    "median_rank": 14
+  },
+  "q_short_flat": {
+    "R@1": 5.7,
+    "R@5": 20.1,
+    "R@10": 30.8,
+    "median_rank": 25,
+    "n": 865
+  },
+  "q_short_first": {
+    "R@1": 15.0,
+    "R@5": 37.6,
+    "R@10": 50.6,
+    "median_rank": 10,
+    "n": 1611
+  },
+  "q_long": {
+    "R@1": 6.8,
+    "R@5": 19.7,
+    "R@10": 28.1,
+    "median_rank": 33
+  },
+  "q_long_flat": {
+    "R@1": 4.5,
+    "R@5": 13.2,
+    "R@10": 21.4,
+    "median_rank": 45,
+    "n": 865
+  },
+  "q_long_first": {
+    "R@1": 8.1,
+    "R@5": 23.2,
+    "R@10": 31.7,
+    "median_rank": 26,
+    "n": 1611
+  }
+}

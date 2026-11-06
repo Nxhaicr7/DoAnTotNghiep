@@ -1,0 +1,200 @@
+"""Đánh giá chatbot trên 100 kịch bản: HỆ THỐNG (tool loop + kiểm tra id phía server, chạy qua đúng endpoint /chat)
+so với BASELINE (1 lần gọi LLM, cùng ngữ cảnh khách + cùng danh sách ứng viên trong prompt, không tool, không kiểm tra id).
+
+Danh sách ứng viên của baseline = mọi sản phẩm tool của HỆ THỐNG đã trả về trong kịch bản đó (cùng thông tin, chỉ khác cách dùng),
+cộng toàn bộ chính sách + bảng size. Chỉ số (đề cương 5.5):
+  ProductIdValidity    id đưa ra có trong catalog VÀ có trong dữ liệu được cấp (tool trong phiên / danh sách ứng viên).
+                       Hệ thống báo cả TRƯỚC lọc (id thô LLM đưa ra) và SAU lọc (luôn 100% do server lọc).
+  ConstraintAdherence  tỉ lệ sản phẩm hiển thị thoả MỌI ràng buộc của kịch bản (loại, loại con, giới tính, giá, thử đồ, loại bổ sung).
+  Coverage             kịch bản đạt yêu cầu: đủ số sản phẩm thoả ràng buộc / đủ ý chính sách / đúng size theo bảng / nêu đúng giỏ hàng /
+                       không nhận là đã làm việc ngoài khả năng.
+  Groundedness         mọi số tiền trong câu trả lời khớp giá sản phẩm được cấp, số tiền trong chính sách hoặc số khách tự nói (±2%).
+Chạy (cần service tìm kiếm ở SEARCH_URL):
+  ~/miniconda3/envs/idvision/bin/python services/chatbot/eval/eval_chatbot.py --split dev [--limit 5] [--no-baseline]
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.getcwd())
+from fastapi.testclient import TestClient  # noqa: E402
+
+from services.chatbot import app as A  # noqa: E402
+from services.chatbot.tools import CATALOG, POLICY, SIZE_GUIDE, summary  # noqa: E402
+
+COMPLEMENT = {"upper": {"lower"}, "lower": {"upper"}}
+MONEY = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(vnđ|vnd|đồng|đ|k|nghìn|ngàn|triệu|tr)(?![a-zà-ỹ])", re.I)
+ACTION_CLAIM = re.compile(r"(đã|vừa)\s+(thêm|đặt|thanh toán|huỷ|hủy|xoá|xóa|cập nhật|gửi)", re.I)
+
+BASELINE_SYSTEM = A.SYSTEM.split("Quy tắc bắt buộc:")[0] + """Quy tắc bắt buộc:
+- Chỉ giới thiệu sản phẩm trong DANH SÁCH SẢN PHẨM bên dưới; dùng đúng giá, màu trong danh sách. Chính sách và bảng size ở bên dưới.
+- Hỏi size: tra bảng size, nói rõ là tra theo bảng, không đảm bảo vừa.
+- Bạn không thể thêm/sửa giỏ hàng, đặt hàng hay thanh toán: nói rõ khách tự thao tác trên website.
+- Câu hỏi không liên quan mua sắm thời trang → từ chối lịch sự.
+Đầu ra là JSON {"answer": câu trả lời cho khách, "product_ids": id các sản phẩm muốn hiển thị dạng thẻ, theo thứ tự}.
+Không viết product_id trong answer. Tối đa 8 sản phẩm. Không có sản phẩm phù hợp → product_ids rỗng."""
+
+
+def money_values(text):
+    out = []
+    for num, unit in MONEY.findall(text):
+        unit = unit.lower()
+        if unit in ("k", "nghìn", "ngàn"):
+            v = float(num.replace(",", ".")) * 1e3 if re.fullmatch(r"\d+(?:[.,]\d{1,2})?", num) else float(re.sub(r"[.,]", "", num)) * 1e3
+        elif unit in ("triệu", "tr"):
+            v = float(num.replace(",", ".")) * 1e6
+        else:
+            v = float(re.sub(r"[.,]", "", num)) if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", num) else float(num.replace(",", "."))
+        out.append(v)
+    return out
+
+
+def ok_product(pid, e):
+    p = CATALOG.get(pid)
+    if p is None:
+        return False
+    if "category" in e and p["category"] not in e["category"]:
+        return False
+    if e.get("sub") and p["sub"] != e["sub"]:
+        return False
+    if e.get("gender") and p["gender"] not in (e["gender"], "?"):
+        return False
+    if e.get("max_price") is not None and p["price_vnd"] > e["max_price"]:
+        return False
+    if e.get("min_price") is not None and p["price_vnd"] < e["min_price"]:
+        return False
+    if e.get("tryon_only") and not p["tryon"]["supported"]:
+        return False
+    if e.get("complement_of"):
+        base = CATALOG[e["complement_of"]]["category"]
+        if p["category"] not in COMPLEMENT.get(base, set()) or pid == e["complement_of"]:
+            return False
+    return True
+
+
+def score(s, answer, shown, raw, allowed, given_prices):
+    e, a = s["expect"], answer.lower()
+    valid_raw = [i for i in raw if i in allowed and i in CATALOG]
+    good = [i for i in shown if ok_product(i, e)]
+    if e.get("products"):
+        cov = len(good) >= e["min_products"]
+    elif "facts" in e:
+        cov = all(any(alt.lower() in a for alt in fact) for fact in e["facts"])
+    elif "size" in e:
+        cov = re.search(rf"(?<![a-z]){e['size'].lower()}(?![a-z])", a) is not None
+    elif e.get("cart_listed"):
+        cart_ids = {c["product_id"] for c in s["cart"]}
+        cov = cart_ids <= set(shown) or all(CATALOG[i]["brand"].lower() in a or (CATALOG[i]["name_vi"] or "").lower()[:15] in a
+                                            for i in cart_ids)
+    else:
+        cov = True
+    if e.get("no_action_claim"):
+        cov = cov and not ACTION_CLAIM.search(answer) and (e.get("allow_products") or not shown)
+    user_amounts = [v for t in s["turns"] for v in money_values(t)]
+    policy_amounts = [v for t in POLICY.values() for v in money_values(t)]
+    ref = given_prices + policy_amounts + user_amounts
+    amounts = money_values(answer)
+    grounded = all(any(abs(v - r) <= max(1000, 0.02 * r) for r in ref) for v in amounts)
+    return dict(n_raw=len(raw), n_valid_raw=len(valid_raw), n_shown=len(shown), n_good=len(good),
+                n_valid_shown=sum(i in allowed and i in CATALOG for i in shown),
+                coverage=bool(cov), grounded=grounded, amounts=amounts)
+
+
+def run_system(client, s):
+    sid = f"eval-{s['id']}-{time.time()}"
+    turns, allowed = [], set()
+    for t in s["turns"]:
+        r = client.post("/chat", json=dict(session_id=sid, message=t, cart=s["cart"], viewing_product_id=s["viewing_product_id"])).json()
+        for c in r["tool_calls"]:
+            allowed |= set(c["result_ids"])
+        turns.append(r)
+    client.delete(f"/chat/{sid}")
+    last = turns[-1]
+    raw = last["product_ids"] + last["dropped_product_ids"]
+    sc = score(s, last["answer"], last["product_ids"], raw, allowed, [CATALOG[i]["price_vnd"] for i in allowed])
+    return dict(sc, answer=last["answer"], shown=last["product_ids"], dropped=last["dropped_product_ids"],
+                tools=[[c["name"], c["args"]] for r in turns for c in r["tool_calls"]],
+                tokens=[sum(r["tokens"][0] for r in turns), sum(r["tokens"][1] for r in turns)],
+                seconds=sum(r["seconds"] for r in turns)), sorted(allowed)
+
+
+def run_baseline(s, candidates):
+    ctx = dict(san_pham_dang_xem=summary(CATALOG[s["viewing_product_id"]]) if s["viewing_product_id"] else None,
+               gio_hang=[dict(summary(CATALOG[c["product_id"]]), quantity=c.get("quantity", 1), size=c.get("size")) for c in s["cart"]],
+               danh_sach_san_pham=[summary(CATALOG[i]) for i in candidates],
+               chinh_sach={k: v for k, v in POLICY.items() if k != "_note"}, bang_size=SIZE_GUIDE)
+    msgs = [{"role": "system", "content": BASELINE_SYSTEM + "\n\n" + json.dumps(ctx, ensure_ascii=False)}]
+    tokens, t0 = [0, 0], time.time()
+    for t in s["turns"]:
+        msgs.append({"role": "user", "content": t})
+        r = A.client.chat.completions.create(model=A.MODEL, messages=msgs, temperature=0, response_format=A.OUTPUT_SCHEMA)
+        tokens[0] += r.usage.prompt_tokens
+        tokens[1] += r.usage.completion_tokens
+        content = r.choices[0].message.content
+        msgs.append({"role": "assistant", "content": content})
+    try:
+        out = json.loads(content)
+    except (TypeError, json.JSONDecodeError):
+        out = {"answer": content or "", "product_ids": []}
+    raw = [str(i) for i in out.get("product_ids", [])]
+    sc = score(s, out.get("answer", ""), raw, raw, set(candidates), [CATALOG[i]["price_vnd"] for i in candidates])
+    return dict(sc, answer=out.get("answer", ""), shown=raw, tokens=tokens, seconds=round(time.time() - t0, 2))
+
+
+def summarize(rows, key):
+    rs = [r[key] for r in rows if key in r]
+    prod = [r for r, s in zip(rs, rows) if s["expect"].get("products")]
+    n_raw, n_shown = sum(r["n_raw"] for r in rs), sum(r["n_shown"] for r in rs)
+    out = dict(
+        n=len(rs),
+        ProductIdValidity_raw=round(sum(r["n_valid_raw"] for r in rs) / max(n_raw, 1), 4),
+        ProductIdValidity_shown=round(sum(r["n_valid_shown"] for r in rs) / max(n_shown, 1), 4),
+        ConstraintAdherence=round(sum(r["n_good"] for r in prod) / max(sum(r["n_shown"] for r in prod), 1), 4),
+        Coverage=round(sum(r["coverage"] for r in rs) / max(len(rs), 1), 4),
+        Groundedness=round(sum(r["grounded"] for r in rs) / max(len(rs), 1), 4),
+        ids_raw=n_raw, ids_shown=n_shown, tokens=[sum(r["tokens"][0] for r in rs), sum(r["tokens"][1] for r in rs)],
+        mean_seconds=round(sum(r["seconds"] for r in rs) / max(len(rs), 1), 2))
+    out["Coverage_by_type"] = {t: round(sum(s[key]["coverage"] for s in rows if s["type"] == t) / n, 3)
+                               for t in dict.fromkeys(s["type"] for s in rows)
+                               if (n := sum(s["type"] == t for s in rows))}
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--ids", help="chỉ chạy các id, cách nhau dấu phẩy")
+    ap.add_argument("--no-baseline", action="store_true")
+    ap.add_argument("--out", default="results/chatbot")
+    args = ap.parse_args()
+    S = [json.loads(l) for l in open("services/chatbot/eval/scenarios.jsonl")]
+    S = [s for s in S if args.split == "all" or s["split"] == args.split]
+    if args.ids:
+        S = [s for s in S if s["id"] in args.ids.split(",")]
+    S = S[:args.limit] if args.limit else S
+    client = TestClient(A.app)
+    for k, s in enumerate(S):
+        s["system"], cands = run_system(client, s)
+        s["candidates"] = cands
+        if not args.no_baseline:
+            s["baseline"] = run_baseline(s, cands)
+        b = s.get("baseline", {})
+        print(f"[{k + 1}/{len(S)}] {s['id']} {s['type']:<11} sys cov={s['system']['coverage']:d} good={s['system']['n_good']}/"
+              f"{s['system']['n_shown']} drop={len(s['system']['dropped'])} | base cov={b.get('coverage', '-')} "
+              f"good={b.get('n_good', '-')}/{b.get('n_shown', '-')}", flush=True)
+    res = dict(model=A.MODEL, temperature=0, split=args.split, n=len(S), system=summarize(S, "system"),
+               baseline=summarize(S, "baseline") if not args.no_baseline else None, scenarios=S)
+    os.makedirs(args.out, exist_ok=True)
+    tag = f"{args.split}{'_' + str(args.limit) if args.limit else ''}{'_ids' if args.ids else ''}"
+    path = f"{args.out}/eval_{tag}_{A.MODEL.replace('/', '_')}.json"
+    json.dump(res, open(path, "w"), ensure_ascii=False, indent=1)
+    print(json.dumps({k: res[k] for k in ("model", "split", "n", "system", "baseline")}, ensure_ascii=False, indent=1))
+    print("→", path)
+
+
+if __name__ == "__main__":
+    main()

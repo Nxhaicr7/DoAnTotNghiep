@@ -1,0 +1,243 @@
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "upblock",
+  "batch": 1,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": null,
+  "trainable_params_M": 1288.0,
+  "unet_params_M": 2991.2,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 18.97,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 43.41,
+  "peak_vram_reserved_GB": 47.13,
+  "measured_steps": 20,
+  "sec_per_step_median": 0.873,
+  "sec_per_step_std": 0.094,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.873,
+  "steps_per_epoch": 11647,
+  "hours_per_epoch": 2.82,
+  "usd_per_epoch": 6.11,
+  "loss_first_last": [
+    0.0001,
+    0.0145
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "upblock",
+  "batch": 2,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": null,
+  "trainable_params_M": 1288.0,
+  "unet_params_M": 2991.2,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 18.97,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 43.65,
+  "peak_vram_reserved_GB": 53.18,
+  "measured_steps": 20,
+  "sec_per_step_median": 0.973,
+  "sec_per_step_std": 0.039,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.486,
+  "steps_per_epoch": 5824,
+  "hours_per_epoch": 1.57,
+  "usd_per_epoch": 3.41,
+  "loss_first_last": [
+    0.001,
+    0.0504
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "upblock",
+  "batch": 4,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": null,
+  "trainable_params_M": 1288.0,
+  "unet_params_M": 2991.2,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 18.97,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 46.25,
+  "peak_vram_reserved_GB": 54.6,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.491,
+  "sec_per_step_std": 0.02,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.373,
+  "steps_per_epoch": 2912,
+  "hours_per_epoch": 1.21,
+  "usd_per_epoch": 2.61,
+  "loss_first_last": [
+    0.0205,
+    0.037
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "lora",
+  "batch": 1,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": 8,
+  "trainable_params_M": 11.6,
+  "unet_params_M": 3002.9,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 19.01,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 22.73,
+  "peak_vram_reserved_GB": 24.2,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.156,
+  "sec_per_step_std": 0.044,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 1.156,
+  "steps_per_epoch": 11647,
+  "hours_per_epoch": 3.74,
+  "usd_per_epoch": 8.09,
+  "loss_first_last": [
+    0.118,
+    0.0994
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "lora",
+  "batch": 2,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": 8,
+  "trainable_params_M": 11.6,
+  "unet_params_M": 3002.9,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 19.01,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 26.16,
+  "peak_vram_reserved_GB": 28.59,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.13,
+  "sec_per_step_std": 0.075,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.565,
+  "steps_per_epoch": 5824,
+  "hours_per_epoch": 1.83,
+  "usd_per_epoch": 3.96,
+  "loss_first_last": [
+    0.0239,
+    0.0601
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "lora",
+  "batch": 4,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": 8,
+  "trainable_params_M": 11.6,
+  "unet_params_M": 3002.9,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 19.01,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 33.01,
+  "peak_vram_reserved_GB": 37.24,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.583,
+  "sec_per_step_std": 0.025,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.396,
+  "steps_per_epoch": 2912,
+  "hours_per_epoch": 1.28,
+  "usd_per_epoch": 2.77,
+  "loss_first_last": [
+    0.0322,
+    0.0039
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "full",
+  "batch": 1,
+  "optim": "adamw8bit",
+  "grad_ckpt": true,
+  "lora_rank": null,
+  "trainable_params_M": 2991.2,
+  "unet_params_M": 2991.2,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 18.97,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 38.88,
+  "peak_vram_reserved_GB": 40.71,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.109,
+  "sec_per_step_std": 0.104,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 1.109,
+  "steps_per_epoch": 11647,
+  "hours_per_epoch": 3.59,
+  "usd_per_epoch": 7.76,
+  "loss_first_last": [
+    0.0758,
+    0.1414
+  ]
+}
+  warnings.warn(
+Some weights of the model checkpoint were not used when initializing UNet2DConditionModel: 
+ ['add_embedding.linear_1.bias, add_embedding.linear_1.weight, add_embedding.linear_2.bias, add_embedding.linear_2.weight']
+The config attributes {'decay': 0.9999, 'inv_gamma': 1.0, 'min_decay': 0.0, 'optimization_step': 37000, 'power': 0.6666666666666666, 'update_after_step': 0, 'use_ema_warmup': False} were passed to UNet2DConditionModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+{
+  "mode": "full",
+  "batch": 2,
+  "optim": "adamw8bit",
+  "grad_ckpt": true,
+  "lora_rank": null,
+  "trainable_params_M": 2991.2,
+  "unet_params_M": 2991.2,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 18.97,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 42.06,
+  "peak_vram_reserved_GB": 44.75,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.17,
+  "sec_per_step_std": 0.1,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.585,
+  "steps_per_epoch": 5824,
+  "hours_per_epoch": 1.89,
+  "usd_per_epoch": 4.1,
+  "loss_first_last": [
+    0.0168,
+    0.0351
+  ]
+}
+Using Python 3.10.21 environment at: /workspace/venv
+Xong. Kết quả: /workspace/results/decision_gate
+GATE_EXIT=0

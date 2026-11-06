@@ -1,0 +1,52 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  29%|██▊       | 226/792 [00:00<00:00, 2257.13it/s]Loading weights:  70%|███████   | 558/792 [00:00<00:00, 2859.36it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 2130.87it/s]
+{
+  "model": "google/siglip2-large-patch16-256",
+  "n": 2476,
+  "query_ms": 9.4,
+  "vram_query_gb": 1.65,
+  "vram_peak_gb": 1.78,
+  "q_short": {
+    "R@1": 9.7,
+    "R@5": 23.1,
+    "R@10": 33.4,
+    "median_rank": 26
+  },
+  "q_short_flat": {
+    "R@1": 5.7,
+    "R@5": 14.0,
+    "R@10": 22.4,
+    "median_rank": 42,
+    "n": 865
+  },
+  "q_short_first": {
+    "R@1": 11.9,
+    "R@5": 28.1,
+    "R@10": 39.3,
+    "median_rank": 18,
+    "n": 1611
+  },
+  "q_long": {
+    "R@1": 8.2,
+    "R@5": 20.2,
+    "R@10": 28.6,
+    "median_rank": 35
+  },
+  "q_long_flat": {
+    "R@1": 4.0,
+    "R@5": 12.4,
+    "R@10": 19.3,
+    "median_rank": 51,
+    "n": 865
+  },
+  "q_long_first": {
+    "R@1": 10.4,
+    "R@5": 24.5,
+    "R@10": 33.5,
+    "median_rank": 28,
+    "n": 1611
+  }
+}

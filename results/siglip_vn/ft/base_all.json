@@ -1,0 +1,47 @@
+{
+  "model": "runs/siglip/base_all/merged",
+  "n": 2476,
+  "query_ms": 5.1,
+  "vram_query_gb": 0.72,
+  "vram_peak_gb": 0.9,
+  "q_short": {
+    "R@1": 13.9,
+    "R@5": 34.1,
+    "R@10": 45.4,
+    "median_rank": 13
+  },
+  "q_short_flat": {
+    "R@1": 7.7,
+    "R@5": 25.7,
+    "R@10": 35.5,
+    "median_rank": 22,
+    "n": 865
+  },
+  "q_short_first": {
+    "R@1": 17.1,
+    "R@5": 38.7,
+    "R@10": 50.8,
+    "median_rank": 10,
+    "n": 1611
+  },
+  "q_long": {
+    "R@1": 8.4,
+    "R@5": 25.7,
+    "R@10": 36.3,
+    "median_rank": 20
+  },
+  "q_long_flat": {
+    "R@1": 4.5,
+    "R@5": 19.3,
+    "R@10": 26.9,
+    "median_rank": 32,
+    "n": 865
+  },
+  "q_long_first": {
+    "R@1": 10.4,
+    "R@5": 29.1,
+    "R@10": 41.3,
+    "median_rank": 17,
+    "n": 1611
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "google/siglip2-base-patch16-256",
+  "split": "test",
+  "n": 839,
+  "text_to_image": {
+    "R@1": 35.28,
+    "R@5": 65.79,
+    "R@10": 76.76,
+    "median_rank": 3
+  },
+  "image_to_text": {
+    "R@1": 33.85,
+    "R@5": 61.03,
+    "R@10": 73.9,
+    "median_rank": 3
+  }
+}

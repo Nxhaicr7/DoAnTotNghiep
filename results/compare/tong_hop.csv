@@ -1,0 +1,22 @@
+﻿phan,model,loai,ssim,lpips,fid,n,win_rate_pct,ok,total,sec_median_parallel
+A_dresscode,IDM-VTON,Áo,0.9313,0.0488,28.562,100,,,,
+A_dresscode,IDM-VTON,Quần/chân váy,0.9113,0.0589,27.659,100,,,,
+A_dresscode,IDM-VTON,Đầm,0.8806,0.0901,34.061,100,,,,
+A_dresscode,CatVTON-mix,Áo,0.9215,0.064,35.548,100,,,,
+A_dresscode,CatVTON-mix,Quần/chân váy,0.8977,0.0832,35.811,100,,,,
+A_dresscode,CatVTON-mix,Đầm,0.8597,0.1272,42.78,100,,,,
+A_dresscode,FastFit-SR,Áo,0.9326,0.0623,32.464,100,,,,
+A_dresscode,FastFit-SR,Quần/chân váy,0.9203,0.0713,30.353,100,,,,
+A_dresscode,FastFit-SR,Đầm,0.8578,0.1283,39.316,100,,,,
+A_win_rate,IDM-VTON tốt hơn CatVTON-mix,Áo,,,,100,97,,,
+A_win_rate,IDM-VTON tốt hơn CatVTON-mix,Quần/chân váy,,,,100,98,,,
+A_win_rate,IDM-VTON tốt hơn CatVTON-mix,Đầm,,,,100,96,,,
+A_win_rate,IDM-VTON tốt hơn FastFit-SR,Áo,,,,100,82,,,
+A_win_rate,IDM-VTON tốt hơn FastFit-SR,Quần/chân váy,,,,100,77,,,
+A_win_rate,IDM-VTON tốt hơn FastFit-SR,Đầm,,,,100,93,,,
+A_win_rate,CatVTON-mix tốt hơn FastFit-SR,Áo,,,,100,49,,,
+A_win_rate,CatVTON-mix tốt hơn FastFit-SR,Quần/chân váy,,,,100,28,,,
+A_win_rate,CatVTON-mix tốt hơn FastFit-SR,Đầm,,,,100,61,,,
+B_wild,IDM-VTON,,,,,,,150,150,24.2
+B_wild,CatVTON-mix,,,,,,,150,150,18.3
+B_wild,FastFit-SR,,,,,,,150,150,19

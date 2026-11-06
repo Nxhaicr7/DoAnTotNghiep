@@ -1,0 +1,100 @@
+{"name": "tstars_s0_g0_19.jpg", "category": "lower", "desc": "Wide-Leg Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "knee"], "mask_s": 0.501, "gen_s": 6.332, "total_s": 6.881}
+{"name": "tstars_s0_g0_40.jpg", "category": "lower", "desc": "Wide-Leg Pants Pants", "kind": "skirt", "hem": "midi", "siglip_guess": ["skirt", "midi"], "mask_s": 0.49, "gen_s": 6.294, "total_s": 6.837}
+{"name": "tstars_s0_g0_62.jpg", "category": "lower", "desc": "Pajama Pants Pants", "kind": "skirt", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 0.488, "gen_s": 6.348, "total_s": 6.884}
+{"name": "tstars_s0_g0_88.jpg", "category": "lower", "desc": "Skinny Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.505, "gen_s": 6.421, "total_s": 6.975}
+{"name": "tstars_s0_g2_2.jpg", "category": "lower", "desc": "Sport Pants Pants", "kind": "skirt", "hem": "knee", "siglip_guess": ["pants", "maxi"], "mask_s": 0.508, "gen_s": 6.366, "total_s": 6.925}
+{"name": "tstars_s0_g2_90.jpg", "category": "lower", "desc": "School Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.497, "gen_s": 6.305, "total_s": 6.852}
+{"name": "tstars_s0_g2_91.jpg", "category": "lower", "desc": "Wide-Leg Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.473, "gen_s": 6.351, "total_s": 6.853}
+{"name": "tstars_s1_g0_38.jpg", "category": "lower", "desc": "Yoga Trousers Pants", "kind": "pants", "hem": "mini", "siglip_guess": ["pants", "maxi"], "mask_s": 0.493, "gen_s": 6.297, "total_s": 6.841}
+{"name": "tstars_s1_g0_62.jpg", "category": "lower", "desc": "Casual Shorts Pants", "kind": "skirt", "hem": "knee", "siglip_guess": ["pants", "mini"], "mask_s": 0.509, "gen_s": 6.343, "total_s": 6.904}
+{"name": "tstars_s1_g1_9.jpg", "category": "lower", "desc": "Wide-Leg Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.523, "gen_s": 6.382, "total_s": 6.964}
+{"name": "tstars_s1_g3_55.jpg", "category": "lower", "desc": "Straight Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.533, "gen_s": 7.12, "total_s": 7.708}
+{"name": "tstars_s2_g0_61.jpg", "category": "lower", "desc": "Casual Shorts Pants", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "knee"], "mask_s": 0.716, "gen_s": 9.767, "total_s": 10.529}
+{"name": "tstars_s2_g1_10.jpg", "category": "lower", "desc": "Jeans Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.694, "gen_s": 9.85, "total_s": 10.594}
+{"name": "tstars_s2_g2_0.jpg", "category": "lower", "desc": "Kids' Denim Shorts Pants", "kind": "skirt", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 0.881, "gen_s": 7.236, "total_s": 8.16}
+{"name": "tstars_s2_g2_88.jpg", "category": "lower", "desc": "Pajama Pants Pants", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "maxi"], "mask_s": 0.486, "gen_s": 6.185, "total_s": 6.716}
+{"name": "tstars_s2_g2_90.jpg", "category": "lower", "desc": "Cycling Shorts Pants", "kind": "pants", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 0.49, "gen_s": 6.32, "total_s": 6.856}
+{"name": "tstars_s2_g3_2.jpg", "category": "lower", "desc": "Wide-Leg Pants Pants", "kind": "skirt", "hem": "midi", "siglip_guess": ["skirt", "midi"], "mask_s": 0.462, "gen_s": 6.606, "total_s": 7.113}
+{"name": "tstars_s3_g0_19.jpg", "category": "lower", "desc": "Straight Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.507, "gen_s": 9.721, "total_s": 10.272}
+{"name": "tstars_s3_g0_63.jpg", "category": "lower", "desc": "Yoga Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.9, "gen_s": 10.24, "total_s": 11.19}
+{"name": "tstars_s3_g3_51.jpg", "category": "lower", "desc": "Balloon Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.994, "gen_s": 10.616, "total_s": 11.657}
+{"name": "tstars_s4_g1_9.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "maxi"], "mask_s": 0.94, "gen_s": 10.618, "total_s": 11.606}
+{"name": "tstars_s4_g1_10.jpg", "category": "lower", "desc": "Cigarette Pants Pants", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.887, "gen_s": 10.575, "total_s": 11.514}
+{"name": "tstars_s4_g2_1.jpg", "category": "lower", "desc": "Pleated Skirt Skirt", "kind": "pants", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 1.043, "gen_s": 10.511, "total_s": 11.609}
+{"name": "tstars_s3_g2_89.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "midi", "siglip_guess": ["skirt", "midi"], "mask_s": 0.857, "gen_s": 10.181, "total_s": 11.085}
+{"name": "tstars_s3_g1_9.jpg", "category": "lower", "desc": "Leather Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.508, "gen_s": 6.533, "total_s": 7.086}
+{"name": "tstars_s3_g3_54.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "knee"], "mask_s": 0.473, "gen_s": 6.508, "total_s": 7.025}
+{"name": "tstars_s2_g0_19.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.484, "gen_s": 6.514, "total_s": 7.046}
+{"name": "tstars_s0_g2_4.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.489, "gen_s": 6.462, "total_s": 6.993}
+{"name": "tstars_s4_g0_37.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.498, "gen_s": 6.522, "total_s": 7.073}
+{"name": "tstars_s0_g0_39.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "midi", "siglip_guess": ["skirt", "knee"], "mask_s": 0.566, "gen_s": 7.479, "total_s": 8.088}
+{"name": "tstars_s0_g3_38.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.482, "gen_s": 6.521, "total_s": 7.049}
+{"name": "tstars_s3_g0_36.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.497, "gen_s": 6.503, "total_s": 7.042}
+{"name": "tstars_s4_g3_2.jpg", "category": "lower", "desc": "Plus Midi Skirt", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "maxi"], "mask_s": 0.49, "gen_s": 6.533, "total_s": 7.066}
+{"name": "tstars_s0_g0_20.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "midi", "siglip_guess": ["skirt", "knee"], "mask_s": 0.501, "gen_s": 6.519, "total_s": 7.065}
+{"name": "tstars_s4_g2_87.jpg", "category": "lower", "desc": "Midi Skirt Skirt", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "maxi"], "mask_s": 0.494, "gen_s": 6.478, "total_s": 7.017}
+{"name": "tstars_s3_g0_73.jpg", "category": "dress", "desc": "Kids' Formal Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.501, "gen_s": 6.49, "total_s": 7.038}
+{"name": "tstars_s2_g0_50.jpg", "category": "dress", "desc": "Polka-Dot Dress Dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.493, "gen_s": 6.472, "total_s": 7.008}
+{"name": "tstars_s1_g1_90.jpg", "category": "dress", "desc": "Low-Waist Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.468, "gen_s": 6.462, "total_s": 6.971}
+{"name": "tstars_s4_g3_5.jpg", "category": "dress", "desc": "Slip Dress Dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.476, "gen_s": 7.014, "total_s": 7.533}
+{"name": "tstars_s2_g0_48.jpg", "category": "dress", "desc": "Bodycon Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.561, "gen_s": 7.395, "total_s": 7.996}
+{"name": "tstars_s4_g2_39.jpg", "category": "dress", "desc": "Print Dress Dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.52, "gen_s": 7.367, "total_s": 7.93}
+{"name": "tstars_s0_g1_1.jpg", "category": "dress", "desc": "Knit Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.528, "gen_s": 7.479, "total_s": 8.059}
+{"name": "tstars_s1_g0_51.jpg", "category": "dress", "desc": "Nightgown Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.543, "gen_s": 7.498, "total_s": 8.086}
+{"name": "tstars_s3_g2_41.jpg", "category": "dress", "desc": "Lace Dress Dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.507, "gen_s": 7.013, "total_s": 7.563}
+{"name": "tstars_s1_g1_25.jpg", "category": "dress", "desc": "Sleeveless Dress Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.511, "gen_s": 7.012, "total_s": 7.563}
+{"name": "tstars_s1_g1_89.jpg", "category": "dress", "desc": "Qipao Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.507, "gen_s": 7.012, "total_s": 7.56}
+{"name": "tstars_s0_g3_29.jpg", "category": "dress", "desc": "Nightgown Dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.524, "gen_s": 7.005, "total_s": 7.574}
+{"name": "tstars_s3_g2_23.jpg", "category": "dress", "desc": "Sleeveless Dress Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.508, "gen_s": 7.014, "total_s": 7.569}
+{"name": "tstars_s3_g0_11.jpg", "category": "dress", "desc": "Slip Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.573, "gen_s": 7.014, "total_s": 7.634}
+{"name": "tstars_s0_g1_88.jpg", "category": "dress", "desc": "Lace Nightgown Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.502, "gen_s": 6.997, "total_s": 7.543}
+{"name": "tstars_s0_g1_25.jpg", "category": "dress", "desc": "Chinese Dress Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.521, "gen_s": 7.182, "total_s": 7.75}
+{"name": "tstars_s2_g0_27.jpg", "category": "dress", "desc": "Kids' Formal Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.501, "gen_s": 7.087, "total_s": 7.634}
+{"name": "tstars_s3_g1_3.jpg", "category": "dress", "desc": "Knit Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "knee"], "mask_s": 0.502, "gen_s": 7.064, "total_s": 7.609}
+{"name": "tstars_s3_g0_72.jpg", "category": "dress", "desc": "Lace Dress Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.535, "gen_s": 7.144, "total_s": 7.728}
+{"name": "tstars_s0_g2_25.jpg", "category": "dress", "desc": "Ultra-Short Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.512, "gen_s": 6.928, "total_s": 7.487}
+{"name": "tstars_s2_g0_12.jpg", "category": "dress", "desc": "Nightgown Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.494, "gen_s": 6.912, "total_s": 7.451}
+{"name": "tstars_s3_g2_25.jpg", "category": "dress", "desc": "Colorblock Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.498, "gen_s": 6.933, "total_s": 7.477}
+{"name": "tstars_s1_g3_30.jpg", "category": "dress", "desc": "Qipao Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.516, "gen_s": 6.95, "total_s": 7.511}
+{"name": "tstars_s0_g2_42.jpg", "category": "dress", "desc": "Slip Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "knee"], "mask_s": 0.532, "gen_s": 6.939, "total_s": 7.518}
+{"name": "tstars_s3_g2_24.jpg", "category": "dress", "desc": "House Robe Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.534, "gen_s": 6.971, "total_s": 7.55}
+{"name": "tstars_s4_g3_29.jpg", "category": "dress", "desc": "Sequin Dress Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.507, "gen_s": 6.938, "total_s": 7.493}
+{"name": "tstars_s3_g1_90.jpg", "category": "dress", "desc": "Plus Dress Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "midi"], "mask_s": 0.513, "gen_s": 6.927, "total_s": 7.486}
+{"name": "tstars_s1_g1_1.jpg", "category": "dress", "desc": "Embroid. Dress Dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.509, "gen_s": 6.987, "total_s": 7.542}
+{"name": "tstars_s4_g0_24.jpg", "category": "dress", "desc": "Hanfu Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.506, "gen_s": 7.099, "total_s": 7.648}
+{"name": "tstars_s4_g1_1.jpg", "category": "dress", "desc": "Print Dress Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "maxi"], "mask_s": 0.565, "gen_s": 7.127, "total_s": 7.744}
+{"name": "tstars_s3_g3_30.jpg", "category": "dress", "desc": "Print Dress Dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.559, "gen_s": 6.975, "total_s": 7.579}
+{"name": "tstars_s1_g3_29.jpg", "category": "dress", "desc": "Print Dress Dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "knee"], "mask_s": 0.537, "gen_s": 7.243, "total_s": 7.828}
+{"name": "tstars_s3_g0_10.jpg", "category": "dress", "desc": "A-Line Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.532, "gen_s": 7.255, "total_s": 7.833}
+{"name": "tstars_s4_g1_90.jpg", "category": "dress", "desc": "Fashion Set Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "midi"], "mask_s": 0.545, "gen_s": 7.229, "total_s": 7.821}
+{"name": "tstars_s4_g0_11.jpg", "category": "dress", "desc": "Print Dress Dress", "kind": "dress", "hem": "mini", "siglip_guess": ["dress", "mini"], "mask_s": 0.518, "gen_s": 7.249, "total_s": 7.809}
+{"name": "vtonqa_415_lower_l9.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "maxi"], "mask_s": 0.525, "gen_s": 6.62, "total_s": 7.167}
+{"name": "vtonqa_556_lower_shorts10.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 0.468, "gen_s": 6.693, "total_s": 7.183}
+{"name": "vtonqa_84_lower_shorts4.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 0.469, "gen_s": 6.146, "total_s": 6.676}
+{"name": "vtonqa_39_lower_shorts6.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "knee", "siglip_guess": ["pants", "knee"], "mask_s": 0.456, "gen_s": 6.155, "total_s": 6.642}
+{"name": "vtonqa_407_lower_l4.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "midi"], "mask_s": 0.45, "gen_s": 6.154, "total_s": 6.624}
+{"name": "vtonqa_407_lower_l8.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "maxi", "siglip_guess": ["skirt", "knee"], "mask_s": 0.444, "gen_s": 6.192, "total_s": 6.658}
+{"name": "vtonqa_560_lower_tr10.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.436, "gen_s": 6.193, "total_s": 6.651}
+{"name": "vtonqa_11_lower_skirts4.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.475, "gen_s": 6.158, "total_s": 6.715}
+{"name": "vtonqa_557_lower_shorts10.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "mini", "siglip_guess": ["pants", "mini"], "mask_s": 0.452, "gen_s": 6.154, "total_s": 6.628}
+{"name": "vtonqa_85_lower_tr6.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.466, "gen_s": 6.158, "total_s": 6.686}
+{"name": "vtonqa_561_lower_tr10.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "maxi", "siglip_guess": ["pants", "maxi"], "mask_s": 0.434, "gen_s": 6.162, "total_s": 6.617}
+{"name": "vtonqa_58_lower_shorts2.jpg", "category": "lower", "desc": "bottoms", "kind": "pants", "hem": "knee", "siglip_guess": ["pants", "mini"], "mask_s": 0.441, "gen_s": 6.141, "total_s": 6.603}
+{"name": "vtonqa_411_lower_skirts6.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "mini", "siglip_guess": ["skirt", "mini"], "mask_s": 0.46, "gen_s": 6.184, "total_s": 6.663}
+{"name": "vtonqa_408_lower_l7.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "midi", "siglip_guess": ["skirt", "knee"], "mask_s": 0.447, "gen_s": 6.173, "total_s": 6.641}
+{"name": "vtonqa_408_lower_skirts3.jpg", "category": "lower", "desc": "bottoms", "kind": "skirt", "hem": "knee", "siglip_guess": ["skirt", "mini"], "mask_s": 0.482, "gen_s": 6.154, "total_s": 6.657}
+{"name": "vtonqa_195_whole_d6.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "knee"], "mask_s": 0.459, "gen_s": 6.15, "total_s": 6.63}
+{"name": "vtonqa_401_whole_d7.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.435, "gen_s": 6.165, "total_s": 6.62}
+{"name": "vtonqa_401_whole_d8.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "mini"], "mask_s": 0.433, "gen_s": 6.137, "total_s": 6.591}
+{"name": "vtonqa_40_whole_d5.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "knee"], "mask_s": 0.439, "gen_s": 6.117, "total_s": 6.592}
+{"name": "vtonqa_507_whole_d10.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.434, "gen_s": 6.169, "total_s": 6.623}
+{"name": "vtonqa_40_whole_d9.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.45, "gen_s": 6.157, "total_s": 6.641}
+{"name": "vtonqa_247_whole_d3.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.446, "gen_s": 6.149, "total_s": 6.616}
+{"name": "vtonqa_40_whole_d4.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "knee"], "mask_s": 0.439, "gen_s": 6.156, "total_s": 6.626}
+{"name": "vtonqa_182_whole_d9.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.46, "gen_s": 6.162, "total_s": 6.643}
+{"name": "vtonqa_401_whole_d2.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "knee"], "mask_s": 0.435, "gen_s": 6.152, "total_s": 6.608}
+{"name": "vtonqa_40_whole_d7.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.464, "gen_s": 6.159, "total_s": 6.654}
+{"name": "vtonqa_234_whole_d8.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "knee", "siglip_guess": ["dress", "mini"], "mask_s": 0.437, "gen_s": 6.156, "total_s": 6.639}
+{"name": "vtonqa_401_whole_d9.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.446, "gen_s": 6.178, "total_s": 6.645}
+{"name": "vtonqa_192_whole_d9.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "maxi", "siglip_guess": ["dress", "midi"], "mask_s": 0.452, "gen_s": 6.159, "total_s": 6.631}
+{"name": "vtonqa_402_whole_d3.jpg", "category": "dress", "desc": "dress", "kind": "dress", "hem": "midi", "siglip_guess": ["dress", "midi"], "mask_s": 0.435, "gen_s": 6.16, "total_s": 6.617}

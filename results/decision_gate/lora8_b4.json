@@ -1,0 +1,26 @@
+{
+  "mode": "lora",
+  "batch": 4,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": 8,
+  "trainable_params_M": 11.6,
+  "unet_params_M": 3002.9,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 19.01,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 33.01,
+  "peak_vram_reserved_GB": 37.24,
+  "measured_steps": 20,
+  "sec_per_step_median": 1.583,
+  "sec_per_step_std": 0.025,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.396,
+  "steps_per_epoch": 2912,
+  "hours_per_epoch": 1.28,
+  "usd_per_epoch": 2.77,
+  "loss_first_last": [
+    0.0322,
+    0.0039
+  ]
+}

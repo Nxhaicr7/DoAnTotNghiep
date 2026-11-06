@@ -1,0 +1,26 @@
+{
+  "mode": "upblock",
+  "batch": 1,
+  "optim": "adamw",
+  "grad_ckpt": true,
+  "lora_rank": null,
+  "trainable_params_M": 1288.0,
+  "unet_params_M": 2991.2,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "vram_after_load_GB": 18.97,
+  "params_with_grad_fraction": 1.0,
+  "peak_vram_allocated_GB": 43.41,
+  "peak_vram_reserved_GB": 47.13,
+  "measured_steps": 20,
+  "sec_per_step_median": 0.873,
+  "sec_per_step_std": 0.094,
+  "data_wait_sec_median": 0.0,
+  "sec_per_sample": 0.873,
+  "steps_per_epoch": 11647,
+  "hours_per_epoch": 2.82,
+  "usd_per_epoch": 6.11,
+  "loss_first_last": [
+    0.0001,
+    0.0145
+  ]
+}

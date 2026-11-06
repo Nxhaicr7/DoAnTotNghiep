@@ -1,0 +1,33 @@
+{
+  "_note": "Bảng size chung DEMO của web (sản phẩm shop Hàn không có bảng size riêng trong dữ liệu crawl). Chỉ tra bảng, KHÔNG dự đoán độ vừa vặn.",
+  "upper": {
+    "M": [
+      {"size": "S", "height_cm": [160, 165], "weight_kg": [50, 58], "chest_cm": [86, 90]},
+      {"size": "M", "height_cm": [165, 170], "weight_kg": [58, 65], "chest_cm": [90, 94]},
+      {"size": "L", "height_cm": [170, 175], "weight_kg": [65, 72], "chest_cm": [94, 98]},
+      {"size": "XL", "height_cm": [175, 180], "weight_kg": [72, 80], "chest_cm": [98, 104]},
+      {"size": "XXL", "height_cm": [180, 186], "weight_kg": [80, 90], "chest_cm": [104, 110]}
+    ],
+    "F": [
+      {"size": "S", "height_cm": [148, 155], "weight_kg": [40, 46], "chest_cm": [78, 82]},
+      {"size": "M", "height_cm": [155, 160], "weight_kg": [46, 52], "chest_cm": [82, 86]},
+      {"size": "L", "height_cm": [160, 165], "weight_kg": [52, 58], "chest_cm": [86, 90]},
+      {"size": "XL", "height_cm": [165, 172], "weight_kg": [58, 65], "chest_cm": [90, 96]}
+    ]
+  },
+  "lower": {
+    "M": [
+      {"size": "S", "height_cm": [160, 165], "weight_kg": [50, 58], "waist_cm": [70, 74]},
+      {"size": "M", "height_cm": [165, 170], "weight_kg": [58, 65], "waist_cm": [74, 78]},
+      {"size": "L", "height_cm": [170, 175], "weight_kg": [65, 72], "waist_cm": [78, 82]},
+      {"size": "XL", "height_cm": [175, 180], "weight_kg": [72, 80], "waist_cm": [82, 88]},
+      {"size": "XXL", "height_cm": [180, 186], "weight_kg": [80, 90], "waist_cm": [88, 94]}
+    ],
+    "F": [
+      {"size": "S", "height_cm": [148, 155], "weight_kg": [40, 46], "waist_cm": [62, 66]},
+      {"size": "M", "height_cm": [155, 160], "weight_kg": [46, 52], "waist_cm": [66, 70]},
+      {"size": "L", "height_cm": [160, 165], "weight_kg": [52, 58], "waist_cm": [70, 74]},
+      {"size": "XL", "height_cm": [165, 172], "weight_kg": [58, 65], "waist_cm": [74, 80]}
+    ]
+  }
+}

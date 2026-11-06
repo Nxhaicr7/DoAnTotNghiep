@@ -1,0 +1,36 @@
+# Bí mật
+.env
+
+# Dataset + ảnh crawl (hàng chục GB — giữ ở máy local)
+Asia_shops/
+VN_shops/
+DressCode/
+DeepFashion2/
+Glance/
+ViViD/
+HM_caption/
+zalando-hd-resized/
+eval_sets/
+compare_data/
+densepose_/
+articles.csv.zip
+
+# Checkpoint, vector, dữ liệu train (giữ riêng file sản phẩm của web)
+runs/
+train_data/*
+!train_data/products.jsonl
+
+# Kết quả: chỉ giữ số liệu dạng chữ, bỏ ảnh + zip
+results/**
+!results/**/
+!results/**/*.json
+!results/**/*.jsonl
+!results/**/*.csv
+!results/**/*.md
+!results/**/*.txt
+!results/**/*.log
+
+# Python / node
+__pycache__/
+*.pyc
+node_modules/

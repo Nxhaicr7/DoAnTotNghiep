@@ -1,0 +1,9 @@
+{
+  "n_images": 10,
+  "eval_size": "384x512",
+  "ssim_mean": 0.8727,
+  "lpips_mean": 0.0856,
+  "peak_vram_mib": 33401,
+  "load_and_first_batch_s": 39.2,
+  "sec_per_image": 3.68
+}

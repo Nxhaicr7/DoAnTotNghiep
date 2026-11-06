@@ -1,0 +1,47 @@
+{
+  "model": "runs/siglip/so400m_hm_en/merged",
+  "n": 2476,
+  "query_ms": 11.0,
+  "vram_query_gb": 2.15,
+  "vram_peak_gb": 2.78,
+  "q_short": {
+    "R@1": 12.1,
+    "R@5": 30.2,
+    "R@10": 41.2,
+    "median_rank": 17
+  },
+  "q_short_flat": {
+    "R@1": 5.2,
+    "R@5": 16.3,
+    "R@10": 26.7,
+    "median_rank": 36,
+    "n": 865
+  },
+  "q_short_first": {
+    "R@1": 15.8,
+    "R@5": 37.6,
+    "R@10": 49.0,
+    "median_rank": 11,
+    "n": 1611
+  },
+  "q_long": {
+    "R@1": 12.4,
+    "R@5": 29.6,
+    "R@10": 40.3,
+    "median_rank": 19
+  },
+  "q_long_flat": {
+    "R@1": 5.2,
+    "R@5": 17.0,
+    "R@10": 25.4,
+    "median_rank": 34,
+    "n": 865
+  },
+  "q_long_first": {
+    "R@1": 16.3,
+    "R@5": 36.4,
+    "R@10": 48.3,
+    "median_rank": 12,
+    "n": 1611
+  }
+}

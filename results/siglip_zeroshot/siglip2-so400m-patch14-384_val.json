@@ -1,0 +1,17 @@
+{
+  "model": "google/siglip2-so400m-patch14-384",
+  "split": "val",
+  "n": 863,
+  "text_to_image": {
+    "R@1": 35.34,
+    "R@5": 65.82,
+    "R@10": 77.98,
+    "median_rank": 3
+  },
+  "image_to_text": {
+    "R@1": 39.51,
+    "R@5": 71.03,
+    "R@10": 80.88,
+    "median_rank": 2
+  }
+}

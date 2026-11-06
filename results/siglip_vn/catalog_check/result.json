@@ -1,0 +1,106 @@
+{
+  "look_queries": [
+    "quần ống rộng nữ màu be",
+    "áo sơ mi nam kẻ sọc",
+    "áo len cổ lọ màu đen",
+    "chân váy xếp ly màu trắng",
+    "áo khoác da nam màu nâu",
+    "quần jean ống suông xanh nhạt",
+    "áo thun trơn màu xanh navy",
+    "đầm hoa nhí",
+    "áo blazer nữ màu xám",
+    "quần short kaki nam"
+  ],
+  "google/siglip2-so400m-patch14-384": {
+    "cat_p10": 96.0,
+    "gender_p10": 68.8,
+    "per_query": {
+      "áo nam": [
+        90,
+        0
+      ],
+      "áo nữ": [
+        100,
+        100
+      ],
+      "quần nam": [
+        100,
+        0
+      ],
+      "quần nữ": [
+        100,
+        88
+      ],
+      "áo sơ mi nam": [
+        90,
+        0
+      ],
+      "áo khoác nữ": [
+        80,
+        100
+      ],
+      "quần jean nữ": [
+        100,
+        100
+      ],
+      "chân váy nữ": [
+        100,
+        100
+      ],
+      "đầm nữ": [
+        100,
+        100
+      ],
+      "váy liền thân dáng dài": [
+        100,
+        100
+      ]
+    }
+  },
+  "runs/siglip/so400m_all/merged": {
+    "cat_p10": 91.0,
+    "gender_p10": 79.8,
+    "per_query": {
+      "áo nam": [
+        60,
+        25
+      ],
+      "áo nữ": [
+        100,
+        100
+      ],
+      "quần nam": [
+        100,
+        40
+      ],
+      "quần nữ": [
+        100,
+        100
+      ],
+      "áo sơ mi nam": [
+        70,
+        33
+      ],
+      "áo khoác nữ": [
+        80,
+        100
+      ],
+      "quần jean nữ": [
+        100,
+        100
+      ],
+      "chân váy nữ": [
+        100,
+        100
+      ],
+      "đầm nữ": [
+        100,
+        100
+      ],
+      "váy liền thân dáng dài": [
+        100,
+        100
+      ]
+    }
+  }
+}

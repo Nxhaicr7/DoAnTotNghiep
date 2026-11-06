@@ -1,0 +1,802 @@
+{
+ "tstars_s2_g1_91": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco",
+  "D": "mobile"
+ },
+ "tstars_s2_g2_45": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "mobile",
+  "D": "fastfit"
+ },
+ "tstars_s0_g1_47": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco",
+  "D": "mobile"
+ },
+ "tstars_s1_g2_43": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "mobile",
+  "D": "fastfit"
+ },
+ "tstars_s3_g1_65": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "mobile",
+  "D": "deco"
+ },
+ "tstars_s3_g1_19": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "catvton"
+ },
+ "tstars_s2_g2_21": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "mobile",
+  "D": "deco"
+ },
+ "tstars_s1_g3_24": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "catvton"
+ },
+ "tstars_s3_g1_17": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit",
+  "D": "mobile"
+ },
+ "tstars_s2_g1_48": {
+  "A": "catvton",
+  "B": "mobile",
+  "C": "deco",
+  "D": "fastfit"
+ },
+ "tstars_s3_g2_79": {
+  "A": "catvton",
+  "B": "mobile",
+  "C": "fastfit",
+  "D": "deco"
+ },
+ "tstars_s1_g1_66": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "mobile"
+ },
+ "tstars_s3_g1_64": {
+  "A": "deco",
+  "B": "mobile",
+  "C": "fastfit",
+  "D": "catvton"
+ },
+ "tstars_s0_g3_0": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "catvton"
+ },
+ "tstars_s1_g2_80": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "catvton"
+ },
+ "tstars_s4_g2_22": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "catvton",
+  "D": "fastfit"
+ },
+ "tstars_s0_g2_22": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "mobile",
+  "D": "catvton"
+ },
+ "tstars_s4_g0_95": {
+  "A": "fastfit",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "tstars_s1_g2_21": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "mobile",
+  "D": "catvton"
+ },
+ "tstars_s3_g1_91": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton",
+  "D": "mobile"
+ },
+ "tstars_s3_g3_24": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "mobile",
+  "D": "fastfit"
+ },
+ "tstars_s0_g3_2": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "mobile",
+  "D": "fastfit"
+ },
+ "tstars_s2_g0_22": {
+  "A": "mobile",
+  "B": "catvton",
+  "C": "deco",
+  "D": "fastfit"
+ },
+ "tstars_s0_g2_23": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco",
+  "D": "mobile"
+ },
+ "tstars_s0_g1_91": {
+  "A": "deco",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "fastfit"
+ },
+ "tstars_s2_g0_98": {
+  "A": "fastfit",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "tstars_s3_g0_96": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton",
+  "D": "mobile"
+ },
+ "tstars_s3_g2_42": {
+  "A": "mobile",
+  "B": "fastfit",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "tstars_s4_g1_67": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "catvton"
+ },
+ "tstars_s2_g1_47": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "mobile",
+  "D": "fastfit"
+ },
+ "tstars_s2_g2_80": {
+  "A": "catvton",
+  "B": "mobile",
+  "C": "fastfit",
+  "D": "deco"
+ },
+ "tstars_s2_g0_23": {
+  "A": "catvton",
+  "B": "mobile",
+  "C": "deco",
+  "D": "fastfit"
+ },
+ "tstars_s4_g0_22": {
+  "A": "mobile",
+  "B": "deco",
+  "C": "catvton",
+  "D": "fastfit"
+ },
+ "tstars_s1_g1_48": {
+  "A": "mobile",
+  "B": "fastfit",
+  "C": "deco",
+  "D": "catvton"
+ },
+ "tstars_s3_g2_21": {
+  "A": "mobile",
+  "B": "fastfit",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "tstars_s0_g0_19": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s0_g0_40": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s0_g0_62": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s0_g0_88": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s0_g2_2": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s0_g2_90": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s0_g2_91": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s1_g0_38": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s1_g0_62": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s1_g1_9": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s1_g3_55": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s2_g0_61": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s2_g1_10": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s2_g2_0": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s2_g2_88": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s2_g2_90": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s2_g3_2": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s3_g0_19": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s3_g0_63": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s3_g3_51": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s4_g1_9": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s4_g1_10": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s4_g2_1": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s3_g2_89": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s3_g1_9": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s3_g3_54": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s2_g0_19": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s0_g2_4": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s4_g0_37": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s0_g0_39": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s0_g3_38": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s3_g0_36": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s4_g3_2": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s0_g0_20": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s4_g2_87": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s3_g0_73": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s2_g0_50": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s1_g1_90": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s4_g3_5": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s2_g0_48": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s4_g2_39": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s0_g1_1": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s1_g0_51": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s3_g2_41": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s1_g1_25": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "tstars_s1_g1_89": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s0_g3_29": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s3_g2_23": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s3_g0_11": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s0_g1_88": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s0_g1_25": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s2_g0_27": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s3_g1_3": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s3_g0_72": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s0_g2_25": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s2_g0_12": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s3_g2_25": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "tstars_s1_g3_30": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s0_g2_42": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s3_g2_24": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s4_g3_29": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "tstars_s3_g1_90": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s1_g1_1": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s4_g0_24": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s4_g1_1": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s3_g3_30": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s1_g3_29": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "tstars_s3_g0_10": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "tstars_s4_g1_90": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "tstars_s4_g0_11": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_503_upper_T10": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton",
+  "D": "mobile"
+ },
+ "vtonqa_1_upper_T1": {
+  "A": "fastfit",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "vtonqa_125_upper_sw7": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco",
+  "D": "mobile"
+ },
+ "vtonqa_133_upper_shirt5": {
+  "A": "mobile",
+  "B": "fastfit",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "vtonqa_87_upper_sw3": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "mobile",
+  "D": "catvton"
+ },
+ "vtonqa_197_upper_sw6": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "mobile",
+  "D": "deco"
+ },
+ "vtonqa_67_upper_sw1": {
+  "A": "fastfit",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "deco"
+ },
+ "vtonqa_5_upper_sw1": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit",
+  "D": "mobile"
+ },
+ "vtonqa_511_upper_shirt10": {
+  "A": "mobile",
+  "B": "fastfit",
+  "C": "deco",
+  "D": "catvton"
+ },
+ "vtonqa_59_upper_shirt2": {
+  "A": "fastfit",
+  "B": "mobile",
+  "C": "deco",
+  "D": "catvton"
+ },
+ "vtonqa_408_upper_sw3": {
+  "A": "deco",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "fastfit"
+ },
+ "vtonqa_42_upper_T3": {
+  "A": "deco",
+  "B": "mobile",
+  "C": "catvton",
+  "D": "fastfit"
+ },
+ "vtonqa_153_upper_sw4": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "mobile",
+  "D": "catvton"
+ },
+ "vtonqa_415_upper_T6": {
+  "A": "mobile",
+  "B": "catvton",
+  "C": "deco",
+  "D": "fastfit"
+ },
+ "vtonqa_272_upper_shirt5": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit",
+  "D": "mobile"
+ },
+ "vtonqa_415_lower_l9": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "vtonqa_556_lower_shorts10": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_84_lower_shorts4": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "vtonqa_39_lower_shorts6": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "vtonqa_407_lower_l4": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "vtonqa_407_lower_l8": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "vtonqa_560_lower_tr10": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "vtonqa_11_lower_skirts4": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_557_lower_shorts10": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_85_lower_tr6": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "vtonqa_561_lower_tr10": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "vtonqa_58_lower_shorts2": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "vtonqa_411_lower_skirts6": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "vtonqa_408_lower_l7": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "vtonqa_408_lower_skirts3": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_195_whole_d6": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_401_whole_d7": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "vtonqa_401_whole_d8": {
+  "A": "deco",
+  "B": "fastfit",
+  "C": "catvton"
+ },
+ "vtonqa_40_whole_d5": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "vtonqa_507_whole_d10": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "vtonqa_40_whole_d9": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_247_whole_d3": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ },
+ "vtonqa_40_whole_d4": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "vtonqa_182_whole_d9": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_401_whole_d2": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_40_whole_d7": {
+  "A": "catvton",
+  "B": "deco",
+  "C": "fastfit"
+ },
+ "vtonqa_234_whole_d8": {
+  "A": "fastfit",
+  "B": "catvton",
+  "C": "deco"
+ },
+ "vtonqa_401_whole_d9": {
+  "A": "catvton",
+  "B": "fastfit",
+  "C": "deco"
+ },
+ "vtonqa_192_whole_d9": {
+  "A": "deco",
+  "B": "catvton",
+  "C": "fastfit"
+ },
+ "vtonqa_402_whole_d3": {
+  "A": "fastfit",
+  "B": "deco",
+  "C": "catvton"
+ }
+}

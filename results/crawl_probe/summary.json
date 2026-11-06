@@ -1,0 +1,676 @@
+{
+ "uniqlo_vn_women": {
+  "listing": "https://www.uniqlo.com/vn/vi/women",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ },
+ "uniqlo_vn_men": {
+  "listing": "https://www.uniqlo.com/vn/vi/men",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ },
+ "musinsa": {
+  "listing": "https://www.musinsa.com/category/001",
+  "n_links": 60,
+  "sample_links": [
+   "https://www.musinsa.com/products/7282188",
+   "https://www.musinsa.com/products/7359468",
+   "https://www.musinsa.com/products/7315031"
+  ],
+  "products": [
+   {
+    "url": "https://www.musinsa.com/products/7282188",
+    "title": "디미트리블랙(DIMITRI BLACK) 에센셜 울/캐시미어 90:10 니트_(라운드넥) 4 COLOR - 사이즈 & 후기 | 무신사",
+    "images": [
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260909/7282188/detail_7282188_17897089440914_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260909/7282188/7282188_17897089412193_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260909/7282188/detail_7282188_17897089418218_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260909/7282188/detail_7282188_17897089419790_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://sonamustore.cafe24.com/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%97%90%EB%94%94%EC%85%98/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%97%90%EB%94%94%EC%85%98%2001.jpg",
+      "w": 960,
+      "h": 924
+     },
+     {
+      "src": "https://sonamustore.cafe24.com/26WINTER/7TH%20DELIVERY/%5B%EB%AC%B6%EC%9D%8C%EC%83%81%EC%84%B8%5D%5BDIMITRI%20X%20%EC%82%AD%ED%98%95%5D%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%9A%B8%EC%BA%90%EC%8B%9C%EB%AF%B8%EC%96%B4%20100%25%20%EB%8B%88%ED%8A%B8_(%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%84%A5)/aaa002%20%EB%A9%94%EC%9D%B8%EC%83%81%EB%8B%A8%201.jpg",
+      "w": 1508,
+      "h": 11298
+     },
+     {
+      "src": "https://sonamustore.cafe24.com/26WINTER/7TH%20DELIVERY/%5B%EB%AC%B6%EC%9D%8C%EC%83%81%EC%84%B8%5D%5BDIMITRI%20X%20%EC%82%AD%ED%98%95%5D%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%9A%B8%EC%BA%90%EC%8B%9C%EB%AF%B8%EC%96%B4%20100%25%20%EB%8B%88%ED%8A%B8_(%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%84%A5)/aaa004%20%ED%95%8F%EA%B0%80%EC%9D%B4%EB%93%9C.jpg",
+      "w": 1500,
+      "h": 3419
+     },
+     {
+      "src": "https://sonamustore.cafe24.com/26WINTER/7TH%20DELIVERY/%5B%EB%AC%B6%EC%9D%8C%EC%83%81%EC%84%B8%5D%5BDIMITRI%20X%20%EC%82%AD%ED%98%95%5D%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%9A%B8%EC%BA%90%EC%8B%9C%EB%AF%B8%EC%96%B4%20100%25%20%EB%8B%88%ED%8A%B8_(%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%84%A5)/aaa005-1%20%EB%AA%A8%EB%8D%B8%EC%BB%B7.jpg",
+      "w": 1500,
+      "h": 10654
+     },
+     {
+      "src": "https://sonamustore.cafe24.com/26WINTER/7TH%20DELIVERY/%5B%EB%AC%B6%EC%9D%8C%EC%83%81%EC%84%B8%5D%5BDIMITRI%20X%20%EC%82%AD%ED%98%95%5D%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%9A%B8%EC%BA%90%EC%8B%9C%EB%AF%B8%EC%96%B4%20100%25%20%EB%8B%88%ED%8A%B8_(%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%84%A5)/aaa005-2%20%EB%AA%A8%EB%8D%B8%EC%BB%B7.jpg",
+      "w": 1500,
+      "h": 13461
+     },
+     {
+      "src": "https://sonamustore.cafe24.com/26WINTER/7TH%20DELIVERY/%5B%EB%AC%B6%EC%9D%8C%EC%83%81%EC%84%B8%5D%5BDIMITRI%20X%20%EC%82%AD%ED%98%95%5D%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%9A%B8%EC%BA%90%EC%8B%9C%EB%AF%B8%EC%96%B4%20100%25%20%EB%8B%88%ED%8A%B8_(%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%84%A5)/aaa005-3%20%EB%AA%A8%EB%8D%B8%EC%BB%B7.jpg",
+      "w": 1500,
+      "h": 13213
+     }
+    ]
+   },
+   {
+    "url": "https://www.musinsa.com/products/7359468",
+    "title": "쿠톤(QUTON) 헤비웨이트 팬텀 드림 오버핏 후디 2COLOR - 사이즈 & 후기 | 무신사",
+    "images": [
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260917/7359468/detail_7359468_17896963997480_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260917/7359468/7359468_17896963988038_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260917/7359468/detail_7359468_17896980028154_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260917/7359468/detail_7359468_17896963995649_big.jpg?w=1200",
+      "w": 1200,
+      "h": 1440
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260917/7359468/7359468_17896963988038_big.jpg?w=780",
+      "w": 780,
+      "h": 936
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260917/7359466/7359466_17896405013288_big.jpg?w=780",
+      "w": 780,
+      "h": 936
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260917/7359465/7359465_17896401670474_big.jpg?w=780",
+      "w": 780,
+      "h": 936
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260915/7332834/7332834_17894514345549_big.jpg?w=780",
+      "w": 780,
+      "h": 936
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260915/7332830/7332830_17894514263620_big.jpg?w=780",
+      "w": 780,
+      "h": 936
+     },
+     {
+      "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260907/7264531/7264531_17887639266021_big.jpg?w=780",
+      "w": 780,
+      "h": 936
+     }
+    ]
+   }
+  ],
+  "n_images_downloaded": 20
+ },
+ "wconcept": {
+  "listing": "https://display.wconcept.co.kr/rn/women",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ },
+ "urban_revivo": {
+  "listing": "https://www.urban-revivo.com/",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ },
+ "ivymoda": {
+  "listing": "https://ivymoda.com/danh-muc/hang-nu-moi-ve",
+  "n_links": 24,
+  "sample_links": [
+   "https://ivymoda.com/sanpham/ao-vest-golden-tweed-ms-67m9485-45225",
+   "https://ivymoda.com/sanpham/ao-dai-kim-tuong-ms-86m9433-45226",
+   "https://ivymoda.com/sanpham/ao-dai-hong-tuong-ms-86m9438-45256"
+  ],
+  "products": [
+   {
+    "url": "https://ivymoda.com/sanpham/ao-vest-golden-tweed-ms-67m9485-45225",
+    "title": "Áo vest Golden Tweed | IVY moda",
+    "images": [
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/fffcb775a4b281449bd00ef7df885731.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/9748a6ee4292f681dcde0097fbc58c2a.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/10/02/e3c1901840b8a2b9c378e9669fbe2bdd.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/10/02/ddfe2097ce1fd0ecae950b1c77745f73.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/10/02/e86a95f9a47f597ea87fb409130a7e85.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/10/02/adc4adce089564f285a0d6b4edd54c5e.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/10/02/cd8b48a5c527566c571330b6a5932ee0.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/10/02/f8724794b628ee4c9f28529dac1386b8.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://cotton4u.vn/files/news/2026/09/23/bdc913b6b8a29fa03e3c6a4b446ed8b3.webp",
+      "w": 1770,
+      "h": 720
+     },
+     {
+      "src": "https://ivymoda.com/assets/images/popup/comment.jpg",
+      "w": 600,
+      "h": 600
+     }
+    ]
+   },
+   {
+    "url": "https://ivymoda.com/sanpham/ao-dai-kim-tuong-ms-86m9433-45226",
+    "title": "Áo dài Kim Tường | IVY moda",
+    "images": [
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/428daeaa6cd901cf24a9c4ed0bd03100.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/59e3f8436ce86f0875899e0a230a39aa.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/775ea726b506345cf8bf214169873aa3.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/e6b29aa9f0957814780a282e33dbba53.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://pubcdn.ivymoda.com/files/product/thumab/1400/2026/09/24/1742190b88e8ada5ba387cab0fc7753c.webp",
+      "w": 1400,
+      "h": 2100
+     },
+     {
+      "src": "https://cotton4u.vn/files/news/2026/09/23/bdc913b6b8a29fa03e3c6a4b446ed8b3.webp",
+      "w": 1770,
+      "h": 720
+     },
+     {
+      "src": "https://ivymoda.com/assets/images/popup/comment.jpg",
+      "w": 600,
+      "h": 600
+     }
+    ]
+   }
+  ],
+  "n_images_downloaded": 17
+ },
+ "owen": {
+  "listing": "https://owen.vn/",
+  "n_links": 1,
+  "sample_links": [
+   "https://owen.vn/sale-thang-10.html"
+  ],
+  "products": [
+   {
+    "url": "https://owen.vn/sale-thang-10.html",
+    "title": "Sale Tháng 10",
+    "images": [
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/amasty/ampromobanners/_o_021024_11zon_1.jpg",
+      "w": 3595,
+      "h": 1317
+     },
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/amasty/ampromobanners/qu_n_021024_11zon_1.jpg",
+      "w": 3595,
+      "h": 1317
+     },
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/amasty/ampromobanners/ph_-ki_n-021024_11zon.jpg",
+      "w": 3595,
+      "h": 1317
+     },
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/catalog/product/cache/01755127bd64f5dde3182fd2f139143a/a/s/as240691d._2-2.jpg",
+      "w": 600,
+      "h": 800
+     },
+     {
+      "src": "https://owen.vn/media/catalog/product/a/s/as240691d._1-2.jpg",
+      "w": 900,
+      "h": 1200
+     },
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/catalog/product/cache/01755127bd64f5dde3182fd2f139143a/c/d/cd1.jpg",
+      "w": 600,
+      "h": 800
+     },
+     {
+      "src": "https://owen.vn/media/catalog/product/c/d/cd1.jpg",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/catalog/product/cache/01755127bd64f5dde3182fd2f139143a/v/n/vn-11134207-820l4-mimuomr6df5w27.jpg",
+      "w": 600,
+      "h": 800
+     },
+     {
+      "src": "https://owen.vn/media/catalog/product/v/n/vn-11134207-820l4-mimuomr6df5w27.jpg",
+      "w": 1024,
+      "h": 1024
+     },
+     {
+      "src": "https://owen.cdn.vccloud.vn/media/catalog/product/cache/01755127bd64f5dde3182fd2f139143a/v/n/vn-11134207-820l4-mimupg4lgvev34.jpg",
+      "w": 600,
+      "h": 800
+     }
+    ]
+   }
+  ],
+  "n_images_downloaded": 10
+ },
+ "aristino": {
+  "listing": "https://aristino.com/",
+  "n_links": 38,
+  "sample_links": [
+   "https://aristino.com/products/ao-polo-nam-anti-uv-aristino-golf-apsg03az",
+   "https://aristino.com/products/ao-polo-nam-aristino-regular-fit-aps093az",
+   "https://aristino.com/products/ao-polo-nam-aristino-business-1ps011az"
+  ],
+  "products": [
+   {
+    "url": "https://aristino.com/products/ao-polo-nam-anti-uv-aristino-golf-apsg03az",
+    "title": "Áo Polo Nam Anti UV Aristino Golf APSG03AZ – ARISTINO",
+    "images": [
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__3__d1e05675858f434197bdf1566f5e78ed_c5b48acdb6d04dd38e4489e8aa744946.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__2__8e923c72cab14b81ad3f6a78b8b7f90c_4a23566628a641bd81aaf9d926bd38fa.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__5__8b05bc0e793541c7b911671abdf209ba_b3992ab2e15f47cd90164b25d7cd792e.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__4__b9d85a58a52a4586b779fadc05f06854_903eef907c0e4014b1a752143d2186de.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__1__5a4fcf4f57d349e9a3c13793808230aa_d87ca5b8e9074d55abf737f2024854df.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__6__a31976f29a0d43ab8b4f75fb03d85404_a4f170ab2d2e478a8b61b83b0818fddb.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__7__1e3e2cc70fb74618996e0343d95be39a_2d2edb0df0fd41e7bbf69286615a6b2d.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://cdn.hstatic.net/products/200000887901/upload_ef25fb8023c946babc62be2ac93a0ad7.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/o-polo-nam-aristino-golf-apsg03az__9__f57a36b28b2f433c9611623623150859_9655516805de482ea0744dc851dbc6fd.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/-polo-nam-aristino-golf-apsg03az__10__1eb31886f2f644bf8d4337584d3fbf79_1de0d75106b24a93be2c05b4eb6ffeb3.jpg",
+      "w": 1500,
+      "h": 1500
+     }
+    ]
+   },
+   {
+    "url": "https://aristino.com/products/ao-polo-nam-aristino-regular-fit-aps093az",
+    "title": "Áo Polo Nam Aristino Regular Fit APS093AZ – ARISTINO",
+    "images": [
+     {
+      "src": "https://product.hstatic.net/200000887901/product/t-charcoal-regular-fit-aps093az-1__3__31cbae0f318443579a10fd27e1d019d3_590ba3c110fc48c7a0a057322fb50fa6.jpg",
+      "w": 807,
+      "h": 807
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/nut-charcoal-regular-fit-aps093az__3__7587b626d08d49018018233f2abd7251_d72dd720f8784364916d01cdf66256f5.jpg",
+      "w": 899,
+      "h": 900
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/nut-charcoal-regular-fit-aps093az__1__9fded83c658b417db63650e3bc756ad8_3a208545ec38424881ecb145ce93224b.jpg",
+      "w": 899,
+      "h": 900
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/nut-charcoal-regular-fit-aps093az__2__5be7804141ad4c11863aeca329c717f4_4ad53ceeaf1649c99d64956926fd313a.jpg",
+      "w": 899,
+      "h": 900
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/t-charcoal-regular-fit-aps093az-1__4__c6588a46fdfb4c478b5bb8240cb68206_91b967419b0c44269d029ead5aa424c4.jpg",
+      "w": 901,
+      "h": 901
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/upload_ea711e7774ad4868ac4269b9f55046dc.jpg",
+      "w": 900,
+      "h": 900
+     },
+     {
+      "src": "https://cdn.hstatic.net/products/200000887901/upload_65f39958b34a4e7293d7930eb978eb72.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://cdn.hstatic.net/products/200000887901/upload_e35eb8c1940a4e6099ca5dda508267f6.jpg",
+      "w": 1500,
+      "h": 1500
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/dsc06071x900x900x4_8785e603a95f4fdcafc8bcf070e6e9df_a1c410693f734df3bb98190c06bf7150_master.jpg",
+      "w": 899,
+      "h": 900
+     },
+     {
+      "src": "https://product.hstatic.net/200000887901/product/quan-au-nam-aristino-atr01102__4__541408b82aad41ec9b7e4a23d578ebe7_ac9d714abe6942b69254f75b860bfd94_master.jpg",
+      "w": 900,
+      "h": 900
+     }
+    ]
+   }
+  ],
+  "n_images_downloaded": 20
+ },
+ "elise": {
+  "listing": "https://elise.vn/",
+  "n_links": 12,
+  "sample_links": [
+   "https://elise.vn/dam-to-cham-bi-xanh-dai-eo-fs2606063dmorpt.html",
+   "https://elise.vn/dam-san-be-cham-bi-nau-co-duc-ff2606032diwobe.html",
+   "https://elise.vn/dam-lua-trang-cham-bi-xep-ly-eo-ff2606276dxsiwh.html"
+  ],
+  "products": [
+   {
+    "url": "https://elise.vn/dam-to-cham-bi-xanh-dai-eo-fs2606063dmorpt.html",
+    "title": "ĐẦM TƠ CHẤM BI XANH ĐAI EO",
+    "images": [
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/s/fs2606063dmorpt.jpg",
+      "w": 1500,
+      "h": 2250
+     },
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/s/fs2606063dmorpt1.jpg",
+      "w": 1500,
+      "h": 2250
+     },
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/s/fs2606063dmorpt3.jpg",
+      "w": 1500,
+      "h": 2249
+     },
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/s/fs2606063dmorpt2.jpg",
+      "w": 1500,
+      "h": 2250
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_1.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_2.0.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_2.1.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_2.3.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_3.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/Test/bang-size-2xl.jpg",
+      "w": 1920,
+      "h": 1536
+     }
+    ]
+   },
+   {
+    "url": "https://elise.vn/dam-san-be-cham-bi-nau-co-duc-ff2606032diwobe.html",
+    "title": "ĐẦM SẠN BE CHẤM BI NÂU CỔ ĐỨC",
+    "images": [
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/f/ff2606032diwobe.jpg",
+      "w": 1500,
+      "h": 2249
+     },
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/f/ff2606032diwobe1.jpg",
+      "w": 1500,
+      "h": 2250
+     },
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/f/ff2606032diwobe3.jpg",
+      "w": 1500,
+      "h": 2250
+     },
+     {
+      "src": "https://elise.vn/media/catalog/product/cache/bb52e54e5ec1828d48ae8bf7c98f9f69/f/f/ff2606032diwobe2.jpg",
+      "w": 1500,
+      "h": 2250
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_1.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_2.0.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_2.1.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_2.3.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/B_c_3.jpg",
+      "w": 1920,
+      "h": 899
+     },
+     {
+      "src": "https://elise.vn/media/wysiwyg/Test/bang-size-2xl.jpg",
+      "w": 1920,
+      "h": 1536
+     }
+    ]
+   }
+  ],
+  "n_images_downloaded": 20
+ },
+ "nem": {
+  "listing": "https://nemfashion.vn/",
+  "error": "Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://nemfashion.vn/\nCall log:\n  - navigating to \"https://nemfashion.vn/\", waiting until \"domcontentloaded\"\n",
+  "n_images_downloaded": 0
+ },
+ "routine": {
+  "listing": "https://routine.vn/",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ },
+ "lovebonito": {
+  "listing": "https://www.lovebonito.com/sg/shop/new-arrivals",
+  "n_links": 3,
+  "sample_links": [
+   "https://www.lovebonito.com/sg/curated-for-you",
+   "https://www.lovebonito.com/sg/loyalty-program-lbcommunity",
+   "https://www.lovebonito.com/sg/contact-us"
+  ],
+  "products": [
+   {
+    "url": "https://www.lovebonito.com/sg/curated-for-you",
+    "title": "Shop Women's Clothing Online | Love, Bonito",
+    "images": [
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/3/1/31i6071522-441_sjrydstfudoxqtxd.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/3/1/31c6021787-079_7vmrvatyicgrgblc.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/3/1/31n6061447-046_3.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/1/1/11k6062294-272_hablwky6xpsgzhhn.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/3/1/31c6061439-277_uxs3fm06qql3snnq.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/3/1/31c6041750-124_yve6vm2mwtb1yyjn.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/2/1/21c6071707-417_m0aqgyuwiair0usg.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/2/1/21g4030004-419_8fmnb7iiwjcoicxw.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/3/1/31k5121046-014_vtffkl4g2nbtrezj.jpg",
+      "w": 572,
+      "h": 800
+     },
+     {
+      "src": "https://www.lovebonito.com/cdn-cgi/image/width=572,quality=75,format=webp/https://media.lovebonito.com/media/catalog/product/1/1/11b6081663-272-7_4bf2adhkxmcmcbtf.jpg",
+      "w": 572,
+      "h": 800
+     }
+    ]
+   },
+   {
+    "url": "https://www.lovebonito.com/sg/loyalty-program-lbcommunity",
+    "title": "LB Community Loyalty Program | Love, Bonito SG",
+    "images": []
+   }
+  ],
+  "n_images_downloaded": 10
+ },
+ "massimodutti": {
+  "listing": "https://www.massimodutti.com/vn/",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ },
+ "zara_vn": {
+  "listing": "https://www.zara.com/vn/vi/woman-blazers-l1055.html",
+  "n_links": 0,
+  "sample_links": [],
+  "products": [],
+  "n_images_downloaded": 0
+ }
+}

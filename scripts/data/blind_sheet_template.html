@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm mù thử đồ</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1d1d1f; --muted:#6b6b70; --line:#e2e2e0; --accent:#2f6fde; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161618; --card:#202024; --fg:#ececef; --muted:#9a9aa2; --line:#33333a; --accent:#6f9cf0; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, sans-serif; }
+  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px;
+           display:flex; gap:12px; align-items:center; flex-wrap:wrap; z-index:2; }
+  header b { font-size:16px; }
+  .bar { flex:1; min-width:120px; height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--accent); }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--line); background:var(--card); color:var(--fg);
+           border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { padding:16px; max-width:1400px; margin:0 auto; }
+  .inputs, .results { display:grid; gap:12px; }
+  .inputs { grid-template-columns: repeat(2, minmax(0, 220px)); margin-bottom:16px; }
+  .results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 800px) { .results { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .card img { width:100%; height:auto; display:block; border-radius:4px; }
+  .label { font-weight:600; margin:4px 0 8px; }
+  .row { display:flex; align-items:center; gap:6px; margin:6px 0; flex-wrap:wrap; }
+  .row span.name { width:120px; color:var(--muted); }
+  .row label { display:inline-flex; align-items:center; gap:2px; }
+  .muted { color:var(--muted); }
+  .done { color:#2a9d55; }
+</style>
+</head>
+<body>
+<header>
+  <b>Chấm mù thử đồ</b>
+  <span id="pos" class="muted"></span>
+  <div class="bar"><i id="prog"></i></div>
+  <button id="prev">← Trước</button>
+  <button id="next" class="primary">Sau →</button>
+  <button id="exp">Xuất CSV</button>
+</header>
+<main>
+  <p class="muted">Chấm từng ảnh A/B/C (thứ tự ngẫu nhiên, không biết model). <b>Đồ</b>: món đồ có đúng như ảnh đồ
+    (dáng, màu, họa tiết, chữ) — 1 rất sai … 5 đúng hẳn. <b>Người</b>: mặt, dáng, da, nền có giữ nguyên — 1 … 5.
+    <b>Lỗi rõ</b>: tay/chân méo, đồ lẫn vào da, mảng nhoè… Có lỗi thì bấm "Xem mask": vùng che sai → nguồn "tiền xử lý",
+    mask đúng mà ảnh vẫn hỏng → "sinh ảnh". Điểm tự lưu trong trình duyệt.</p>
+  <div class="inputs">
+    <div class="card"><div class="label">Ảnh người</div><img id="person" alt="ảnh người"></div>
+    <div class="card"><div class="label">Ảnh đồ <span id="cat" class="muted"></span></div><img id="cloth" alt="ảnh đồ"></div>
+  </div>
+  <div class="results" id="results"></div>
+</main>
+<script>
+const SAMPLES = __SAMPLES__;
+const KEY = "blind_ratings_v1";
+let R = {};
+try { R = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { R = {}; }
+let idx = 0;
+try { idx = Math.min(+localStorage.getItem(KEY + "_idx") || 0, SAMPLES.length - 1); } catch (e) {}
+const CAT = { upper: "áo", lower: "quần / chân váy", dress: "đầm / váy liền" };
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(R)); localStorage.setItem(KEY + "_idx", idx); } catch (e) {}
+}
+function rated(id) { return ["A", "B", "C"].every(l => R[id + "|" + l] && R[id + "|" + l].garment && R[id + "|" + l].person); }
+
+function radios(name, val) {
+  return [1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="${name}" value="${v}" ${val == v ? "checked" : ""}>${v}</label>`).join("");
+}
+function render() {
+  const s = SAMPLES[idx];
+  document.getElementById("person").src = `img/${s.id}_person.jpg`;
+  document.getElementById("cloth").src = `img/${s.id}_cloth.jpg`;
+  document.getElementById("cat").textContent = "— " + CAT[s.category];
+  const n = SAMPLES.filter(x => rated(x.id)).length;
+  document.getElementById("pos").innerHTML = `Mẫu ${idx + 1}/${SAMPLES.length} · đã chấm đủ ${n}` + (rated(s.id) ? ' <span class="done">✓</span>' : "");
+  document.getElementById("prog").style.width = (100 * n / SAMPLES.length) + "%";
+  document.getElementById("results").innerHTML = ["A", "B", "C"].map(l => {
+    const r = R[s.id + "|" + l] || {};
+    return `<div class="card" data-l="${l}">
+      <div class="label">${l}</div>
+      <img src="img/${s.id}_${l}.jpg" data-src="img/${s.id}_${l}.jpg" data-mask="img/${s.id}_${l}_mask.jpg" alt="kết quả ${l}">
+      <div class="row"><button class="mask">Xem mask</button></div>
+      <div class="row"><span class="name">Đồ</span>${radios(s.id + l + "g", r.garment)}</div>
+      <div class="row"><span class="name">Người</span>${radios(s.id + l + "p", r.person)}</div>
+      <div class="row"><span class="name">Lỗi rõ</span><label><input type="checkbox" class="art" ${r.artifact ? "checked" : ""}> có</label></div>
+      <div class="row"><span class="name">Nguồn lỗi</span><select class="src">
+        <option value="">—</option>
+        <option value="mask" ${r.error_source == "mask" ? "selected" : ""}>tiền xử lý (mask)</option>
+        <option value="gen" ${r.error_source == "gen" ? "selected" : ""}>sinh ảnh</option></select></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("#results .card").forEach(card => {
+    const l = card.dataset.l, k = s.id + "|" + l;
+    const upd = () => {
+      const g = card.querySelector(`input[name="${s.id + l}g"]:checked`), p = card.querySelector(`input[name="${s.id + l}p"]:checked`);
+      R[k] = { garment: g ? +g.value : "", person: p ? +p.value : "", artifact: card.querySelector(".art").checked ? 1 : 0,
+               error_source: card.querySelector(".src").value };
+      save();
+      const n2 = SAMPLES.filter(x => rated(x.id)).length;
+      document.getElementById("prog").style.width = (100 * n2 / SAMPLES.length) + "%";
+    };
+    card.querySelectorAll("input,select").forEach(e => e.addEventListener("change", upd));
+    card.querySelector(".mask").addEventListener("click", ev => {
+      const img = card.querySelector("img"), m = img.src.endsWith("_mask.jpg");
+      img.src = m ? img.dataset.src : img.dataset.mask;
+      ev.target.textContent = m ? "Xem mask" : "Xem kết quả";
+    });
+  });
+}
+function go(d) { idx = Math.max(0, Math.min(SAMPLES.length - 1, idx + d)); save(); render(); window.scrollTo(0, 0); }
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+document.addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+document.getElementById("exp").onclick = () => {
+  const rows = [["id", "letter", "category", "source", "garment", "person", "artifact", "error_source"]];
+  SAMPLES.forEach(s => ["A", "B", "C"].forEach(l => { const r = R[s.id + "|" + l];
+    if (r) rows.push([s.id, l, s.category, s.source, r.garment, r.person, r.artifact, r.error_source]); }));
+  const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ratings.csv"; a.click();
+};
+render();
+</script>
+</body>
+</html>

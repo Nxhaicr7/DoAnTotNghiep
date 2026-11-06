@@ -1,0 +1,47 @@
+{
+  "model": "google/siglip2-so400m-patch14-384",
+  "n": 839,
+  "query_ms": 12.4,
+  "vram_query_gb": 2.15,
+  "vram_peak_gb": 2.46,
+  "q_short": {
+    "R@1": 19.9,
+    "R@5": 44.8,
+    "R@10": 56.1,
+    "median_rank": 7
+  },
+  "q_short_flat": {
+    "R@1": 9.4,
+    "R@5": 27.4,
+    "R@10": 37.4,
+    "median_rank": 18,
+    "n": 318
+  },
+  "q_short_first": {
+    "R@1": 26.3,
+    "R@5": 55.5,
+    "R@10": 67.6,
+    "median_rank": 5,
+    "n": 521
+  },
+  "q_long": {
+    "R@1": 18.4,
+    "R@5": 40.6,
+    "R@10": 52.2,
+    "median_rank": 9
+  },
+  "q_long_flat": {
+    "R@1": 8.2,
+    "R@5": 23.9,
+    "R@10": 33.0,
+    "median_rank": 22,
+    "n": 318
+  },
+  "q_long_first": {
+    "R@1": 24.6,
+    "R@5": 50.9,
+    "R@10": 63.9,
+    "median_rank": 5,
+    "n": 521
+  }
+}

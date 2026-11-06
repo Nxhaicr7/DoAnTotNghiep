@@ -1,0 +1,6 @@
+{
+  "n_images": 2032,
+  "eval_size": "384x512",
+  "ssim_mean": 0.8697,
+  "lpips_mean": 0.082
+}

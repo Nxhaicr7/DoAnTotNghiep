@@ -1,0 +1,380 @@
+Using Python 3.10.21 environment at: venv
+Resolved 37 packages in 1.85s
+   Building antlr4-python3-runtime==4.9.3
+   Building iopath==0.1.10
+   Building fvcore==0.1.5.post20221221
+Downloading scikit-image (14.1MiB)
+Downloading onnxruntime (6.1MiB)
+Downloading scipy (35.9MiB)
+Downloading fonttools (5.0MiB)
+Downloading matplotlib (8.4MiB)
+Downloading kiwisolver (1.6MiB)
+ Downloaded kiwisolver
+ Downloaded fonttools
+ Downloaded onnxruntime
+ Downloaded matplotlib
+ Downloaded scikit-image
+      Built iopath==0.1.10
+      Built fvcore==0.1.5.post20221221
+      Built antlr4-python3-runtime==4.9.3
+ Downloaded scipy
+Prepared 28 packages in 541ms
+Uninstalled 1 package in 99ms
+Installed 28 packages in 417ms
+ + antlr4-python3-runtime==4.9.3
+ + cloudpickle==3.1.2
+ + coloredlogs==15.0.1
+ + contourpy==1.3.2
+ + cycler==0.12.1
+ + flatbuffers==25.12.19
+ + fonttools==4.65.0
+ + fvcore==0.1.5.post20221221
+ + humanfriendly==10.0
+ + imageio==2.38.0
+ + iopath==0.1.10
+ + kiwisolver==1.5.1
+ + lazy-loader==0.6
+ + matplotlib==3.10.9
+ + omegaconf==2.3.1
+ + onnxruntime==1.16.3
+ + portalocker==4.4.0
+ + protobuf==7.36.2
+ + pycocotools==2.0.11
+ + pyparsing==3.3.3
+ + python-dateutil==2.9.0.post0
+ + scikit-image==0.25.2
+ - scipy==1.11.1
+ + scipy==1.15.3
+ + six==1.17.0
+ + tabulate==0.10.0
+ + termcolor==3.3.0
+ + tifffile==2025.5.10
+ + yacs==0.1.8
+/workspace/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:1204: UserWarning: `local_dir_use_symlinks` parameter is deprecated and will be ignored. The process to download files to a local folder has been updated and do not rely on symlinks anymore. You only need to pass a destination folder as`local_dir`.
+For more details, check out https://huggingface.co/docs/huggingface_hub/main/en/guides/download#download-files-to-local-folder.
+  warnings.warn(
+Using Python 3.9.25 environment at: venv_catvton
+Resolved 34 packages in 1.81s
+   Building iopath==0.1.10
+   Building antlr4-python3-runtime==4.9.3
+   Building fvcore==0.1.5.post20221221
+Downloading fonttools (4.6MiB)
+Downloading kiwisolver (1.5MiB)
+Downloading scikit-image (14.2MiB)
+Downloading matplotlib (7.9MiB)
+Downloading opencv-python-headless (47.7MiB)
+ Downloaded kiwisolver
+ Downloaded fonttools
+Downloading av (37.3MiB)
+ Downloaded matplotlib
+ Downloaded scikit-image
+      Built iopath==0.1.10
+      Built fvcore==0.1.5.post20221221
+      Built antlr4-python3-runtime==4.9.3
+ Downloaded opencv-python-headless
+ Downloaded av
+Prepared 25 packages in 4.04s
+Installed 25 packages in 196ms
+ + antlr4-python3-runtime==4.9.3
+ + av==15.1.0
+ + cloudpickle==3.1.2
+ + contourpy==1.3.0
+ + cycler==0.12.1
+ + fonttools==4.60.2
+ + fvcore==0.1.5.post20221221
+ + imageio==2.37.2
+ + importlib-resources==6.5.2
+ + iopath==0.1.10
+ + kiwisolver==1.4.7
+ + lazy-loader==0.6
+ + matplotlib==3.9.4
+ + omegaconf==2.3.1
+ + opencv-python-headless==4.11.0.86
+ + portalocker==3.2.0
+ + pycocotools==2.0.11
+ + pyparsing==3.3.3
+ + python-dateutil==2.9.0.post0
+ + scikit-image==0.24.0
+ + six==1.17.0
+ + tabulate==0.9.0
+ + termcolor==3.1.0
+ + tifffile==2024.8.30
+ + yacs==0.1.8
+Cloning into 'FastFit'...
+Using CPython 3.10.21
+Creating virtual environment at: venv_fastfit
+Activate with: source venv_fastfit/bin/activate
+Using Python 3.10.21 environment at: venv_fastfit
+Resolved 25 packages in 925ms
+Downloading nvidia-nccl-cu12 (168.1MiB)
+Downloading nvidia-cufft-cu12 (116.0MiB)
+Downloading sympy (6.0MiB)
+Downloading numpy (16.0MiB)
+Downloading networkx (1.6MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (22.6MiB)
+Downloading nvidia-cusparse-cu12 (186.9MiB)
+Downloading nvidia-cublas-cu12 (391.6MiB)
+Downloading pillow (6.6MiB)
+Downloading nvidia-cudnn-cu12 (634.0MiB)
+Downloading torch (762.1MiB)
+Downloading torchvision (6.7MiB)
+Downloading triton (199.7MiB)
+Downloading nvidia-cusolver-cu12 (118.4MiB)
+Downloading nvidia-cuda-cupti-cu12 (13.5MiB)
+Downloading nvidia-nvjitlink-cu12 (37.9MiB)
+Downloading nvidia-curand-cu12 (53.9MiB)
+ Downloaded networkx
+ Downloaded torchvision
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cudnn-cu12
+ Downloaded triton
+ Downloaded torch
+Prepared 25 packages in 13.84s
+Installed 25 packages in 2.72s
+ + filelock==3.32.3
+ + fsspec==2026.7.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + mpmath==1.3.0
+ + networkx==3.4.2
+ + numpy==2.2.6
+ + nvidia-cublas-cu12==12.1.3.1
+ + nvidia-cuda-cupti-cu12==12.1.105
+ + nvidia-cuda-nvrtc-cu12==12.1.105
+ + nvidia-cuda-runtime-cu12==12.1.105
+ + nvidia-cudnn-cu12==9.1.0.70
+ + nvidia-cufft-cu12==11.0.2.54
+ + nvidia-curand-cu12==10.3.2.106
+ + nvidia-cusolver-cu12==11.4.5.107
+ + nvidia-cusparse-cu12==12.1.0.106
+ + nvidia-nccl-cu12==2.20.5
+ + nvidia-nvjitlink-cu12==12.9.86
+ + nvidia-nvtx-cu12==12.1.105
+ + pillow==12.3.0
+ + sympy==1.14.0
+ + torch==2.4.0+cu121
+ + torchvision==0.19.0+cu121
+ + triton==3.0.0
+ + typing-extensions==4.16.0
+Using Python 3.10.21 environment at: venv_fastfit
+Resolved 77 packages in 1.90s
+   Building antlr4-python3-runtime==4.9.3
+   Building fvcore==0.1.5.post20221221
+   Building iopath==0.1.10
+Downloading hf-xet (4.3MiB)
+Downloading scipy (35.9MiB)
+Downloading av (34.9MiB)
+Downloading onnxruntime (16.6MiB)
+Downloading tokenizers (2.9MiB)
+Downloading fonttools (5.0MiB)
+Downloading opencv-python-headless (47.7MiB)
+Downloading kiwisolver (1.6MiB)
+Downloading transformers (9.6MiB)
+Downloading hf-transfer (3.4MiB)
+Downloading numpy (17.4MiB)
+Downloading diffusers (3.4MiB)
+Downloading matplotlib (8.4MiB)
+Downloading scikit-image (14.1MiB)
+ Downloaded kiwisolver
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded diffusers
+ Downloaded hf-transfer
+ Downloaded fonttools
+ Downloaded matplotlib
+ Downloaded transformers
+      Built iopath==0.1.10
+      Built fvcore==0.1.5.post20221221
+ Downloaded onnxruntime
+ Downloaded scikit-image
+      Built antlr4-python3-runtime==4.9.3
+ Downloaded numpy
+ Downloaded av
+ Downloaded scipy
+ Downloaded opencv-python-headless
+Prepared 54 packages in 709ms
+Uninstalled 1 package in 58ms
+Installed 54 packages in 582ms
+ + accelerate==1.1.1
+ + antlr4-python3-runtime==4.9.3
+ + av==17.1.0
+ + certifi==2026.7.22
+ + charset-normalizer==3.5.2
+ + cloudpickle==3.1.2
+ + coloredlogs==15.0.1
+ + contourpy==1.3.2
+ + cycler==0.12.1
+ + diffusers==0.33.1
+ + einops==0.8.2
+ + flatbuffers==25.12.19
+ + fonttools==4.65.0
+ + fvcore==0.1.5.post20221221
+ + hf-transfer==0.1.9
+ + hf-xet==1.6.0
+ + huggingface-hub==0.36.2
+ + humanfriendly==10.0
+ + idna==3.20
+ + imageio==2.38.0
+ + importlib-metadata==9.0.1
+ + iopath==0.1.10
+ + kiwisolver==1.5.1
+ + lazy-loader==0.6
+ + matplotlib==3.10.9
+ - numpy==2.2.6
+ + numpy==1.26.4
+ + omegaconf==2.3.1
+ + onnxruntime==1.23.2
+ + opencv-python-headless==4.11.0.86
+ + packaging==26.3
+ + portalocker==4.4.0
+ + prettytable==3.18.0
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + pycocotools==2.0.11
+ + pyparsing==3.3.3
+ + python-dateutil==2.9.0.post0
+ + pyyaml==6.0.3
+ + regex==2026.9.29
+ + requests==2.34.2
+ + safetensors==0.8.0
+ + scikit-image==0.25.2
+ + scipy==1.15.3
+ + six==1.17.0
+ + tabulate==0.10.0
+ + termcolor==3.3.0
+ + tifffile==2025.5.10
+ + tokenizers==0.20.3
+ + tqdm==4.70.1
+ + transformers==4.46.3
+ + urllib3==2.8.0
+ + wcwidth==0.9.2
+ + yacs==0.1.8
+ + zipp==4.1.1
+Using Python 3.10.21 environment at: venv_fastfit
+Resolved 1 package in 177ms
+Prepared 1 package in 113ms
+Installed 1 package in 9ms
+ + easy-dwpose==1.0.2
+>>> Kiểm tra import
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/workspace/IDM-VTON/gradio_demo/apply_net.py", line 18, in <module>
+    from densepose import add_densepose_config
+  File "/workspace/IDM-VTON/gradio_demo/densepose/__init__.py", line 2, in <module>
+    from .data.datasets import builtin  # just to register data
+  File "/workspace/IDM-VTON/gradio_demo/densepose/data/__init__.py", line 4, in <module>
+    from .build import (
+  File "/workspace/IDM-VTON/gradio_demo/densepose/data/build.py", line 43, in <module>
+    from .video import (
+  File "/workspace/IDM-VTON/gradio_demo/densepose/data/video/__init__.py", line 12, in <module>
+    from .video_keyframe_dataset import (
+  File "/workspace/IDM-VTON/gradio_demo/densepose/data/video/video_keyframe_dataset.py", line 8, in <module>
+    import av
+ModuleNotFoundError: No module named 'av'
+Using Python 3.10.21 environment at: venv
+Resolved 38 packages in 336ms
+Downloading av (34.9MiB)
+ Downloaded av
+Prepared 1 package in 495ms
+Installed 1 package in 133ms
+ + av==17.1.0
+/workspace/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:1204: UserWarning: `local_dir_use_symlinks` parameter is deprecated and will be ignored. The process to download files to a local folder has been updated and do not rely on symlinks anymore. You only need to pass a destination folder as`local_dir`.
+For more details, check out https://huggingface.co/docs/huggingface_hub/main/en/guides/download#download-files-to-local-folder.
+  warnings.warn(
+Using Python 3.9.25 environment at: venv_catvton
+Checked 12 packages in 115ms
+Using Python 3.10.21 environment at: venv_fastfit
+Checked 2 packages in 138ms
+Using Python 3.10.21 environment at: venv_fastfit
+Checked 22 packages in 131ms
+Using Python 3.10.21 environment at: venv_fastfit
+Resolved 1 package in 118ms
+Checked 1 package in 0.09ms
+>>> Kiểm tra import
+IDM-VTON OK
+CatVTON OK
+FastFit OK
+IDM-VTON/ckpt/densepose:
+total 251904
+drwxrwxr-x 2 root root        44 Oct  5 18:57 .
+drwxrwxr-x 8 root root       140 Oct  5 18:57 ..
+-rw-rw-r-- 1 root root 255757821 Oct  5 18:57 model_final_162be9.pkl
+
+IDM-VTON/ckpt/humanparsing:
+total 528384
+drwxrwxr-x 2 root root        66 Oct  5 18:57 .
+drwxrwxr-x 8 root root       140 Oct  5 18:57 ..
+-rw-rw-r-- 1 root root 266859305 Oct  5 18:57 parsing_atr.onnx
+-rw-rw-r-- 1 root root 266863411 Oct  5 18:57 parsing_lip.onnx
+
+IDM-VTON/ckpt/openpose/ckpts:
+total 227328
+drwxrwxr-x 2 root root        41 Oct  5 18:57 .
+drwxrwxr-x 3 root root        48 Oct  5 18:57 ..
+-rw-rw-r-- 1 root root 209267595 Oct  5 18:57 body_pose_model.pth
+Xong. Tiếp theo: SMOKE=1 bash /workspace/scripts/run_compare.sh
+NVIDIA H100 80GB HBM3, 81559 MiB
+>>> Bắt đầu idm (log: /workspace/results/compare_smoke/idm.log)
+>>> Bắt đầu catvton (log: /workspace/results/compare_smoke/catvton.log)
+>>> Bắt đầu fastfit (log: /workspace/results/compare_smoke/fastfit.log)
+>>> idm: OK  (đuôi log:)
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  1.43it/s]100%|██████████| 1/1 [00:00<00:00,  1.43it/s]
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:00<00:05,  5.61it/s]  7%|▋         | 2/30 [00:00<00:04,  5.67it/s] 10%|█         | 3/30 [00:00<00:04,  5.70it/s] 13%|█▎        | 4/30 [00:00<00:04,  5.71it/s] 17%|█▋        | 5/30 [00:00<00:04,  5.72it/s] 20%|██        | 6/30 [00:01<00:04,  5.72it/s] 23%|██▎       | 7/30 [00:01<00:04,  5.71it/s] 27%|██▋       | 8/30 [00:01<00:03,  5.71it/s] 30%|███       | 9/30 [00:01<00:03,  5.70it/s] 33%|███▎      | 10/30 [00:01<00:03,  5.77it/s] 37%|███▋      | 11/30 [00:01<00:03,  6.09it/s] 40%|████      | 12/30 [00:02<00:02,  6.37it/s] 43%|████▎     | 13/30 [00:02<00:02,  6.57it/s] 47%|████▋     | 14/30 [00:02<00:02,  6.70it/s] 50%|█████     | 15/30 [00:02<00:02,  6.88it/s] 53%|█████▎    | 16/30 [00:02<00:02,  6.87it/s] 57%|█████▋    | 17/30 [00:02<00:01,  6.94it/s] 60%|██████    | 18/30 [00:02<00:01,  6.96it/s] 63%|██████▎   | 19/30 [00:03<00:01,  6.98it/s] 67%|██████▋   | 20/30 [00:03<00:01,  7.06it/s] 70%|███████   | 21/30 [00:03<00:01,  7.01it/s] 73%|███████▎  | 22/30 [00:03<00:01,  7.08it/s] 77%|███████▋  | 23/30 [00:03<00:00,  7.08it/s] 80%|████████  | 24/30 [00:03<00:00,  7.05it/s] 83%|████████▎ | 25/30 [00:03<00:00,  7.09it/s] 87%|████████▋ | 26/30 [00:04<00:00,  7.04it/s] 90%|█████████ | 27/30 [00:04<00:00,  7.07it/s] 93%|█████████▎| 28/30 [00:04<00:00,  7.09it/s] 97%|█████████▋| 29/30 [00:04<00:00,  7.13it/s]100%|██████████| 30/30 [00:04<00:00,  7.17it/s]100%|██████████| 30/30 [00:04<00:00,  6.57it/s]
+Xong /workspace/results/compare_smoke/wild/idm
+>>> catvton: OK  (đuôi log:)
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:09,  5.22it/s]  4%|▍         | 2/50 [00:00<00:09,  5.22it/s]  6%|▌         | 3/50 [00:00<00:09,  5.21it/s]  8%|▊         | 4/50 [00:00<00:08,  5.22it/s] 10%|█         | 5/50 [00:00<00:08,  5.22it/s] 12%|█▏        | 6/50 [00:01<00:08,  5.22it/s] 14%|█▍        | 7/50 [00:01<00:08,  5.22it/s] 16%|█▌        | 8/50 [00:01<00:08,  5.22it/s] 18%|█▊        | 9/50 [00:01<00:07,  5.22it/s] 20%|██        | 10/50 [00:01<00:07,  5.22it/s] 22%|██▏       | 11/50 [00:02<00:07,  5.22it/s] 24%|██▍       | 12/50 [00:02<00:07,  5.22it/s] 26%|██▌       | 13/50 [00:02<00:07,  5.19it/s] 28%|██▊       | 14/50 [00:02<00:06,  5.18it/s] 30%|███       | 15/50 [00:02<00:06,  5.16it/s] 32%|███▏      | 16/50 [00:03<00:06,  5.17it/s] 34%|███▍      | 17/50 [00:03<00:06,  5.15it/s] 36%|███▌      | 18/50 [00:03<00:06,  5.18it/s] 38%|███▊      | 19/50 [00:03<00:05,  5.18it/s] 40%|████      | 20/50 [00:03<00:05,  5.19it/s] 42%|████▏     | 21/50 [00:04<00:05,  5.22it/s] 44%|████▍     | 22/50 [00:04<00:05,  5.24it/s] 46%|████▌     | 23/50 [00:04<00:05,  5.25it/s] 48%|████▊     | 24/50 [00:04<00:04,  5.26it/s] 50%|█████     | 25/50 [00:04<00:04,  5.26it/s] 52%|█████▏    | 26/50 [00:04<00:04,  5.26it/s] 54%|█████▍    | 27/50 [00:05<00:04,  5.36it/s] 58%|█████▊    | 29/50 [00:05<00:02,  7.01it/s] 60%|██████    | 30/50 [00:05<00:02,  7.45it/s] 62%|██████▏   | 31/50 [00:05<00:02,  6.61it/s] 64%|██████▍   | 32/50 [00:05<00:03,  5.21it/s] 66%|██████▌   | 33/50 [00:06<00:03,  4.49it/s] 68%|██████▊   | 34/50 [00:06<00:03,  4.64it/s] 70%|███████   | 35/50 [00:06<00:04,  3.30it/s] 72%|███████▏  | 36/50 [00:07<00:05,  2.39it/s] 74%|███████▍  | 37/50 [00:08<00:06,  1.88it/s] 76%|███████▌  | 38/50 [00:09<00:07,  1.64it/s] 78%|███████▊  | 39/50 [00:10<00:07,  1.44it/s] 80%|████████  | 40/50 [00:10<00:06,  1.50it/s] 82%|████████▏ | 41/50 [00:11<00:05,  1.78it/s] 84%|████████▍ | 42/50 [00:11<00:04,  1.95it/s] 86%|████████▌ | 43/50 [00:11<00:03,  2.11it/s] 88%|████████▊ | 44/50 [00:12<00:02,  2.21it/s] 90%|█████████ | 45/50 [00:12<00:02,  2.29it/s] 92%|█████████▏| 46/50 [00:12<00:01,  2.71it/s] 96%|█████████▌| 48/50 [00:13<00:00,  4.12it/s]100%|██████████| 50/50 [00:13<00:00,  5.06it/s]100%|██████████| 50/50 [00:13<00:00,  3.76it/s]
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:09,  5.29it/s]  4%|▍         | 2/50 [00:00<00:09,  5.28it/s]  6%|▌         | 3/50 [00:00<00:08,  5.28it/s]  8%|▊         | 4/50 [00:00<00:08,  5.28it/s] 10%|█         | 5/50 [00:00<00:08,  5.28it/s] 12%|█▏        | 6/50 [00:01<00:08,  5.28it/s] 14%|█▍        | 7/50 [00:01<00:08,  5.27it/s] 16%|█▌        | 8/50 [00:01<00:07,  5.27it/s] 18%|█▊        | 9/50 [00:01<00:07,  5.27it/s] 20%|██        | 10/50 [00:01<00:07,  5.27it/s] 22%|██▏       | 11/50 [00:02<00:07,  5.27it/s] 24%|██▍       | 12/50 [00:02<00:07,  5.27it/s] 26%|██▌       | 13/50 [00:02<00:07,  5.27it/s] 28%|██▊       | 14/50 [00:02<00:06,  5.27it/s] 30%|███       | 15/50 [00:02<00:06,  5.28it/s] 32%|███▏      | 16/50 [00:03<00:06,  5.27it/s] 34%|███▍      | 17/50 [00:03<00:06,  5.29it/s] 36%|███▌      | 18/50 [00:03<00:06,  5.30it/s] 38%|███▊      | 19/50 [00:03<00:05,  5.30it/s] 40%|████      | 20/50 [00:03<00:05,  5.30it/s] 42%|████▏     | 21/50 [00:03<00:05,  5.30it/s] 44%|████▍     | 22/50 [00:04<00:05,  5.31it/s] 46%|████▌     | 23/50 [00:04<00:05,  5.31it/s] 48%|████▊     | 24/50 [00:04<00:04,  5.32it/s] 50%|█████     | 25/50 [00:04<00:04,  5.32it/s] 52%|█████▏    | 26/50 [00:04<00:04,  5.32it/s] 54%|█████▍    | 27/50 [00:05<00:04,  5.32it/s] 56%|█████▌    | 28/50 [00:05<00:04,  5.32it/s] 58%|█████▊    | 29/50 [00:05<00:03,  5.32it/s] 60%|██████    | 30/50 [00:05<00:03,  5.23it/s] 62%|██████▏   | 31/50 [00:05<00:03,  5.48it/s] 66%|██████▌   | 33/50 [00:06<00:02,  7.12it/s] 70%|███████   | 35/50 [00:06<00:01,  8.27it/s] 74%|███████▍  | 37/50 [00:06<00:01,  9.07it/s] 78%|███████▊  | 39/50 [00:06<00:01,  9.64it/s] 82%|████████▏ | 41/50 [00:06<00:00, 10.04it/s] 86%|████████▌ | 43/50 [00:06<00:00, 10.32it/s] 90%|█████████ | 45/50 [00:07<00:00, 10.53it/s] 94%|█████████▍| 47/50 [00:07<00:00, 10.67it/s] 98%|█████████▊| 49/50 [00:07<00:00, 10.77it/s]100%|██████████| 50/50 [00:07<00:00,  6.60it/s]
+Xong /workspace/results/compare_smoke/wild/catvton
+>>> fastfit: OK  (đuôi log:)
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:04,  9.94it/s]  6%|▌         | 3/50 [00:00<00:03, 11.98it/s] 10%|█         | 5/50 [00:00<00:03, 12.45it/s] 14%|█▍        | 7/50 [00:00<00:03, 12.66it/s] 18%|█▊        | 9/50 [00:00<00:03, 12.77it/s] 22%|██▏       | 11/50 [00:00<00:03, 11.97it/s] 26%|██▌       | 13/50 [00:01<00:03, 11.57it/s] 30%|███       | 15/50 [00:01<00:03,  8.79it/s] 34%|███▍      | 17/50 [00:01<00:03,  9.65it/s] 38%|███▊      | 19/50 [00:01<00:03,  9.93it/s] 42%|████▏     | 21/50 [00:01<00:02, 10.67it/s] 46%|████▌     | 23/50 [00:02<00:03,  7.87it/s] 48%|████▊     | 24/50 [00:02<00:03,  7.21it/s] 50%|█████     | 25/50 [00:02<00:03,  6.73it/s] 52%|█████▏    | 26/50 [00:02<00:03,  6.36it/s] 54%|█████▍    | 27/50 [00:03<00:03,  6.07it/s] 56%|█████▌    | 28/50 [00:03<00:03,  5.87it/s] 58%|█████▊    | 29/50 [00:03<00:03,  5.72it/s] 60%|██████    | 30/50 [00:03<00:03,  5.61it/s] 62%|██████▏   | 31/50 [00:03<00:03,  5.54it/s] 64%|██████▍   | 32/50 [00:04<00:03,  5.48it/s] 66%|██████▌   | 33/50 [00:04<00:03,  5.44it/s] 68%|██████▊   | 34/50 [00:04<00:02,  5.41it/s] 70%|███████   | 35/50 [00:04<00:02,  5.39it/s] 72%|███████▏  | 36/50 [00:04<00:02,  5.38it/s] 74%|███████▍  | 37/50 [00:04<00:02,  5.38it/s] 76%|███████▌  | 38/50 [00:05<00:02,  5.38it/s] 78%|███████▊  | 39/50 [00:05<00:02,  5.38it/s] 80%|████████  | 40/50 [00:05<00:01,  5.36it/s] 82%|████████▏ | 41/50 [00:05<00:01,  5.37it/s] 84%|████████▍ | 42/50 [00:05<00:01,  5.36it/s] 86%|████████▌ | 43/50 [00:06<00:01,  5.35it/s] 88%|████████▊ | 44/50 [00:06<00:01,  5.36it/s] 90%|█████████ | 45/50 [00:06<00:00,  5.37it/s] 92%|█████████▏| 46/50 [00:06<00:00,  5.38it/s] 94%|█████████▍| 47/50 [00:06<00:00,  5.39it/s] 96%|█████████▌| 48/50 [00:07<00:00,  5.39it/s] 98%|█████████▊| 49/50 [00:07<00:00,  5.39it/s]100%|██████████| 50/50 [00:07<00:00,  5.49it/s]100%|██████████| 50/50 [00:07<00:00,  6.78it/s]
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:06,  7.12it/s]  6%|▌         | 3/50 [00:00<00:04, 10.65it/s] 10%|█         | 5/50 [00:00<00:03, 11.70it/s] 14%|█▍        | 7/50 [00:00<00:03, 12.13it/s] 18%|█▊        | 9/50 [00:00<00:03, 12.41it/s] 22%|██▏       | 11/50 [00:00<00:03, 11.89it/s] 26%|██▌       | 13/50 [00:01<00:03, 11.47it/s] 30%|███       | 15/50 [00:01<00:03, 10.02it/s] 34%|███▍      | 17/50 [00:01<00:03, 10.64it/s] 38%|███▊      | 19/50 [00:01<00:02, 10.65it/s] 42%|████▏     | 21/50 [00:02<00:03,  8.12it/s] 44%|████▍     | 22/50 [00:02<00:03,  7.45it/s] 46%|████▌     | 23/50 [00:02<00:03,  6.91it/s] 48%|████▊     | 24/50 [00:02<00:03,  6.50it/s] 50%|█████     | 25/50 [00:02<00:04,  6.20it/s] 52%|█████▏    | 26/50 [00:03<00:04,  5.97it/s] 54%|█████▍    | 27/50 [00:03<00:03,  5.80it/s] 56%|█████▌    | 28/50 [00:03<00:03,  5.68it/s] 58%|█████▊    | 29/50 [00:03<00:03,  5.60it/s] 60%|██████    | 30/50 [00:03<00:03,  5.54it/s] 62%|██████▏   | 31/50 [00:03<00:03,  5.50it/s] 64%|██████▍   | 32/50 [00:04<00:03,  5.47it/s] 66%|██████▌   | 33/50 [00:04<00:03,  5.45it/s] 68%|██████▊   | 34/50 [00:04<00:02,  5.44it/s] 70%|███████   | 35/50 [00:04<00:02,  5.43it/s] 72%|███████▏  | 36/50 [00:04<00:02,  5.42it/s] 74%|███████▍  | 37/50 [00:05<00:02,  5.45it/s] 76%|███████▌  | 38/50 [00:05<00:02,  5.50it/s] 78%|███████▊  | 39/50 [00:05<00:02,  5.46it/s] 80%|████████  | 40/50 [00:05<00:01,  5.42it/s] 82%|████████▏ | 41/50 [00:05<00:01,  5.39it/s] 84%|████████▍ | 42/50 [00:05<00:01,  5.37it/s] 86%|████████▌ | 43/50 [00:06<00:01,  5.35it/s] 88%|████████▊ | 44/50 [00:06<00:01,  5.35it/s] 90%|█████████ | 45/50 [00:06<00:00,  5.34it/s] 92%|█████████▏| 46/50 [00:06<00:00,  5.33it/s] 94%|█████████▍| 47/50 [00:06<00:00,  5.33it/s] 96%|█████████▌| 48/50 [00:07<00:00,  5.33it/s] 98%|█████████▊| 49/50 [00:07<00:00,  5.33it/s]100%|██████████| 50/50 [00:07<00:00,  5.39it/s]100%|██████████| 50/50 [00:07<00:00,  6.67it/s]
+Xong /workspace/results/compare_smoke/wild/fastfit
+>>> [A] SSIM / LPIPS (cùng một code cho cả 3 model)
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+  0%|          | 0.00/233M [00:00<?, ?B/s]  5%|▌         | 12.5M/233M [00:00<00:01, 131MB/s] 11%|█         | 24.9M/233M [00:00<00:01, 119MB/s] 16%|█▌        | 36.3M/233M [00:00<00:01, 116MB/s] 22%|██▏       | 51.9M/233M [00:00<00:01, 134MB/s] 29%|██▉       | 67.3M/233M [00:00<00:01, 143MB/s] 35%|███▍      | 81.1M/233M [00:00<00:01, 102MB/s] 40%|███▉      | 92.2M/233M [00:00<00:01, 101MB/s] 45%|████▍     | 104M/233M [00:00<00:01, 107MB/s]  54%|█████▎    | 125M/233M [00:01<00:00, 136MB/s] 60%|██████    | 140M/233M [00:01<00:00, 143MB/s] 68%|██████▊   | 158M/233M [00:01<00:00, 156MB/s] 76%|███████▌  | 177M/233M [00:01<00:00, 168MB/s] 84%|████████▎ | 195M/233M [00:01<00:00, 174MB/s] 91%|█████████ | 212M/233M [00:01<00:00, 157MB/s] 98%|█████████▊| 227M/233M [00:01<00:00, 141MB/s]100%|██████████| 233M/233M [00:01<00:00, 135MB/s]
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/venv/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+catvton_dresses              n=   2  SSIM=0.8867  LPIPS=0.1611
+catvton_lower_body           n=   2  SSIM=0.8821  LPIPS=0.0892
+catvton_upper_body           n=   2  SSIM=0.9210  LPIPS=0.0806
+idm_dresses                  n=   2  SSIM=0.9225  LPIPS=0.0936
+idm_lower_body               n=   2  SSIM=0.8952  LPIPS=0.0744
+idm_upper_body               n=   2  SSIM=0.9303  LPIPS=0.0640
+>>> [B] Ảnh đời thường: số ảnh OK / lỗi tiền xử lý / tốc độ
+idm      wild: 3/3 ảnh OK, lỗi 0, trung vị 9.3 s/ảnh (gồm tiền xử lý)
+catvton  wild: 3/3 ảnh OK, lỗi 0, trung vị 15.9 s/ảnh (gồm tiền xử lý)
+fastfit  wild: 3/3 ảnh OK, lỗi 0, trung vị 15.9 s/ảnh (gồm tiền xử lý)
+>>> Xong. Tải về máy local: rsync -avP -e 'ssh -p PORT' root@HOST:/workspace/results/compare_smoke results/

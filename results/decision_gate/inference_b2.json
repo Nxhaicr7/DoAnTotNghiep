@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "batch": 2,
+  "n_images": 8,
+  "repeats": 3,
+  "warmup_run": {
+    "sec_per_image": 3.818,
+    "peak_vram_allocated_GB": 20.09,
+    "peak_vram_reserved_GB": 23.93
+  },
+  "runs": [
+    {
+      "sec_per_image": 3.612,
+      "peak_vram_allocated_GB": 20.09,
+      "peak_vram_reserved_GB": 23.93
+    },
+    {
+      "sec_per_image": 3.733,
+      "peak_vram_allocated_GB": 20.09,
+      "peak_vram_reserved_GB": 23.93
+    },
+    {
+      "sec_per_image": 3.596,
+      "peak_vram_allocated_GB": 20.09,
+      "peak_vram_reserved_GB": 23.93
+    }
+  ],
+  "sec_per_image_mean": 3.647,
+  "sec_per_image_std": 0.061,
+  "peak_vram_allocated_GB_max": 20.09,
+  "gpu_temp_C_end": 57,
+  "gpu_clock_MHz_end": 1980
+}

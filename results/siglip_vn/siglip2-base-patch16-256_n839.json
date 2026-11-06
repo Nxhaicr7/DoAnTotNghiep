@@ -1,0 +1,47 @@
+{
+  "model": "google/siglip2-base-patch16-256",
+  "n": 839,
+  "query_ms": 5.7,
+  "vram_query_gb": 0.72,
+  "vram_peak_gb": 0.8,
+  "q_short": {
+    "R@1": 16.8,
+    "R@5": 42.4,
+    "R@10": 55.2,
+    "median_rank": 8
+  },
+  "q_short_flat": {
+    "R@1": 7.2,
+    "R@5": 27.0,
+    "R@10": 40.9,
+    "median_rank": 16,
+    "n": 318
+  },
+  "q_short_first": {
+    "R@1": 22.6,
+    "R@5": 51.8,
+    "R@10": 63.9,
+    "median_rank": 5,
+    "n": 521
+  },
+  "q_long": {
+    "R@1": 11.7,
+    "R@5": 27.8,
+    "R@10": 37.8,
+    "median_rank": 20
+  },
+  "q_long_flat": {
+    "R@1": 5.7,
+    "R@5": 16.4,
+    "R@10": 25.8,
+    "median_rank": 30,
+    "n": 318
+  },
+  "q_long_first": {
+    "R@1": 15.4,
+    "R@5": 34.7,
+    "R@10": 45.1,
+    "median_rank": 13,
+    "n": 521
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "n_images": 2032,
+  "eval_size": "768x1024",
+  "ssim_mean": 0.8631,
+  "lpips_mean": 0.1017,
+  "peak_vram_mib": 33401,
+  "load_and_first_batch_s": 28.6,
+  "sec_per_image": 7.55
+}
