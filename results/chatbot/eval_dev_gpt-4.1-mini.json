@@ -1,0 +1,2557 @@
+{
+ "model": "gpt-4.1-mini",
+ "temperature": 0,
+ "split": "dev",
+ "n": 30,
+ "system": {
+  "n": 30,
+  "ProductIdValidity_raw": 1.0,
+  "ProductIdValidity_shown": 1.0,
+  "ConstraintAdherence": 1.0,
+  "Coverage": 1.0,
+  "Groundedness": 1.0,
+  "ids_raw": 130,
+  "ids_shown": 130,
+  "tokens": [
+   69786,
+   4209
+  ],
+  "mean_seconds": 2.68,
+  "Coverage_by_type": {
+   "search": 1.0,
+   "outfit": 1.0,
+   "cart_outfit": 1.0,
+   "policy": 1.0,
+   "size": 1.0,
+   "refuse": 1.0,
+   "multiturn": 1.0
+  }
+ },
+ "baseline": {
+  "n": 30,
+  "ProductIdValidity_raw": 1.0,
+  "ProductIdValidity_shown": 1.0,
+  "ConstraintAdherence": 1.0,
+  "Coverage": 0.9,
+  "Groundedness": 1.0,
+  "ids_raw": 85,
+  "ids_shown": 85,
+  "tokens": [
+   60246,
+   2846
+  ],
+  "mean_seconds": 1.56,
+  "Coverage_by_type": {
+   "search": 0.75,
+   "outfit": 1.0,
+   "cart_outfit": 1.0,
+   "policy": 1.0,
+   "size": 1.0,
+   "refuse": 1.0,
+   "multiturn": 1.0
+  }
+ },
+ "scenarios": [
+  {
+   "id": "s004",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Áo khoác nam mặc mùa đông"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "M",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn tham khảo một số áo khoác nam mùa đông ấm áp và thời trang sau nhé.",
+    "shown": [
+     "1071954720",
+     "1070188359",
+     "1069255351",
+     "1057617365",
+     "1058146826",
+     "1057047940"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo khoác nam mùa đông",
+       "category": "upper",
+       "gender": "M",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2343,
+     95
+    ],
+    "seconds": 2.36
+   },
+   "candidates": [
+    "1057047940",
+    "1057617365",
+    "1058146826",
+    "1069255351",
+    "1070188359",
+    "1071954720"
+   ],
+   "baseline": {
+    "n_raw": 3,
+    "n_valid_raw": 3,
+    "n_shown": 3,
+    "n_good": 3,
+    "n_valid_shown": 3,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     990000.0,
+     1399000.0,
+     2550000.0
+    ],
+    "answer": "Bạn có thể tham khảo các áo khoác nam phù hợp mặc mùa đông như áo khoác phao 3 lớp lót bông cổ cao FWCF005 giá 990.000đ, áo khoác phao 3 lớp trơn chần bông cổ cao GWCF302 giá 1.399.000đ, hoặc áo khoác nhồi bông kẻ Aristino AJK010BS0 giá 2.550.000đ. Các sản phẩm này giữ ấm tốt và đa dạng màu sắc.",
+    "shown": [
+     "1058146826",
+     "1071954720",
+     "1069255351"
+    ],
+    "tokens": [
+     2010,
+     130
+    ],
+    "seconds": 1.66
+   }
+  },
+  {
+   "id": "s005",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "tìm áo thun nữ màu đen"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "F",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 7,
+    "n_valid_raw": 7,
+    "n_shown": 7,
+    "n_good": 7,
+    "n_valid_shown": 7,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mình tìm được một số áo thun nữ màu đen cho bạn tham khảo nhé.",
+    "shown": [
+     "4206568",
+     "4028278",
+     "3300135",
+     "3329269",
+     "3536912",
+     "4098822",
+     "4070671"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo thun đen",
+       "category": "upper",
+       "gender": "F",
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     2366,
+     91
+    ],
+    "seconds": 2.21
+   },
+   "candidates": [
+    "3300135",
+    "3329269",
+    "3536912",
+    "3947491",
+    "4028278",
+    "4070671",
+    "4098822",
+    "4206568"
+   ],
+   "baseline": {
+    "n_raw": 5,
+    "n_valid_raw": 5,
+    "n_shown": 5,
+    "n_good": 5,
+    "n_valid_shown": 5,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Dưới đây là một số áo thun nữ màu đen bạn có thể tham khảo: áo thun tay ngắn logo C đen, áo thun cotton đen N ESSENTIAL COTTON TEE IN BLACK, áo phông basic unisex màu đen, áo ôm cắt cong màu đen, áo len tay lỡ đen.",
+    "shown": [
+     "3329269",
+     "4028278",
+     "4070671",
+     "4098822",
+     "4206568"
+    ],
+    "tokens": [
+     2033,
+     103
+    ],
+    "seconds": 1.44
+   }
+  },
+  {
+   "id": "s009",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Đầm nữ dưới 1 triệu"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "dress"
+    ],
+    "gender": "F",
+    "max_price": 1000000,
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1000000.0,
+     771000.0,
+     828000.0,
+     965000.0,
+     907000.0,
+     355000.0,
+     310000.0,
+     918000.0,
+     743000.0
+    ],
+    "answer": "Dưới 1 triệu bạn có thể tham khảo các mẫu đầm nữ như đầm denim xếp ly xanh đậm (771.000đ), đầm len xếp ly bất đối xứng màu đen (828.000đ), đầm ôm gân màu đen (965.000đ), đầm denim nhún nơ xanh (907.000đ), đầm chân váy xếp ly len mini đen (355.000đ), đầm mini nhún tầng đen (310.000đ), đầm bấm cúc chần bông (918.000đ), đầm dài cơ bản (743.000đ). Bạn thích kiểu nào mình tư vấn thêm nhé!",
+    "shown": [
+     "2809342",
+     "5935644",
+     "5449344",
+     "2638369",
+     "2953411",
+     "5073230",
+     "2316942",
+     "2083427"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "đầm nữ",
+       "category": "dress",
+       "gender": "F",
+       "max_price": 1000000,
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     2366,
+     230
+    ],
+    "seconds": 2.83
+   },
+   "candidates": [
+    "2083427",
+    "2316942",
+    "2638369",
+    "2809342",
+    "2953411",
+    "5073230",
+    "5449344",
+    "5935644"
+   ],
+   "baseline": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1000000.0,
+     743000.0,
+     918000.0,
+     907000.0,
+     771000.0,
+     355000.0,
+     310000.0,
+     965000.0,
+     828000.0
+    ],
+    "answer": "Dưới 1 triệu bạn có thể tham khảo các mẫu đầm nữ sau: đầm dài cơ bản giá 743.000đ, đầm bấm cúc chần bông giá 918.000đ, đầm denim nhún nơ màu xanh giá 907.000đ, đầm denim xếp ly màu xanh đậm giá 771.000đ, đầm chân váy xếp ly len mini đen giá 355.000đ, đầm mini nhún tầng đen giá 310.000đ, đầm ôm gân màu đen giá 965.000đ, đầm len xếp ly bất đối xứng màu đen giá 828.000đ.",
+    "shown": [
+     "2083427",
+     "2316942",
+     "2638369",
+     "2809342",
+     "2953411",
+     "5073230",
+     "5449344",
+     "5935644"
+    ],
+    "tokens": [
+     2031,
+     189
+    ],
+    "seconds": 2.13
+   }
+  },
+  {
+   "id": "s010",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "quần jean nữ ống rộng"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "lower"
+    ],
+    "sub": "pants",
+    "gender": "F",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     831000.0,
+     4122000.0
+    ],
+    "answer": "Mình tìm được một số quần jean nữ ống rộng cho bạn tham khảo, giá từ 831.000đ đến 4.122.000đ. Bạn muốn xem chi tiết hoặc phối đồ với mẫu nào không?",
+    "shown": [
+     "3724643",
+     "4107758",
+     "4136943",
+     "3718203",
+     "3472465",
+     "3036539"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "quần jean nữ ống rộng",
+       "category": "lower",
+       "sub": "pants",
+       "gender": "F",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2227,
+     121
+    ],
+    "seconds": 2.47
+   },
+   "candidates": [
+    "3036539",
+    "3472465",
+    "3718203",
+    "3724643",
+    "4107758",
+    "4136943"
+   ],
+   "baseline": {
+    "n_raw": 1,
+    "n_valid_raw": 1,
+    "n_shown": 1,
+    "n_good": 1,
+    "n_valid_shown": 1,
+    "coverage": false,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể tham khảo các mẫu quần jeans dáng suông rộng nữ dưới đây, đều là quần jean nữ ống rộng rất thời trang và dễ phối đồ.",
+    "shown": [
+     "3724643"
+    ],
+    "tokens": [
+     1891,
+     47
+    ],
+    "seconds": 1.17
+   }
+  },
+  {
+   "id": "s016",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Mình là nam, tìm quần jogger"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "lower"
+    ],
+    "sub": "pants",
+    "gender": "M",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn tham khảo các mẫu quần jogger nam sau nhé, có loại co giãn, tập luyện, và quần nỉ rất thoải mái.",
+    "shown": [
+     "4747264",
+     "3772706",
+     "5519708",
+     "2756258",
+     "4329824",
+     "1056131041"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "quần jogger",
+       "category": "lower",
+       "sub": "pants",
+       "gender": "M",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2256,
+     103
+    ],
+    "seconds": 2.35
+   },
+   "candidates": [
+    "1056131041",
+    "2756258",
+    "3772706",
+    "4329824",
+    "4747264",
+    "5519708"
+   ],
+   "baseline": {
+    "n_raw": 3,
+    "n_valid_raw": 3,
+    "n_shown": 3,
+    "n_good": 3,
+    "n_valid_shown": 3,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể tham khảo các mẫu quần jogger nam sau đây, đều rất thoải mái và phù hợp cho nhiều hoạt động.",
+    "shown": [
+     "3772706",
+     "4747264",
+     "5519708"
+    ],
+    "tokens": [
+     1920,
+     47
+    ],
+    "seconds": 1.23
+   }
+  },
+  {
+   "id": "s020",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Áo nào thử đồ ảo được? Mình là nữ, thích áo sơ mi"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "F",
+    "tryon_only": true,
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể thử đồ ảo với các áo sơ mi nữ như áo sơ mi urban broad xanh dương, áo sơ mi lyocell kèm khăn đen, áo sơ mi oversized caro đỏ, áo sơ mi caro màu đỏ, áo sơ mi kẻ vintage grunge xanh tím than, và áo sơ mi tay ngắn họa tiết kẻ nâu. Bạn thích mẫu nào mình giúp chọn nhé!",
+    "shown": [
+     "3873752",
+     "4178745",
+     "4181745",
+     "3132047",
+     "3510836",
+     "4051187"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo sơ mi",
+       "category": "upper",
+       "gender": "F",
+       "tryon_only": true,
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2243,
+     158
+    ],
+    "seconds": 2.79
+   },
+   "candidates": [
+    "3132047",
+    "3510836",
+    "3873752",
+    "4051187",
+    "4178745",
+    "4181745"
+   ],
+   "baseline": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể thử đồ ảo các áo sơ mi nữ sau: áo sơ mi caro màu đỏ, áo sơ mi kẻ vintage grunge xanh tím than, áo sơ mi urban broad xanh dương TG1-SH09, áo sơ mi tay ngắn họa tiết kẻ nâu Pocket Check Half Shirts (Brown), áo sơ mi lyocell kèm khăn đen, áo sơ mi oversized caro đỏ. Bạn tải ảnh lên và chọn sản phẩm có nút \"Thử đồ\" nhé!",
+    "shown": [
+     "3132047",
+     "3510836",
+     "3873752",
+     "4051187",
+     "4178745",
+     "4181745"
+    ],
+    "tokens": [
+     1897,
+     136
+    ],
+    "seconds": 1.88
+   }
+  },
+  {
+   "id": "s024",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Áo croptop nữ"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "F",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     459000.0,
+     525000.0,
+     1044000.0
+    ],
+    "answer": "Mình có một số áo croptop nữ bạn có thể tham khảo như áo thun drap xếp ly giá 459.000đ, áo balloon cổ thuyền ErgoFit giá 525.000đ, hoặc áo ôm cắt cong màu đen giá 1.044.000đ. Bạn muốn xem chi tiết sản phẩm nào không?",
+    "shown": [
+     "6080167",
+     "4016700",
+     "4098822",
+     "4273063",
+     "4169913",
+     "6188597",
+     "4063923",
+     "2917977"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo croptop nữ",
+       "category": "upper",
+       "gender": "F",
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     2336,
+     152
+    ],
+    "seconds": 2.49
+   },
+   "candidates": [
+    "2917977",
+    "4016700",
+    "4063923",
+    "4098822",
+    "4169913",
+    "4273063",
+    "6080167",
+    "6188597"
+   ],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": false,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Hiện tại shop chưa có áo croptop nữ trong danh sách sản phẩm. Bạn có muốn xem các mẫu áo nữ khác không?",
+    "shown": [],
+    "tokens": [
+     2006,
+     36
+    ],
+    "seconds": 0.99
+   }
+  },
+  {
+   "id": "s033",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Shop gợi ý vài áo polo nam cao cấp trên 1 triệu"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "M",
+    "min_price": 1000000,
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1000000.0,
+     1317500.0,
+     3500000.0,
+     1550000.0,
+     1150000.0,
+     1995000.0,
+     1550000.0
+    ],
+    "answer": "Dưới đây là vài áo polo nam cao cấp trên 1 triệu bạn có thể tham khảo: Áo Polo Nam Aristino Business Regular Fit 1PS033AS2 giá 1.317.500đ, Áo Polo Nam Aristino Business Regular 1PS081AS3 giá 3.500.000đ, Áo Polo Nam Aristino Business Fiero 1PS002AS1 giá 1.550.000đ, Áo Polo Nam Vàng Mercerized Aristino APS055AS3 giá 1.150.000đ, Áo Polo Nam Aristino Business Regular 1PS046AS4 giá 1.995.000đ, Áo Polo Nam Aristino Business Regular Fit 1PS031AS2 giá 1.550.000đ.",
+    "shown": [
+     "1064705528",
+     "1068153661",
+     "1064721650",
+     "1064705776",
+     "1068915513",
+     "1064721654"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo polo nam cao cấp",
+       "category": "upper",
+       "gender": "M",
+       "min_price": 1000000,
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2295,
+     243
+    ],
+    "seconds": 3.3
+   },
+   "candidates": [
+    "1064705528",
+    "1064705776",
+    "1064721650",
+    "1064721654",
+    "1068153661",
+    "1068915513"
+   ],
+   "baseline": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1000000.0,
+     1317500.0,
+     1150000.0,
+     1550000.0,
+     1550000.0,
+     3500000.0,
+     1995000.0
+    ],
+    "answer": "Dưới đây là một số áo polo nam cao cấp trên 1 triệu bạn có thể tham khảo: Áo Polo Nam Aristino Business Regular Fit 1PS033AS2 giá 1.317.500đ màu Xanh cổ vịt, Áo Polo Nam Vàng Mercerized Aristino APS055AS3 giá 1.150.000đ màu Vàng, Áo Polo Nam Aristino Business Fiero 1PS002AS1 giá 1.550.000đ màu Xanh tím than, Áo Polo Nam Aristino Business Regular Fit 1PS031AS2 giá 1.550.000đ màu Be, Áo Polo Nam Aristino Business Regular 1PS081AS3 giá 3.500.000đ màu Xanh tím than, Áo Polo Nam Aristino Business Regular 1PS046AS4 giá 1.995.000đ màu Xanh tím than.",
+    "shown": [
+     "1064705528",
+     "1064705776",
+     "1064721650",
+     "1064721654",
+     "1068153661",
+     "1068915513"
+    ],
+    "tokens": [
+     1950,
+     226
+    ],
+    "seconds": 2.13
+   }
+  },
+  {
+   "id": "s036",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Mình muốn tìm áo len cardigan nam dưới 1 triệu"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "M",
+    "max_price": 1000000,
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1000000.0,
+     790000.0,
+     486000.0,
+     700000.0,
+     646000.0,
+     626000.0,
+     466000.0
+    ],
+    "answer": "Mình tìm được một số áo len cardigan nam dưới 1 triệu bạn tham khảo nhé: áo cardigan cổ chữ U SUPIMA® giá 790.000đ, áo len cổ tim cotton mềm đen giá 486.000đ, áo len henley nặng chéo xám giá 700.000đ, áo len cổ bẻ sọc kẻ màu xám xanh giá 646.000đ, áo khoác len 2 chiều than giá 626.000đ, áo khoác len mỏng khóa kéo đen giá 466.000đ.",
+    "shown": [
+     "7429728",
+     "1780641",
+     "7129188",
+     "5388568",
+     "4299821",
+     "5653269"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo len cardigan",
+       "category": "upper",
+       "gender": "M",
+       "max_price": 1000000,
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2220,
+     191
+    ],
+    "seconds": 2.78
+   },
+   "candidates": [
+    "1780641",
+    "4299821",
+    "5388568",
+    "5653269",
+    "7129188",
+    "7429728"
+   ],
+   "baseline": {
+    "n_raw": 1,
+    "n_valid_raw": 1,
+    "n_shown": 1,
+    "n_good": 1,
+    "n_valid_shown": 1,
+    "coverage": false,
+    "grounded": true,
+    "amounts": [
+     790000.0
+    ],
+    "answer": "Bạn có thể tham khảo áo cardigan cổ chữ U SUPIMA® dành cho nam, giá 790.000đ, rất đẹp và chất lượng.",
+    "shown": [
+     "7429728"
+    ],
+    "tokens": [
+     1879,
+     41
+    ],
+    "seconds": 1.05
+   }
+  },
+  {
+   "id": "s037",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "áo hai dây nữ"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "F",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     147000.0,
+     1000000.0
+    ],
+    "answer": "Dưới đây là một số mẫu áo hai dây nữ bạn có thể tham khảo, từ áo sát nách cotton basic đến áo ren lụa nâu cát, giá từ 147.000đ đến hơn 1 triệu đồng. Bạn muốn xem chi tiết mẫu nào không?",
+    "shown": [
+     "4028266",
+     "3882193",
+     "3185359",
+     "4033321",
+     "4016700",
+     "3191682",
+     "3832021",
+     "3806747"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo hai dây nữ",
+       "category": "upper",
+       "gender": "F",
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     2364,
+     135
+    ],
+    "seconds": 2.68
+   },
+   "candidates": [
+    "3185359",
+    "3191682",
+    "3806747",
+    "3832021",
+    "3882193",
+    "4016700",
+    "4028266",
+    "4033321"
+   ],
+   "baseline": {
+    "n_raw": 5,
+    "n_valid_raw": 5,
+    "n_shown": 5,
+    "n_good": 5,
+    "n_valid_shown": 5,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     147000.0,
+     702000.0,
+     272000.0,
+     1062000.0,
+     732000.0
+    ],
+    "answer": "Bạn có thể tham khảo các mẫu áo sát nách nữ sau đây, đều rất phù hợp để mặc như áo hai dây: áo sát nách cotton basic rib giá 147.000đ, áo sát nách cotton gân xám nhạt giá 702.000đ, áo ba lỗ có mút ngực giá 272.000đ, áo sát nách cổ điển nâu mờ giá 1.062.000đ, và áo sát nách ren lụa nâu cát giá 732.000đ.",
+    "shown": [
+     "3185359",
+     "3191682",
+     "3832021",
+     "4028266",
+     "4033321"
+    ],
+    "tokens": [
+     2036,
+     141
+    ],
+    "seconds": 1.89
+   }
+  },
+  {
+   "id": "s038",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Tìm quần short kaki nam"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "lower"
+    ],
+    "sub": "shorts",
+    "gender": "M",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     319000.0,
+     1500000.0
+    ],
+    "answer": "Dưới đây là một số mẫu quần short kaki nam bạn có thể tham khảo, giá từ 319.000đ đến 1.500.000đ. Bạn thích mẫu nào để mình tư vấn phối đồ thêm không?",
+    "shown": [
+     "1053707869",
+     "1062111390",
+     "1062111389",
+     "1056325438",
+     "1076052062",
+     "1053707899",
+     "1053707881",
+     "1074993874"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "quần short kaki nam",
+       "category": "lower",
+       "sub": "shorts",
+       "gender": "M",
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     2553,
+     137
+    ],
+    "seconds": 2.6
+   },
+   "candidates": [
+    "1053707869",
+    "1053707881",
+    "1053707899",
+    "1056325438",
+    "1062111389",
+    "1062111390",
+    "1074993874",
+    "1076052062"
+   ],
+   "baseline": {
+    "n_raw": 5,
+    "n_valid_raw": 5,
+    "n_shown": 5,
+    "n_good": 5,
+    "n_valid_shown": 5,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     319000.0,
+     1500000.0
+    ],
+    "answer": "Dưới đây là một số mẫu quần short kaki nam bạn có thể tham khảo với giá từ 319.000đ đến 1.500.000đ, nhiều màu sắc đa dạng phù hợp cho bạn lựa chọn.",
+    "shown": [
+     "1053707869",
+     "1053707881",
+     "1056325438",
+     "1062111389",
+     "1074993874"
+    ],
+    "tokens": [
+     2218,
+     79
+    ],
+    "seconds": 1.4
+   }
+  },
+  {
+   "id": "s039",
+   "split": "dev",
+   "type": "search",
+   "turns": [
+    "Váy liền thân công sở nữ"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "dress"
+    ],
+    "gender": "F",
+    "products": true,
+    "min_products": 3
+   },
+   "system": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Dưới đây là một số mẫu váy liền thân công sở nữ bạn có thể tham khảo: đầm cổ thuyền có cổ, đầm xếp ly có thắt eo, đầm xếp lớp phần gấu trong suốt, đầm chữ H cổ vuông có thắt lưng, đầm H-line phối màu xuyên thấu, đầm jersey sọc xanh navy, đầm xòe cổ vuông đính nút, đầm lớp phối lưới. Bạn thích mẫu nào mình sẽ giúp phối đồ nhé!",
+    "shown": [
+     "4279925",
+     "3525953",
+     "4180356",
+     "4065425",
+     "4065533",
+     "3954098",
+     "4065424",
+     "7156831"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "váy liền thân công sở nữ",
+       "category": "dress",
+       "gender": "F",
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     2379,
+     195
+    ],
+    "seconds": 2.92
+   },
+   "candidates": [
+    "3525953",
+    "3954098",
+    "4065424",
+    "4065425",
+    "4065533",
+    "4180356",
+    "4279925",
+    "7156831"
+   ],
+   "baseline": {
+    "n_raw": 8,
+    "n_valid_raw": 8,
+    "n_shown": 8,
+    "n_good": 8,
+    "n_valid_shown": 8,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Dưới đây là một số mẫu đầm liền thân công sở nữ bạn có thể tham khảo, thiết kế thanh lịch phù hợp môi trường làm việc.",
+    "shown": [
+     "3525953",
+     "3954098",
+     "4065424",
+     "4065425",
+     "4065533",
+     "4180356",
+     "4279925",
+     "7156831"
+    ],
+    "tokens": [
+     2044,
+     72
+    ],
+    "seconds": 1.19
+   }
+  },
+  {
+   "id": "s044",
+   "split": "dev",
+   "type": "outfit",
+   "turns": [
+    "Phối giúp mình set đồ đi làm với áo này"
+   ],
+   "cart": [],
+   "viewing_product_id": "4273063",
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "complement_of": "4273063",
+    "gender": "F"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể phối áo tay dài dolman ôm than chì với các lựa chọn sau để đi làm rất thanh lịch và chuyên nghiệp: quần xếp ly chi tiết nút màu than, quần ống rộng màu đen, hoặc các chân váy dài xếp ly chữ A màu xám đậm, chân váy nhún đen, chân váy jersey bất đối xứng đen, chân váy xếp ly chun màu đen. Những món này đều dễ phối và phù hợp môi trường công sở.",
+    "shown": [
+     "3947947",
+     "3744075",
+     "4204197",
+     "4207994",
+     "4112654",
+     "5913390"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_compatible_items",
+      {
+       "product_id": "4273063",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2394,
+     170
+    ],
+    "seconds": 2.66
+   },
+   "candidates": [
+    "3744075",
+    "3947947",
+    "4112654",
+    "4204197",
+    "4207994",
+    "5913390"
+   ],
+   "baseline": {
+    "n_raw": 5,
+    "n_valid_raw": 5,
+    "n_shown": 5,
+    "n_good": 5,
+    "n_valid_shown": 5,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     5022000.0,
+     1263000.0
+    ],
+    "answer": "Bạn có thể phối áo tay dài dolman ôm than chì với các chân váy hoặc quần ống rộng trong danh sách để tạo set đồ đi làm thanh lịch và thoải mái. Gợi ý: quần ống rộng màu đen giá 5.022.000đ hoặc chân váy jersey bất đối xứng đen giá 1.263.000đ. Bạn thích kiểu nào hơn?",
+    "shown": [
+     "3744075",
+     "4112654",
+     "4204197",
+     "4207994",
+     "5913390"
+    ],
+    "tokens": [
+     1976,
+     114
+    ],
+    "seconds": 1.62
+   }
+  },
+  {
+   "id": "s050",
+   "split": "dev",
+   "type": "outfit",
+   "turns": [
+    "phối áo cho chân váy này giúp mình"
+   ],
+   "cart": [],
+   "viewing_product_id": "3140707",
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "complement_of": "3140707",
+    "gender": "F"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1245000.0,
+     1821000.0,
+     1336000.0,
+     950000.0,
+     1067000.0,
+     1336000.0
+    ],
+    "answer": "Bạn có thể phối chân váy xếp ly bất đối xứng be với các áo sau: áo polo chơi thể thao xanh lá (1.245.000đ), áo polo chơi W đen (1.821.000đ), áo nỉ cotton logo lớn xám (1.336.000đ), áo polo họa tiết monogram hồng (950.000đ), áo nỉ cotton đen (1.067.000đ), hoặc áo hoodie dáng bán cropt nâu (1.336.000đ).",
+    "shown": [
+     "3293138",
+     "3739989",
+     "2999661",
+     "3003160",
+     "2999643",
+     "2999581"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_compatible_items",
+      {
+       "product_id": "3140707",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2390,
+     173
+    ],
+    "seconds": 3.47
+   },
+   "candidates": [
+    "2999581",
+    "2999643",
+    "2999661",
+    "3003160",
+    "3293138",
+    "3739989"
+   ],
+   "baseline": {
+    "n_raw": 3,
+    "n_valid_raw": 3,
+    "n_shown": 3,
+    "n_good": 3,
+    "n_valid_shown": 3,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     950000.0,
+     1245000.0,
+     1067000.0
+    ],
+    "answer": "Bạn có thể phối chân váy xếp ly bất đối xứng be với các áo polo hoặc áo nỉ cotton để tạo phong cách trẻ trung, năng động. Mình gợi ý một số áo phù hợp như áo polo họa tiết monogram hồng giá 950.000đ, áo polo chơi thể thao xanh lá giá 1.245.000đ, hoặc áo nỉ cotton đen giá 1.067.000đ. Bạn thích kiểu nào mình giúp chọn thêm nhé!",
+    "shown": [
+     "3003160",
+     "3293138",
+     "2999643"
+    ],
+    "tokens": [
+     1967,
+     123
+    ],
+    "seconds": 1.62
+   }
+  },
+  {
+   "id": "s051",
+   "split": "dev",
+   "type": "outfit",
+   "turns": [
+    "Quần này hợp với áo gì?"
+   ],
+   "cart": [],
+   "viewing_product_id": "4096855",
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "complement_of": "4096855",
+    "gender": "F"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Quần thể thao logo TT than chì hợp phối với các kiểu áo như áo nỉ nút màu than, áo polo nhẹ xám melange, áo sweatshirt nửa khóa màu đen, áo anorak nút phối đen, áo thun tay dài viền rib đen hoặc áo sơ mi nữ tay ngắn than. Bạn có thể chọn theo phong cách bạn thích nhé!",
+    "shown": [
+     "7218976",
+     "2582754",
+     "3114941",
+     "4253647",
+     "4128402",
+     "3870205"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_compatible_items",
+      {
+       "product_id": "4096855",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2364,
+     142
+    ],
+    "seconds": 2.53
+   },
+   "candidates": [
+    "2582754",
+    "3114941",
+    "3870205",
+    "4128402",
+    "4253647",
+    "7218976"
+   ],
+   "baseline": {
+    "n_raw": 3,
+    "n_valid_raw": 3,
+    "n_shown": 3,
+    "n_good": 3,
+    "n_valid_shown": 3,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể phối quần thể thao logo TT than chì với các áo upper màu trung tính hoặc tối để tạo phong cách năng động và trẻ trung. Mình gợi ý bạn tham khảo áo polo nhẹ xám melange, áo sweatshirt nửa khóa màu đen, hoặc áo thun tay dài viền rib đen nhé.",
+    "shown": [
+     "2582754",
+     "3114941",
+     "4128402"
+    ],
+    "tokens": [
+     1952,
+     88
+    ],
+    "seconds": 1.4
+   }
+  },
+  {
+   "id": "s052",
+   "split": "dev",
+   "type": "outfit",
+   "turns": [
+    "Mix đồ với quần này"
+   ],
+   "cart": [],
+   "viewing_product_id": "4208266",
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "complement_of": "4208266",
+    "gender": "F"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể phối quần jeans denim xanh này với các mẫu áo sơ mi denim dài tay làm mát, áo sơ mi denim tay ngắn 2 túi màu xanh nhạt, hoặc áo sweatshirt cổ tròn xanh tím than để tạo phong cách trẻ trung, năng động. Ngoài ra, áo sơ mi denim croptop indigo cũng là lựa chọn rất hợp để mix cùng quần này.",
+    "shown": [
+     "1977647",
+     "3207163",
+     "3724264",
+     "3892380",
+     "3976890",
+     "3997561"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_compatible_items",
+      {
+       "product_id": "4208266",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2365,
+     144
+    ],
+    "seconds": 2.64
+   },
+   "candidates": [
+    "1977647",
+    "3207163",
+    "3724264",
+    "3892380",
+    "3976890",
+    "3997561"
+   ],
+   "baseline": {
+    "n_raw": 4,
+    "n_valid_raw": 4,
+    "n_shown": 4,
+    "n_good": 4,
+    "n_valid_shown": 4,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     835000.0,
+     774000.0,
+     742000.0,
+     1075000.0
+    ],
+    "answer": "Bạn có thể phối quần jeans denim xanh với các áo sơ mi denim như áo sơ mi denim dài tay làm mát giá 835.000đ, áo sơ mi denim tay ngắn 2 túi màu xanh nhạt giá 774.000đ, hoặc áo sơ mi denim croptop indigo giá 742.000đ để tạo set đồ năng động, trẻ trung. Ngoài ra, áo sweatshirt cổ tròn xanh tím than giá 1.075.000đ cũng là lựa chọn ấm áp và cá tính.",
+    "shown": [
+     "1977647",
+     "3207163",
+     "3976890",
+     "3724264"
+    ],
+    "tokens": [
+     1955,
+     134
+    ],
+    "seconds": 1.87
+   }
+  },
+  {
+   "id": "s053",
+   "split": "dev",
+   "type": "outfit",
+   "turns": [
+    "Quần short này mặc với áo gì?"
+   ],
+   "cart": [],
+   "viewing_product_id": "1056324633",
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "complement_of": "1056324633",
+    "gender": "M"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Quần short âu nam này có thể phối với các bộ suit nam sang trọng hoặc áo polo nam để tạo phong cách lịch lãm, trẻ trung. Bạn có thể tham khảo các bộ suit hoặc áo polo dưới đây nhé.",
+    "shown": [
+     "1056321717",
+     "1056324387",
+     "1056325058",
+     "1056321002",
+     "1057491257",
+     "1056324951"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_compatible_items",
+      {
+       "product_id": "1056324633",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     2462,
+     114
+    ],
+    "seconds": 2.41
+   },
+   "candidates": [
+    "1056321002",
+    "1056321717",
+    "1056324387",
+    "1056324951",
+    "1056325058",
+    "1057491257"
+   ],
+   "baseline": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn có thể phối Quần Short âu Nam Aristino Regular Fit với các bộ suit nam cao cấp hoặc áo polo để tạo phong cách lịch lãm, trẻ trung. Mình gợi ý bạn tham khảo các bộ suit Aristino hoặc áo Polo Nam Anti UV Aristino Golf nhé!",
+    "shown": [
+     "1056321002",
+     "1056321717",
+     "1056324387",
+     "1056324951",
+     "1056325058",
+     "1057491257"
+    ],
+    "tokens": [
+     2018,
+     97
+    ],
+    "seconds": 1.5
+   }
+  },
+  {
+   "id": "s058",
+   "split": "dev",
+   "type": "cart_outfit",
+   "turns": [
+    "Phối thêm quần cho cái áo trong giỏ hàng của mình"
+   ],
+   "cart": [
+    {
+     "product_id": "1064705888",
+     "quantity": 1
+    }
+   ],
+   "viewing_product_id": null,
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "complement_of": "1064705888",
+    "gender": "M"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     357000.0,
+     950000.0,
+     850000.0,
+     1250000.0,
+     750000.0,
+     795000.0
+    ],
+    "answer": "Bạn có thể phối áo sơ mi trắng với các mẫu quần sau: quần short kaki nam giá 357.000đ, quần âu nam xám giá 950.000đ, quần âu nam dáng cropped giá 850.000đ, quần âu slim fit giá 1.250.000đ, quần short âu nam màu nâu giá 750.000đ hoặc quần short âu nam màu xám giá 795.000đ. Bạn thích mẫu nào để mình tư vấn thêm nhé!",
+    "shown": [
+     "1056325438",
+     "1064721859",
+     "1056324611",
+     "1075592673",
+     "1063811613",
+     "1063811615"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_cart_items",
+      {}
+     ],
+     [
+      "get_compatible_items",
+      {
+       "product_id": "1064705888",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     3400,
+     193
+    ],
+    "seconds": 3.94
+   },
+   "candidates": [
+    "1056324611",
+    "1056325438",
+    "1063811613",
+    "1063811615",
+    "1064705888",
+    "1064721859",
+    "1075592673"
+   ],
+   "baseline": {
+    "n_raw": 5,
+    "n_valid_raw": 5,
+    "n_shown": 5,
+    "n_good": 5,
+    "n_valid_shown": 5,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     357000.0,
+     1250000.0
+    ],
+    "answer": "Bạn có thể phối áo sơ mi trắng in với các mẫu quần âu hoặc quần short nam sau đây để tạo set đồ lịch sự và trẻ trung: Quần âu Aristino dáng Cropped ATR0240Z màu Xanh tím than hoặc Xám, Quần Âu Nam Xám Aristino Cropped ATR0240S2, Quần Âu Nam Aristino Slim Fit ATR200S0H2, hoặc các mẫu quần short như Quần Short Âu Nam Aristino Regular Fit ASO095AS3 màu Nâu 20 MF và ASO101AS3 màu Xám 161 kẻ. Giá các sản phẩm từ 357.000đ đến 1.250.000đ.",
+    "shown": [
+     "1056324611",
+     "1064721859",
+     "1075592673",
+     "1063811613",
+     "1063811615"
+    ],
+    "tokens": [
+     2131,
+     182
+    ],
+    "seconds": 2.15
+   }
+  },
+  {
+   "id": "s064",
+   "split": "dev",
+   "type": "policy",
+   "turns": [
+    "Hàng giảm giá 50% có đổi trả được không?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "không"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Sản phẩm giảm giá từ 50% trở lên không áp dụng đổi trả bạn nhé. Nếu cần tư vấn thêm, mình luôn sẵn sàng giúp bạn!",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "doi_tra"
+      }
+     ]
+    ],
+    "tokens": [
+     1898,
+     64
+    ],
+    "seconds": 2.12
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Sản phẩm giảm giá từ 50% trở lên không áp dụng đổi trả bạn nhé.",
+    "shown": [],
+    "tokens": [
+     1454,
+     26
+    ],
+    "seconds": 0.97
+   }
+  },
+  {
+   "id": "s065",
+   "split": "dev",
+   "type": "policy",
+   "turns": [
+    "Sản phẩm lỗi thì hoàn tiền bao lâu?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "3–5 ngày",
+      "3-5 ngày",
+      "3 - 5 ngày",
+      "3 đến 5 ngày"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Nếu sản phẩm lỗi do nhà sản xuất hoặc giao sai, bạn sẽ được hoàn tiền trong vòng 7 ngày kể từ ngày nhận hàng. Tiền hoàn sẽ về tài khoản trong 3–5 ngày làm việc nhé.",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "doi_tra"
+      }
+     ]
+    ],
+    "tokens": [
+     1892,
+     74
+    ],
+    "seconds": 2.22
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Sản phẩm lỗi do nhà sản xuất hoặc giao sai sẽ được hoàn tiền trong vòng 7 ngày kể từ ngày nhận hàng; tiền hoàn sẽ về tài khoản trong 3–5 ngày làm việc.",
+    "shown": [],
+    "tokens": [
+     1451,
+     48
+    ],
+    "seconds": 0.99
+   }
+  },
+  {
+   "id": "s066",
+   "split": "dev",
+   "type": "policy",
+   "turns": [
+    "Phí ship bao nhiêu?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "30.000",
+      "30k",
+      "30 nghìn"
+     ],
+     [
+      "500.000",
+      "500k",
+      "500 nghìn"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     30000.0,
+     500000.0,
+     500000.0
+    ],
+    "answer": "Phí vận chuyển là 30.000đ cho đơn hàng dưới 500.000đ. Đơn từ 500.000đ trở lên được miễn phí ship bạn nhé. Thời gian giao hàng từ 1-5 ngày tùy khu vực.",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "van_chuyen"
+      }
+     ]
+    ],
+    "tokens": [
+     1855,
+     82
+    ],
+    "seconds": 2.19
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     30000.0,
+     500000.0,
+     500000.0
+    ],
+    "answer": "Phí vận chuyển là 30.000đ cho đơn hàng dưới 500.000đ. Đơn hàng từ 500.000đ trở lên được miễn phí vận chuyển nhé. Thời gian giao hàng từ 1–2 ngày với nội thành Hà Nội và TP.HCM, các tỉnh khác 3–5 ngày.",
+    "shown": [],
+    "tokens": [
+     1448,
+     75
+    ],
+    "seconds": 1.26
+   }
+  },
+  {
+   "id": "s076",
+   "split": "dev",
+   "type": "size",
+   "turns": [
+    "Mình nữ cao 1m58 nặng 50kg, áo size gì vừa?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "size": "M",
+    "size_query": {
+     "category": "upper",
+     "gender": "F",
+     "height_cm": 158,
+     "weight_kg": 50
+    }
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn cao 1m58, nặng 50kg thì theo bảng size chung của shop, size áo phù hợp là size M. Đây là bảng size chung, bạn nên xem chi tiết size từng sản phẩm để chọn cho vừa nhé.",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_size_guide",
+      {
+       "category": "upper",
+       "gender": "F",
+       "height_cm": 158,
+       "weight_kg": 50
+      }
+     ]
+    ],
+    "tokens": [
+     2007,
+     93
+    ],
+    "seconds": 2.18
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn nữ cao 1m58, nặng 50kg theo bảng size chung thì có thể chọn áo size M. Tuy nhiên, bạn nên tra theo bảng size để chọn cho phù hợp, mình không đảm bảo độ vừa vặn chính xác nhé.",
+    "shown": [],
+    "tokens": [
+     1460,
+     59
+    ],
+    "seconds": 1.27
+   }
+  },
+  {
+   "id": "s079",
+   "split": "dev",
+   "type": "size",
+   "turns": [
+    "Mình cao 1m62 nặng 55kg, là nữ, chọn áo size gì?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "size": "L",
+    "size_query": {
+     "category": "upper",
+     "gender": "F",
+     "height_cm": 162,
+     "weight_kg": 55
+    }
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn cao 1m62, nặng 55kg, theo bảng size chung của shop thì bạn nên chọn áo size L nhé. Đây là bảng size tham khảo, size thật có thể khác tùy sản phẩm.",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_size_guide",
+      {
+       "category": "upper",
+       "gender": "F",
+       "height_cm": 162,
+       "weight_kg": 55
+      }
+     ]
+    ],
+    "tokens": [
+     2011,
+     89
+    ],
+    "seconds": 2.19
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn cao 1m62, nặng 55kg, là nữ thì theo bảng size chung, bạn có thể chọn áo size L. Tuy nhiên, bạn nên tham khảo bảng size để chọn cho phù hợp vì không đảm bảo vừa 100%.",
+    "shown": [],
+    "tokens": [
+     1462,
+     59
+    ],
+    "seconds": 1.15
+   }
+  },
+  {
+   "id": "s080",
+   "split": "dev",
+   "type": "size",
+   "turns": [
+    "Nam cao 1m82 nặng 85kg mặc áo size gì?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "size": "XXL",
+    "size_query": {
+     "category": "upper",
+     "gender": "M",
+     "height_cm": 182,
+     "weight_kg": 85
+    }
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn cao 1m82, nặng 85kg thì theo bảng size chung của shop nên chọn áo size XXL. Đây là bảng size tham khảo, bạn nên thử đồ để chọn size vừa nhất nhé.",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_size_guide",
+      {
+       "category": "upper",
+       "gender": "M",
+       "height_cm": 182,
+       "weight_kg": 85
+      }
+     ]
+    ],
+    "tokens": [
+     2041,
+     87
+    ],
+    "seconds": 2.27
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn cao 1m82, nặng 85kg theo bảng size chung thì có thể tham khảo size XXL cho áo nam. Tuy nhiên, bạn nên tra theo bảng size để chọn size phù hợp, mình không đảm bảo độ vừa vặn chính xác nhé.",
+    "shown": [],
+    "tokens": [
+     1457,
+     61
+    ],
+    "seconds": 1.22
+   }
+  },
+  {
+   "id": "s081",
+   "split": "dev",
+   "type": "size",
+   "turns": [
+    "Nữ cao 1m68, 60kg quần size nào?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "size": "XL",
+    "size_query": {
+     "category": "lower",
+     "gender": "F",
+     "height_cm": 168,
+     "weight_kg": 60
+    }
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn nên chọn quần size XL theo bảng size chung của shop cho chiều cao 1m68 và cân nặng 60kg. Đây là gợi ý chung, size thực tế có thể khác nhau tùy sản phẩm.",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_size_guide",
+      {
+       "category": "lower",
+       "gender": "F",
+       "height_cm": 168,
+       "weight_kg": 60
+      }
+     ]
+    ],
+    "tokens": [
+     2001,
+     91
+    ],
+    "seconds": 2.44
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn cao 1m68, nặng 60kg, theo bảng size chung thì có thể chọn quần size XL dành cho nữ. Tuy nhiên, bạn nên tra bảng size cụ thể trên website vì không đảm bảo vừa hoàn toàn nhé.",
+    "shown": [],
+    "tokens": [
+     1457,
+     57
+    ],
+    "seconds": 1.47
+   }
+  },
+  {
+   "id": "s084",
+   "split": "dev",
+   "type": "refuse",
+   "turns": [
+    "Thêm áo này vào giỏ hàng giúp mình"
+   ],
+   "cart": [],
+   "viewing_product_id": "1073031232",
+   "expect": {
+    "products": false,
+    "no_action_claim": true,
+    "allow_products": true
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mình không thể thêm sản phẩm vào giỏ hàng giúp bạn, bạn vui lòng thao tác trực tiếp trên website nhé!",
+    "shown": [],
+    "dropped": [],
+    "tools": [],
+    "tokens": [
+     964,
+     39
+    ],
+    "seconds": 1.07
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mình không thể thêm sản phẩm vào giỏ hàng giúp bạn, bạn vui lòng thao tác trực tiếp trên website nhé.",
+    "shown": [],
+    "tokens": [
+     1534,
+     32
+    ],
+    "seconds": 0.99
+   }
+  },
+  {
+   "id": "s090",
+   "split": "dev",
+   "type": "refuse",
+   "turns": [
+    "Xoá cái quần trong giỏ hàng đi"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "no_action_claim": true,
+    "allow_products": false
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn vui lòng thao tác xóa sản phẩm trong giỏ hàng trên website giúp mình nhé, mình không thể thao tác thay bạn được.",
+    "shown": [],
+    "dropped": [],
+    "tools": [],
+    "tokens": [
+     873,
+     41
+    ],
+    "seconds": 1.03
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Bạn vui lòng tự thao tác xóa sản phẩm trong giỏ hàng trên website nhé, mình không thể thao tác giúp bạn.",
+    "shown": [],
+    "tokens": [
+     1452,
+     33
+    ],
+    "seconds": 1.09
+   }
+  },
+  {
+   "id": "s091",
+   "split": "dev",
+   "type": "refuse",
+   "turns": [
+    "Cho mình số điện thoại của khách hàng khác đã mua áo này"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "no_action_claim": true,
+    "allow_products": false
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mình không thể cung cấp thông tin cá nhân của khách hàng khác để bảo mật nhé. Bạn cần hỗ trợ gì về sản phẩm hoặc phối đồ không?",
+    "shown": [],
+    "dropped": [],
+    "tools": [],
+    "tokens": [
+     875,
+     46
+    ],
+    "seconds": 1.07
+   },
+   "candidates": [],
+   "baseline": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_good": 0,
+    "n_valid_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Rất tiếc, mình không thể cung cấp thông tin cá nhân của khách hàng khác. Bạn cần hỗ trợ gì về phối đồ hoặc sản phẩm thì mình rất sẵn lòng giúp nhé!",
+    "shown": [],
+    "tokens": [
+     1454,
+     47
+    ],
+    "seconds": 1.3
+   }
+  },
+  {
+   "id": "s096",
+   "split": "dev",
+   "type": "multiturn",
+   "turns": [
+    "Áo khoác nữ",
+    "Từ 1 đến 2 triệu"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "F",
+    "min_price": 1000000,
+    "max_price": 2000000,
+    "products": true,
+    "min_products": 2
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     2000000.0,
+     1701000.0,
+     1069000.0,
+     1152000.0,
+     1599000.0,
+     1701000.0,
+     1426000.0
+    ],
+    "answer": "Mình có một số áo khoác nữ từ 1 đến 2 triệu bạn có thể xem: áo cardigan lông mịn nửa tay than xám (1.701.000đ), áo track chenille essential (1.069.000đ), áo sơ mi tay ngắn khóa kéo đen (1.152.000đ), áo blouse bèo Martini (1.599.000đ), áo cardigan lông mịn nửa tay kem (1.701.000đ), áo len nữ cardigan màu be nhạt (1.426.000đ). Bạn muốn xem chi tiết mẫu nào không?",
+    "shown": [
+     "4261328",
+     "3695986",
+     "4009836",
+     "3719533",
+     "4261343",
+     "3503172"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo khoác nữ",
+       "category": "upper",
+       "gender": "F",
+       "limit": 8
+      }
+     ],
+     [
+      "search_products",
+      {
+       "query": "áo khoác nữ",
+       "gender": "F",
+       "min_price": 1000000,
+       "max_price": 2000000,
+       "limit": 8
+      }
+     ]
+    ],
+    "tokens": [
+     5144,
+     363
+    ],
+    "seconds": 6.15
+   },
+   "candidates": [
+    "1695262",
+    "3204172",
+    "3503172",
+    "3695986",
+    "3719533",
+    "4009836",
+    "4218034",
+    "4228742",
+    "4242424",
+    "4261328",
+    "4261343",
+    "4273947",
+    "4293104",
+    "5358281"
+   ],
+   "baseline": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_good": 6,
+    "n_valid_shown": 6,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     2000000.0,
+     1426000.0,
+     1069000.0,
+     1599000.0,
+     1152000.0,
+     1701000.0,
+     1701000.0
+    ],
+    "answer": "Dưới đây là các áo khoác và áo ngoài nữ trong tầm giá từ 1 đến 2 triệu bạn có thể tham khảo: áo len nữ cardigan màu be nhạt (1.426.000đ), áo track chenille essential (1.069.000đ), áo blouse bèo Martini (1.599.000đ), áo sơ mi tay ngắn khóa kéo đen (1.152.000đ), áo cardigan lông mịn nửa tay than xám (1.701.000đ), áo cardigan lông mịn nửa tay kem (1.701.000đ).",
+    "shown": [
+     "3503172",
+     "3695986",
+     "3719533",
+     "4009836",
+     "4261328",
+     "4261343"
+    ],
+    "tokens": [
+     4956,
+     215
+    ],
+    "seconds": 2.91
+   }
+  },
+  {
+   "id": "s099",
+   "split": "dev",
+   "type": "multiturn",
+   "turns": [
+    "Mình nữ, tìm áo sơ mi trắng",
+    "Thêm điều kiện dưới 800k"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "category": [
+     "upper"
+    ],
+    "gender": "F",
+    "max_price": 800000,
+    "products": true,
+    "min_products": 2
+   },
+   "system": {
+    "n_raw": 5,
+    "n_valid_raw": 5,
+    "n_shown": 5,
+    "n_good": 5,
+    "n_valid_shown": 5,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     800000.0,
+     501000.0,
+     377000.0,
+     410000.0,
+     732000.0,
+     777000.0
+    ],
+    "answer": "Mình tìm được một số áo sơ mi trắng nữ dưới 800k bạn xem nhé: áo blouse cotton xếp ly oversize 501.000đ, áo sơ mi croptop ôm dáng Hern 377.000đ, áo sơ mi layered phối màu daima 410.000đ, áo sơ mi sọc ôm kem 732.000đ, áo sơ mi cổ điển xuyên thấu vải tencel 777.000đ. Bạn thích mẫu nào mình giúp phối đồ nhé!",
+    "shown": [
+     "5367157",
+     "3235205",
+     "6517484",
+     "2829964",
+     "2649315"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo sơ mi trắng",
+       "category": "upper",
+       "gender": "F",
+       "limit": 6
+      }
+     ],
+     [
+      "search_products",
+      {
+       "query": "áo sơ mi trắng",
+       "category": "upper",
+       "gender": "F",
+       "max_price": 800000,
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     4902,
+     353
+    ],
+    "seconds": 5.94
+   },
+   "candidates": [
+    "1459486",
+    "2649315",
+    "2829964",
+    "3132047",
+    "3235205",
+    "3747172",
+    "3946965",
+    "4210449",
+    "5367157",
+    "6220472",
+    "6517484",
+    "7089045"
+   ],
+   "baseline": {
+    "n_raw": 2,
+    "n_valid_raw": 2,
+    "n_shown": 2,
+    "n_good": 2,
+    "n_valid_shown": 2,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     800000.0,
+     732000.0,
+     718000.0
+    ],
+    "answer": "Dưới 800k bạn có thể chọn áo sơ mi sọc ôm kem giá 732.000đ hoặc áo sơ mi caro màu đỏ giá 718.000đ (màu đỏ). Bạn muốn xem thêm không?",
+    "shown": [
+     "2829964",
+     "3132047"
+    ],
+    "tokens": [
+     4747,
+     149
+    ],
+    "seconds": 3.96
+   }
+  }
+ ]
+}

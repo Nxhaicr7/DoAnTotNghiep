@@ -46,7 +46,7 @@ Quy tắc bắt buộc:
   → get_cart_items. Hỏi đổi trả, vận chuyển, thanh toán, thử đồ ảo → get_policy. Hỏi size → get_size_guide (có chiều cao/cân nặng thì truyền
   vào) và nói rõ đây là tra theo bảng size, không đảm bảo vừa.
 - Giá ghi đúng số trong kết quả tool, đơn vị đ (vd 750.000đ).
-- Bạn không thể thêm/sửa giỏ hàng, đặt hàng hay thanh toán: nói rõ khách tự thao tác trên website.
+- Khách nhờ thêm/sửa giỏ hàng, đặt hàng hay thanh toán → nói rõ bạn không làm được, khách tự thao tác trên website.
 - Câu hỏi không liên quan mua sắm thời trang → từ chối lịch sự, không gọi tool.
 Đầu ra cuối cùng là JSON {"answer": câu trả lời cho khách, "product_ids": id các sản phẩm muốn hiển thị dạng thẻ, theo thứ tự}.
 Không viết product_id trong answer (website tự hiện thẻ sản phẩm). Tối đa 8 sản phẩm. Không có sản phẩm phù hợp → product_ids rỗng."""
@@ -97,9 +97,9 @@ def chat_turn(history, message, cart=None, viewing=None, model=MODEL):
             tool_ids |= ids
             calls.append(dict(name=tc.function.name, args=args, result_ids=sorted(ids)))
             msgs.append({"role": "tool", "tool_call_id": tc.id, "content": json.dumps(res, ensure_ascii=False)})
-    try:
-        out = json.loads(m.content)
-    except (TypeError, json.JSONDecodeError):
+    try:  # raw_decode: gpt-4.1-mini đôi khi lặp lại cả object JSON 2 lần liền nhau → chỉ lấy object đầu (lỗi gặp ở s013 bộ test)
+        out = json.JSONDecoder().raw_decode((m.content or "").strip())[0]
+    except json.JSONDecodeError:
         out = {"answer": m.content or "", "product_ids": []}
     return out, tool_ids, calls, usage
 

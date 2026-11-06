@@ -15,8 +15,12 @@ OUT = "train_data/product_names_vi.json"
 MODEL = os.environ.get("CHAT_MODEL", "gpt-4.1-mini")
 BATCH = 40
 PROMPT = """Dịch tên sản phẩm thời trang (tiếng Hàn hoặc tiếng Anh) sang tên sản phẩm tiếng Việt tự nhiên như shop Việt Nam đặt:
-loại đồ + kiểu dáng/chất liệu + màu. Giữ nguyên mã sản phẩm (chữ số/mã model) nếu có. Bỏ chữ quảng cáo trong ngoặc
-(vd [서강준 PICK], [2color], [11th]). Không thêm thông tin không có trong tên gốc. Thông tin bổ sung "loại" chỉ để hiểu đúng loại đồ.
+loại đồ + kiểu dáng/chất liệu + màu. Quy tắc:
+- Chỉ trả tên tiếng Việt: KHÔNG chứa chữ Hàn, KHÔNG lặp lại tên gốc phía sau.
+- Màu: chỉ ghi khi tên gốc có màu cụ thể (dịch sang tiếng Việt). "[2color]", "3 COLOR"... nghĩa là nhiều màu → không ghi màu nào.
+- Không thêm thông tin không có trong tên gốc. Bỏ chữ quảng cáo trong ngoặc (vd [서강준 PICK], [ONLY OUTLET], [11th]).
+- Giữ mã sản phẩm dạng chữ Latin + số (vd MDPT021, MOD7s). Tên dòng sản phẩm tiếng Anh không dịch được thì giữ nguyên.
+- Trường "loai" chỉ để biết đúng loại đồ; tên phải bắt đầu bằng loại đồ cụ thể (áo sơ mi, quần ống rộng, chân váy, đầm...).
 Trả JSON {"names": {"<key>": "<tên tiếng Việt>"}} cho đúng mọi key được gửi."""
 SCHEMA = {"type": "json_schema", "json_schema": {"name": "names", "strict": False, "schema": {
     "type": "object", "properties": {"names": {"type": "object", "additionalProperties": {"type": "string"}}}, "required": ["names"]}}}

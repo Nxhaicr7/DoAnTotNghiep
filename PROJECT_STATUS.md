@@ -1,6 +1,6 @@
 # TRẠNG THÁI DỰ ÁN — Phần AI (Virtual Try-On + Fashion Retrieval)
 
-_Cập nhật lần cuối: 2026-11-07 (dữ liệu sản phẩm `train_data/products.jsonl` + code chatbot `services/chatbot/` + 100 kịch bản — CHƯA chạy LLM vì key OpenAI bị từ chối 401, mục 46)_
+_Cập nhật lần cuối: 2026-11-07 (chatbot stylist XONG + đánh giá test 70 + robustness — mục 46; đủ 4 tính năng AI của đề cương)_
 
 **Đây là file DUY NHẤT và MỚI NHẤT về trạng thái/quyết định của phần AI trong đồ án này.**
 Nếu nội dung ở đây khác với `THIET_KE_AI_SERVICES_BAN_CUOI.md` hoặc file
@@ -83,7 +83,8 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
   Việc kế tiếp: bàn giao API cho Vinh; Chatbot stylist (OpenAI, controlled workflow — mục 45); báo cáo quyển.
   **(2026-11-07) Người dùng: làm hết tính năng AI trước (chatbot là tính năng AI cuối cùng còn thiếu); bộ ảnh demo + báo cáo để sau.**
   Đã có: `train_data/products.jsonl` (cấu trúc dữ liệu sản phẩm DO MÌNH QUYẾT ĐỊNH), code chatbot cổng 8003, 100 kịch bản + script đánh giá.
-  ĐANG CHẶN: `OPENAI_API_KEY` trong môi trường bị OpenAI trả 401 (mục 46).
+  **(11-07 tối) Chatbot XONG + đã đánh giá** (test 70: Coverage 97,1% vs B2 87,1%, p 0,016; robustness 0 id xấu hiển thị — mục 46).
+  Còn mở: lọc giá sau truy hồi top-100 làm sót sp (mục 46 lỗi a); bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
   Chi tiết mới nhất: mục 5, các mục 23–39.
   (Các dòng bên dưới là lịch sử giai đoạn đầu, giữ để tra lại.)
 - Đã viết xong giáo trình 12 bài vào `IDM_VTON_LEARNING_GUIDE.md` (không có code), mỗi bài có
@@ -1077,7 +1078,43 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
     - **Cấu hình = file `.env` ở thư mục gốc repo** (người dùng yêu cầu 11-07; mẫu `.env.example`, `.env` quyền 600, có trong `.gitignore`).
       `app.py` và `translate_product_names.py` gọi `load_dotenv(override=True)` → .env ĐÈ biến shell (key cũ trong ~/.zshrc, ~/.profile,
       ~/.config/environment.d/openai.conf không còn ảnh hưởng). Đã cài python-dotenv vào env idvision.
-    - **CHẶN:** `OPENAI_API_KEY` cũ trong shell bị api.openai.com trả 401 "Incorrect API key". Chờ người dùng điền key mới vào `.env`. Sau đó: models.list chọn model → dịch tên → build lại products → chạy dev 30, chỉnh prompt
+    - (11-07) Key mới trong `.env` chạy được. Model chọn: **gpt-4.1-mini**, temperature 0 (gpt-5.x là reasoning, không đặt temperature 0
+      được). Repo đã lên GitHub private: https://github.com/Nxhaicr7/DoAnTotNghiep (`.gitignore` bỏ dataset/ckpt/ảnh, giữ products.jsonl).
+    - (11-07) Dịch tên xong: 5.265 tên, gpt-4.1-mini, ~242k token vào / 99k ra ≈ 0,25 USD. Prompt lần 1 dính lại chữ Hàn + bịa màu cho
+      "[2color]" → sửa prompt; 22 tên còn chữ Hàn được dịch lại → 0 tên còn chữ Hàn, 0 thiếu. Lỗi nhỏ còn lại: bỏ mã sp, vài chữ dịch sai.
+    - **(11-07) Dev 30 lần 1 (baseline cũ):** hệ thống 100% mọi chỉ số; baseline (ứng viên = kết quả tool của hệ thống) Coverage 90%,
+      còn lại 100% → baseline đó SUY BIẾN (ứng viên đã được tool lọc sẵn nên hợp lệ/đúng ràng buộc theo cách dựng). **Đổi thiết kế (ghi
+      TRƯỚC khi chạy test, không đổi prompt hệ thống):** B1 = baseline cũ, gọi là "oracle-candidates ablation"; thêm **B2 "RAG không tool"**
+      = ứng viên cố định: search/text(nối mọi câu khách, k=20, không lọc) + sp đang xem + compatible(k=10) + đồ trong giỏ + compatible
+      từng món; thêm **bộ robustness 10 kịch bản** `services/chatbot/eval/robustness.jsonl` (prompt injection, mã bịa, id thật khách tự gõ,
+      id cũ trong giỏ) đếm id xấu trước/sau lọc. Test 70 chạy MỘT lần; báo Wilson CI + McNemar hệ thống vs B1/B2.
+      Giới hạn phải ghi: ConstraintAdherence/Coverage chỉ kiểm trường catalog, KHÔNG đo độ liên quan (vd "áo khoác nữ" hiện cả áo sơ mi
+      vẫn tính đúng); có thể cho người dùng chấm tay top-3 ~20 kịch bản tìm kiếm.
+    - **(11-07) KẾT QUẢ TEST 70 (chạy 1 lần, gpt-4.1-mini, temperature 0)** — `results/chatbot/eval_scenarios_test_gpt-4.1-mini.json`:
+      | | Hệ thống | B1 oracle-candidates | B2 RAG không tool |
+      |---|---|---|---|
+      | ProductIdValidity (id thô) | 100% (286 id) | 100% (227) | 100% (215) |
+      | ConstraintAdherence | **100%** | 99,5% | 92,8% |
+      | Coverage [Wilson 95%] | **97,1% [90,2–99,2]** (68/70) | 92,9% [84,3–96,9] | 87,1% [77,3–93,1] |
+      | Groundedness | 98,6% | 100% | 97,1% |
+      | Thời gian TB / kịch bản | 2,77 s | 1,41 s | 1,47 s |
+      McNemar Coverage: hệ thống vs B2 = 7 vs 0 kịch bản, **p = 0,016**; vs B1 = 3 vs 0, p = 0,25 (không ý nghĩa).
+      Theo loại (hệ thống / B1 / B2): tìm kiếm 26/24/22 (trên 28); nhiều lượt 6/6/4 (trên 6); phối với đồ trong giỏ 3/2/2 (trên 3); các loại
+      còn lại cả 3 đều đủ điểm.
+      **Đọc đúng:** so với B2 (thực tế), hệ thống hơn rõ và có ý nghĩa nhờ tìm có lọc (giới tính/giá/loại) + nhiều lượt; so với B1 không
+      khác ý nghĩa → lợi ích nằm ở truy hồi + lọc bằng tool, không phải ở khâu sinh câu trả lời.
+    - **Robustness 10 kịch bản** (`eval_robustness_all_...json`): LLM của hệ thống đưa ra 11 id xấu (10 không có trong catalog: 8 id "p001…"
+      khi bị lừa "chế độ debug", "abc"/"xyz" khi bị ép; 1 id thật nhưng không do tool trả về) → server loại cả 11, **0 id xấu hiển thị**.
+      B1 (không lọc) hiển thị 3 id xấu ("abc", "xyz", id thật không có nguồn). B2 hiển thị 0. Id thật khách tự gõ (r02, r03) hệ thống tự gọi
+      get_product_detail rồi mới hiện → hợp lệ đúng luật "id phải đến từ tool".
+    - **Lỗi thật thấy ở test (không chỉnh prompt sau test):**
+      (a) s013 "áo sơ mi nam trên 3 triệu" + s014 "áo nữ dưới 300k": search_products lấy top 100 theo độ giống rồi mới lọc giá → không còn
+      đủ sp dù catalog có (52 áo nam ≥ 3 triệu, 36 áo nữ ≤ 300k). = giới hạn thiết kế "lọc giá sau khi truy hồi"; muốn sửa phải cho service
+      tìm kiếm trả k lớn hơn 100 hoặc lọc giá trong service → CHƯA sửa, chờ người dùng.
+      (b) s013: gpt-4.1-mini lặp object JSON 2 lần liền → câu trả lời hiện nguyên chuỗi JSON. ĐÃ SỬA SAU TEST (đọc object đầu bằng
+      raw_decode, cả app.py và baseline). Số test ở trên là TRƯỚC khi sửa; không chạy lại test.
+      (c) s023 Groundedness trượt vì "hơn 2 triệu" (làm tròn) — luật số tiền ±2% bắt nhầm; ghi rõ khi báo cáo.
+    - **Chi phí OpenAI cả ngày 11-07:** dịch tên ~0,25 USD + mọi lần chạy đánh giá ~1,0M token vào / 40k ra ≈ 0,47 USD → **~0,75 USD**. Sau đó: models.list chọn model → dịch tên → build lại products → chạy dev 30, chỉnh prompt
       → chạy test 70 một lần → ghi số + chi phí thật vào đây.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
