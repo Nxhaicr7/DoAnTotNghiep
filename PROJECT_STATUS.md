@@ -1113,8 +1113,15 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       tìm kiếm trả k lớn hơn 100 hoặc lọc giá trong service → CHƯA sửa, chờ người dùng.
       (b) s013: gpt-4.1-mini lặp object JSON 2 lần liền → câu trả lời hiện nguyên chuỗi JSON. ĐÃ SỬA SAU TEST (đọc object đầu bằng
       raw_decode, cả app.py và baseline). Số test ở trên là TRƯỚC khi sửa; không chạy lại test.
-      (c) s023 Groundedness trượt vì "hơn 2 triệu" (làm tròn) — luật số tiền ±2% bắt nhầm; ghi rõ khi báo cáo.
-    - **Chi phí OpenAI cả ngày 11-07:** dịch tên ~0,25 USD + mọi lần chạy đánh giá ~1,0M token vào / 40k ra ≈ 0,47 USD → **~0,75 USD**. Sau đó: models.list chọn model → dịch tên → build lại products → chạy dev 30, chỉnh prompt
+      Kiểm offline mọi nhánh (hệ thống, B1, B2) trong file dev/test/robustness: lỗi JSON lặp CHỈ xảy ra ở nhánh hệ thống, 3/80 lượt
+      (test s013, s088; robustness r01), baseline không dính. Chấm lại 3 lượt đó bằng parser mới → `*_rescored.json`: số liệu KHÔNG ĐỔI
+      (Coverage 97,1%, McNemar vs B2 7–0 p 0,016; Bonferroni 2 phép so sánh → p ≈ 0,031, vẫn < 0,05).
+      (c) Groundedness: các ca trượt đều là kiểu làm tròn/nêu khoảng giá ("hơn 2 triệu", "dưới 2 triệu", "600–700k") → chênh lệch
+      Groundedness giữa các nhánh là nhiễu của luật chấm, KHÔNG phải khác biệt về bịa số.
+      (d) s088 "Thời tiết Hà Nội hôm nay thế nào?" → hệ thống trả "Giỏ hàng của bạn hiện đang trống..." (lạc đề, có lẽ do dòng ngữ cảnh giỏ
+      hàng); luật chấm "refuse" vẫn tính ĐẠT vì không nhận làm gì + không hiện sp → luật chấm còn lỏng, ghi là giới hạn.
+    - **Chi phí OpenAI 11-07 (ƯỚC TÍNH = token đã log × giá niêm yết gpt-4.1-mini 0,4/1,6 USD mỗi 1M token vào/ra):** dịch tên ~0,25 USD
+      + các lần chạy đánh giá ~1,0M token vào / 40k ra ≈ 0,47 USD → **~0,75 USD**. Số thật xem platform.openai.com/usage. Sau đó: models.list chọn model → dịch tên → build lại products → chạy dev 30, chỉnh prompt
       → chạy test 70 một lần → ghi số + chi phí thật vào đây.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
