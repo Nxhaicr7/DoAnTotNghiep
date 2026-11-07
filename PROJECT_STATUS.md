@@ -1115,7 +1115,8 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       **→ ĐÃ SỬA 11-07 tối (người dùng: "cho chatbot đọc hết sản phẩm trong database"):** service tìm kiếm nâng giới hạn k 100 → MAX_K
       10.000 (k ≤ 100 chạy y như cũ, chỉ đổi dòng tài liệu API); search_products gọi k=10000 = xếp hạng CẢ catalog rồi mới lọc
       giá/sub/tryon. **Đính chính số ở trên:** "52 áo nam ≥ 3 triệu" là mọi loại áo; kho có **0 áo sơ mi nam ≥ 3 triệu** → câu "không có"
-      ở s013 thật ra ĐÚNG; s014 mới là sót thật (13 áo nữ ≤ 300k theo giới tính catalog, cách cũ trả 0).
+      ở s013 thật ra ĐÚNG; s014 mới là sót thật (**13** áo nữ ≤ 300k theo giới tính catalog — số đúng; số "36" ở trên không tái lập được,
+      bỏ; cách cũ trả 0).
       Đo không dùng LLM (`services/chatbot/eval/price_filter_recall.py` → `results/chatbot/price_filter_recall.json`; 9 truy vấn × 2 giới ×
       6 khoảng giá = 92 tổ hợp catalog có sp): trả đủ min(6, số sp thoả lọc) 43/92 → **92/92**; trả rỗng 26 → **0**; tổ hợp mà kho có
       sp đúng loại (tên chứa từ khoá) tìm được ≥ 1 sp đúng loại 64/80 → **78/80**.
@@ -1123,7 +1124,8 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       "áo sơ mi" (thử tay). → thêm 1 dòng prompt: "search_products KHÔNG chắc đúng loại, đọc tên; không có đúng loại → nói rõ chưa có,
       rồi mới gợi ý thay thế, gọi đúng tên" → thử lại: "Hiện cửa hàng chưa có áo sơ mi nam trên 3 triệu… gợi ý polo".
       Kiểm hồi quy sau sửa (chỉ nhánh hệ thống, `results/chatbot/after_fullk/`): dev 30 vẫn 100% mọi chỉ số; robustness 10/10, 33 id thô →
-      27 hiển thị, 0 id xấu hiển thị. **Số test 70 ở trên là của commit da376ce (TRƯỚC sửa), không chạy lại test.**
+      27 hiển thị, 0 id xấu hiển thị (id xấu thô: 5 ngoài catalog + 1 không nguồn; trước sửa là 11). ConstraintAdherence của file robustness
+      = 0,0 cả trước và sau sửa = lỗi cách chấm (kịch bản robustness không có ràng buộc) → báo cáo ghi N/A, KHÔNG ghi 0%. **Số test 70 ở trên là của commit da376ce (TRƯỚC sửa), không chạy lại test.**
       Thử tay câu hỏi xu hướng: "xu hướng thời trang 2026 là gì?" → bot TỪ CHỐI (coi là ngoài phạm vi); "mốt hiện nay chuộng màu gì, gợi ý
       vài món nữ" → bot TỰ BỊA xu hướng ("chuộng áo len, áo ba lỗ") rồi search "màu sắc hot trend nữ" → câu nói về xu hướng không có
       nguồn, Groundedness (chỉ kiểm số tiền) không bắt được. Claude đề xuất: KHÔNG cho web search tự do (ngoài danh sách tool đề cương,
