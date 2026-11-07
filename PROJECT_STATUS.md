@@ -1187,6 +1187,29 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       bootstrap 95% CI (10.000 lần, seed 0) + Wilcoxon cho NDCG@10, McNemar cho Success@10.
       **Chỉ để BÁO CÁO, KHÔNG dùng chọn model**: model triển khai giữ nguyên dù kết quả thế nào (lần kiểm catalog Hàn trước, bản train kém
       hơn ở precision đúng loại 91 vs 96). Giới hạn: truy vấn do Claude soạn (không phải log người dùng thật), một người chấm.
+    - **(1) Gói bàn giao XONG:** `services/README.md` (viết cho Vinh: bảng file không có trong git + cách lấy, cài 2 môi trường, chạy 3
+      service, API tóm tắt, 6 quy tắc tích hợp), `services/requirements-search-chatbot.txt`, `services/tryon/requirements.txt` (phiên bản
+      lấy từ môi trường đang chạy thật), ảnh mẫu `services/tryon/samples/{person,cloth}.jpg`, `scripts/smoke_test_services.py`
+      → chạy thật 3 service: **13/13 PASS**.
+    - **(2) NDCG@10 XONG** (`scripts/siglip_ndcg.py` → `results/siglip_vn/ndcg.json`; 1 đáp án/truy vấn nên NDCG = 1/log2(hạng+2), chỉ là
+      cách cho điểm theo hạng): tiếng Việt q_short gốc 22,7 → train 32,4 (+9,6, CI 95% [8,3; 10,9]); q_long 20,6 → 34,5 (+13,9 [12,4; 15,3]).
+      Tìm bằng ảnh (zero-shot, một model) NDCG@10 không lọc 54,8 / lọc đúng loại 56,6 (áo 61,4, quần 41,6, đầm 75,9). Thêm dump
+      `results/siglip_vn/image_search/ranks.json`; R@K ảnh chạy lại giống hệt (file result.json không đổi).
+    - **(2) Bộ gán nhãn tay — CHỜ NGƯỜI DÙNG CHẤM:** `scripts/siglip_manual_pool.py` → 121 truy vấn, **2.096 sp cần chấm** (17,3/truy vấn),
+      trang chấm `results/siglip_vn/manual_eval/label.html` (mở bằng trình duyệt; tự lưu trong trình duyệt; xong bấm "Xuất nhãn" → đặt file
+      vào `results/siglip_vn/manual_eval/labels.json`). Top-10 từng model ở `runs.json` (không mở khi đang chấm). Script tính điểm viết
+      sau khi có nhãn. label.html bị gitignore (dựng lại bằng script, thứ tự xáo cố định theo id truy vấn).
+    - **(2) P50/P95/P99 — CHƯA ĐO, HOÃN:** script sẵn `scripts/bench/search_latency.py` (3 kiểu yêu cầu × đồng thời 1/4 × 1000 mẫu, thử đồ
+      tắt/bật, ghi nhiệt độ/xung GPU + tiến trình GPU). Lý do hoãn: lúc 11-07 GPU bị KẸT CÔNG SUẤT — xung SM 780 MHz, ~20 W khi thử đồ (lý do
+      throttle 0x24), thử đồ 7,2–7,4 s/ảnh thay vì 2,1 s đã đo; đang cắm sạc (ADP0 online, pin "Not charging"), profile performance; game
+      Reverse 1999 chiếm 861 MiB + ~35% GPU khi rảnh. Đo lúc này số sẽ sai → chờ người dùng xử lý (sạc zin, tắt game) rồi chạy lại.
+    - **(3) Gia cố service XONG:**
+      Thử đồ: `TryOn.count_people` (DensePose điểm ≥ 0,8, khung ≥ 5% diện tích vùng cắt) → 400 nếu ≠ 1 người. Kiểm
+      (`services/tryon/check_person_count.py` → `results/tryon_input_check.json`): 300 ảnh người thật của shop → 0 từ chối nhầm (bản đầu
+      chưa lọc diện tích từ chối nhầm 2 ảnh đường phố có người qua đường); ảnh đồ trải phẳng gửi nhầm chỗ ảnh người → chỉ bắt 64/100;
+      ảnh ghép 2 người → bắt 38/50 ⇒ là LƯỚI AN TOÀN, không đảm bảo; báo cáo ghi đúng số này.
+      Chatbot: OpenAI lỗi/mất mạng → 503 (đã thử với địa chỉ OpenAI giả), timeout 30 s + thử lại 1 lần, phiên rảnh > 2 giờ tự xoá khỏi RAM.
+      Smoke test sau sửa: 13/13 PASS.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 

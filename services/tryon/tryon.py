@@ -67,6 +67,16 @@ class TryOn:
             self.shape = GarmentShape(device)
 
     @torch.no_grad()
+    def count_people(self, person):
+        """Số người detectron2/DensePose thấy (điểm ≥ 0,8, khung ≥ 5% diện tích — bỏ người qua đường nhỏ ở hậu cảnh) trong vùng ảnh
+        sẽ được thử đồ (đã cắt 3:4) — để từ chối ảnh không có người hoặc nhiều người (AutoMasker chỉ lấy người đầu tiên → ảnh nhiều
+        người cho kết quả sai mà không báo lỗi). Là lưới an toàn, không bắt hết (results/tryon_input_check.json)."""
+        p512 = person.crop(crop_box(*person.size)).resize((W, H), Image.LANCZOS)
+        img = np.asarray(p512)[:, :, ::-1].copy()  # predictor nhận BGR
+        boxes = self.masker.densepose_processor.predictor(img)["instances"].pred_boxes.area()
+        return int((boxes >= 0.05 * W * H).sum())
+
+    @torch.no_grad()
     def __call__(self, person, cloth, category, kind=None, hem=None, shape_mask=False, repaint=True, seed=42):
         """person, cloth: PIL RGB. kind: pants|skirt|dress, hem: mini|knee|midi|maxi (None → tự đoán bằng SigLIP).
         Trả (ảnh kết quả PIL cùng kích thước ảnh người gốc, info dict)."""

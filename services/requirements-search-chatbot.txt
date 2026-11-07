@@ -1,0 +1,20 @@
+# Môi trường cho service TÌM KIẾM (services/search, cổng 8002) và CHATBOT (services/chatbot, cổng 8003).
+# Đã chạy thật với: Python 3.12.11, conda env "idvision", GPU RTX 4060 Laptop 8 GB, CUDA 12.8 (driver hỗ trợ CUDA ≥ 12.8).
+# Cài torch đúng bản CUDA trước:  pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+# rồi:                            pip install -r services/requirements-search-chatbot.txt
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.5.0
+accelerate==1.13.0
+sentencepiece==0.2.1
+protobuf==6.31.1
+numpy==2.3.2
+pillow==11.3.0
+fastapi==0.162.0
+uvicorn==0.34.3
+python-multipart==0.0.33
+pydantic==2.13.4
+requests==2.33.1
+httpx==0.28.1
+openai==3.46.0
+python-dotenv==1.2.4

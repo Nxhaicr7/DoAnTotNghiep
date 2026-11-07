@@ -1,0 +1,26 @@
+# Môi trường cho service THỬ ĐỒ (services/tryon, cổng 8001) — TÁCH RIÊNG vì cần transformers/diffusers cũ (DeCo-VTON, detectron2).
+# Đã chạy thật với: Python 3.10.20, venv ~/vton_bench/.venv_cat, RTX 4060 Laptop 8 GB, torch 2.4.0 + CUDA 12.1.
+# Cài torch trước:  pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu121
+# rồi:              pip install -r services/tryon/requirements.txt
+# Code ngoài pip (xem services/README.md): DeCo-VTON (github.com/Levinna/DeCo-VTON @ d57a40e) và CatVTON
+# (github.com/Zheng-Chong/CatVTON @ 7818397 — chỉ lấy detectron2/densepose vendored + AutoMasker).
+torch==2.4.0
+torchvision==0.19.0
+diffusers==0.32.2
+transformers==4.46.3
+accelerate==0.31.0
+huggingface-hub==0.36.2
+safetensors==0.8.0
+numpy==1.26.4
+pillow==12.3.0
+opencv-python-headless==4.11.0.86
+scipy==1.15.3
+scikit-image==0.25.2
+omegaconf==2.4.0
+fvcore==0.1.5.post20221221
+iopath==0.1.10
+pycocotools==2.0.11
+matplotlib==3.10.9
+fastapi==0.143.3
+uvicorn==0.54.0
+python-multipart==0.0.32

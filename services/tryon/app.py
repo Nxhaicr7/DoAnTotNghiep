@@ -14,7 +14,8 @@ POST /tryon  (multipart/form-data)
   Quần dài (kind=pants, hem=maxi) → mask theo dáng quần dài (shape_mask.py): sửa lỗi thử quần dài lên người đang mặc đồ ngắn
   (PROJECT_STATUS mục 33). Loại khác giữ mask gốc.
 → 200 image/jpeg (cùng kích thước ảnh người gửi lên). Header X-Tryon-Seconds = thời gian xử lý (giây).
-→ 400 nếu category/kind/hem sai hoặc ảnh không đọc được.
+→ 400 nếu category/kind/hem sai, ảnh không đọc được, hoặc ảnh người KHÔNG có người / có từ 2 người trở lên (đếm bằng DensePose,
+        trong vùng ảnh được cắt 3:4 để thử đồ) — chi tiết lỗi trong trường "detail".
 GET /health → {"ok": true}
 """
 import io
@@ -53,6 +54,9 @@ def tryon(person: UploadFile = File(...), cloth: UploadFile = File(...), categor
         raise HTTPException(400, "kind phải là pants | skirt, hem phải là mini | knee | midi | maxi")
     p, c = read_image(person), read_image(cloth)
     with lock:
+        n = model.count_people(p)
+        if n != 1:
+            raise HTTPException(400, "không thấy người trong ảnh" if n == 0 else f"ảnh có {n} người — cần ảnh chỉ có một người")
         out, info = model(p, c, category, kind=kind, hem=hem, shape_mask=(kind == "pants" and hem == "maxi"), seed=seed)
     buf = io.BytesIO()
     out.save(buf, "JPEG", quality=92)

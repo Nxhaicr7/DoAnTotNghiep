@@ -15,7 +15,8 @@ POST /chat  JSON
        "tool_calls": [{"name": ..., "args": {...}, "result_ids": [...]}], "model": ..., "seconds": ..., "tokens": [vào, ra]}
   Backend PHẢI kiểm tra lại giá, tồn kho, trạng thái của product_ids trước khi dựng product card (đề cương 5.5).
   Chatbot KHÔNG sửa giỏ hàng, không đặt hàng/thanh toán (ngoài phạm vi).
-DELETE /chat/{session_id} → xoá lịch sử phiên.   GET /health
+→ 400 message rỗng; 503 khi OpenAI lỗi/quá hạn mức/mất mạng (timeout 30 s, thử lại 1 lần) → backend ẩn chatbot, báo khách thử lại sau.
+DELETE /chat/{session_id} → xoá lịch sử phiên (phiên không hoạt động 2 giờ tự xoá).   GET /health
 """
 import json
 import os
@@ -27,7 +28,7 @@ from dotenv import load_dotenv
 load_dotenv(override=True)  # trước khi import tools (tools đọc SEARCH_URL)
 
 from fastapi import FastAPI, HTTPException  # noqa: E402
-from openai import OpenAI  # noqa: E402
+from openai import APIError, OpenAI  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from services.chatbot.tools import CATALOG, TOOL_SCHEMAS, run_tool, summary
@@ -37,6 +38,7 @@ LOG = os.environ.get("CHAT_LOG", "runs/chatbot/chat_log.jsonl")
 MAX_TOOL_ROUNDS = 3
 MAX_PRODUCTS = 8
 HISTORY_TURNS = 6
+SESSION_TTL = 2 * 3600  # phiên không hoạt động quá 2 giờ → xoá khỏi RAM
 
 SYSTEM = """Bạn là trợ lý phối đồ (stylist) của một website bán quần áo. Trả lời bằng tiếng Việt, ngắn gọn, thân thiện.
 Quy tắc bắt buộc:
@@ -61,7 +63,7 @@ OUTPUT_SCHEMA = {"type": "json_schema", "json_schema": {"name": "stylist_reply",
     "type": "object", "additionalProperties": False, "required": ["answer", "product_ids"],
     "properties": {"answer": {"type": "string"}, "product_ids": {"type": "array", "items": {"type": "string"}}}}}}
 
-client = OpenAI()
+client = OpenAI(timeout=30, max_retries=1)
 app = FastAPI(title="AI Stylist chatbot")
 sessions, lock = {}, threading.Lock()
 
@@ -127,10 +129,16 @@ def health():
 def chat(body: ChatIn):
     if not body.message.strip():
         raise HTTPException(400, "message rỗng")
-    with lock:
-        s = sessions.setdefault(body.session_id, {"history": [], "allowed": set()})
     t = time.time()
-    out, tool_ids, calls, usage = chat_turn(s["history"], body.message, body.cart, body.viewing_product_id)
+    with lock:
+        for sid in [k for k, v in sessions.items() if t - v["t"] > SESSION_TTL]:
+            del sessions[sid]
+        s = sessions.setdefault(body.session_id, {"history": [], "allowed": set()})
+        s["t"] = t
+    try:
+        out, tool_ids, calls, usage = chat_turn(s["history"], body.message, body.cart, body.viewing_product_id)
+    except APIError as e:  # OpenAI lỗi/hết hạn mức/mất mạng → 503 để backend ẩn chatbot, không trả 500
+        raise HTTPException(503, f"chatbot tạm thời không dùng được ({type(e).__name__})")
     with lock:
         s["allowed"] |= tool_ids
         ids, dropped = validate(out.get("product_ids", []), s["allowed"])

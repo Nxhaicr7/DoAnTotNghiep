@@ -1,0 +1,67 @@
+{
+ "note": "1 đáp án/truy vấn → NDCG@10 = 1/log2(hạng+2) trong top 10; số nhân 100",
+ "vn_text_q_short": {
+  "n": 2476,
+  "goc": 22.7,
+  "train": 32.4,
+  "chenh": 9.6,
+  "ci95": [
+   8.3,
+   10.9
+  ]
+ },
+ "vn_text_q_long": {
+  "n": 2476,
+  "goc": 20.6,
+  "train": 34.5,
+  "chenh": 13.9,
+  "ci95": [
+   12.4,
+   15.3
+  ]
+ },
+ "image_khong_loc": {
+  "all": {
+   "n": 6116,
+   "ndcg10": 54.8
+  },
+  "upper": {
+   "n": 3348,
+   "ndcg10": 61.4
+  },
+  "other": {
+   "n": 30,
+   "ndcg10": 71.8
+  },
+  "lower": {
+   "n": 2346,
+   "ndcg10": 41.6
+  },
+  "dress": {
+   "n": 392,
+   "ndcg10": 75.9
+  }
+ },
+ "image_loc_dung_loai": {
+  "all": {
+   "n": 6116,
+   "ndcg10": 56.6
+  },
+  "upper": {
+   "n": 3348,
+   "ndcg10": 62.4
+  },
+  "other": {
+   "n": 30,
+   "ndcg10": 85.4
+  },
+  "lower": {
+   "n": 2346,
+   "ndcg10": 44.4
+  },
+  "dress": {
+   "n": 392,
+   "ndcg10": 78.3
+  }
+ }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm nhãn tìm kiếm</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --ink:#1d1d1b; --mute:#6b6b66; --line:#deded8; --g0:#c94a3d; --g1:#d79b22; --g2:#2e8b57; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 16px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  h1 { font-size:22px; margin:4px 0; }
+  .mute { color:var(--mute); font-size:13px; }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card); cursor:pointer; }
+  button:hover { border-color:var(--ink); }
+  details { margin:6px 0 0; font-size:13px; }
+  details ul { margin:4px 0; padding-left:18px; }
+  main { padding:16px; display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px; }
+  .card img { width:100%; height:220px; object-fit:contain; background:#fafafa; cursor:zoom-in; }
+  .card .name { font-size:13px; min-height:36px; }
+  .card.l0 { border-color:var(--g0); } .card.l1 { border-color:var(--g1); } .card.l2 { border-color:var(--g2); }
+  .btns { display:flex; gap:4px; }
+  .btns button { flex:1; padding:6px 0; }
+  .btns button.on[data-v="0"] { background:var(--g0); color:#fff; } .btns button.on[data-v="1"] { background:var(--g1); color:#fff; }
+  .btns button.on[data-v="2"] { background:var(--g2); color:#fff; }
+  .done { color:var(--g2); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <button id="prev">← Trước</button>
+    <button id="next">Sau →</button>
+    <button id="todo">Tới truy vấn chưa chấm</button>
+    <span id="prog" class="mute"></span>
+    <span style="flex:1"></span>
+    <button id="export"><b>Xuất nhãn (labels.json)</b></button>
+    <label class="mute"><input type="file" id="import" accept=".json" style="width:170px"></label>
+  </div>
+  <h1 id="q"></h1>
+  <div id="qinfo" class="mute"></div>
+  <details>
+    <summary>Luật chấm (đọc trước khi chấm)</summary>
+    <ul>
+      <li><b>2 = Đúng ý</b>: đúng loại đồ VÀ đúng mọi thuộc tính truy vấn nêu (màu, chất liệu, kiểu dáng, giới tính, dịp).</li>
+      <li><b>1 = Gần đúng</b>: đúng loại đồ nhưng sai hoặc không nhìn ra 1 thuộc tính (vd hỏi "áo len màu be" ra áo len xám).</li>
+      <li><b>0 = Sai</b>: sai loại đồ (hỏi quần ra áo, hỏi chân váy ra đầm) hoặc sai từ 2 thuộc tính trở lên.</li>
+      <li>Giới tính: truy vấn có "nam"/"nữ" → đồ rõ ràng của giới kia tính là sai 1 thuộc tính; đồ unisex/không rõ thì không trừ.</li>
+      <li>Chất liệu không nhìn ra trên ảnh: xem tên sản phẩm; tên cũng không nói → coi là "không rõ" (tối đa 1).</li>
+      <li>Truy vấn không nêu giới tính/màu → không xét thuộc tính đó. "Áo" chung chung: mọi loại áo đều đúng loại.</li>
+      <li>Dịp/phong cách ("đồ công sở", "đi biển"): 2 nếu hợp rõ ràng, 1 nếu tạm chấp nhận, 0 nếu không hợp.</li>
+      <li>Phím tắt: bấm vào 1 thẻ rồi gõ 0 / 1 / 2; ← → đổi truy vấn. Nhãn tự lưu trong trình duyệt; xong thì bấm Xuất nhãn.</li>
+    </ul>
+  </details>
+</header>
+<main id="grid"></main>
+<script>
+const POOL = __POOL__;
+const KEY = "manual_labels_v1";
+let labels = {};
+try { labels = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { labels = {}; }
+let cur = 0, focus = null;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) {} };
+const nDone = q => q.items.filter(it => (labels[q.id] || {})[it.pid] !== undefined).length;
+
+function render() {
+  const q = POOL[cur];
+  document.getElementById("q").textContent = `“${q.query}”`;
+  const d = nDone(q);
+  document.getElementById("qinfo").innerHTML = `Truy vấn ${cur + 1}/${POOL.length} · ${q.items.length} sản phẩm · ` +
+    (d === q.items.length ? '<span class="done">đã chấm xong</span>' : `đã chấm ${d}/${q.items.length}`);
+  const tot = POOL.reduce((a, x) => a + x.items.length, 0), got = POOL.reduce((a, x) => a + nDone(x), 0);
+  const qd = POOL.filter(x => nDone(x) === x.items.length).length;
+  document.getElementById("prog").textContent = `Tổng: ${got}/${tot} sản phẩm · ${qd}/${POOL.length} truy vấn xong`;
+  const g = document.getElementById("grid"); g.innerHTML = "";
+  q.items.forEach(it => {
+    const v = (labels[q.id] || {})[it.pid];
+    const c = document.createElement("div");
+    c.className = "card" + (v !== undefined ? " l" + v : ""); c.tabIndex = 0;
+    c.innerHTML = `<img loading="lazy" src="${it.img}" alt=""><div class="name">${it.name}</div>
+      <div class="btns">${[0, 1, 2].map(x => `<button data-v="${x}" class="${v === x ? "on" : ""}">${x}</button>`).join("")}</div>`;
+    c.querySelector("img").onclick = () => window.open(it.img, "_blank");
+    c.querySelectorAll("button").forEach(b => b.onclick = () => { focus = it.pid; set(q.id, it.pid, +b.dataset.v); });
+    c.onfocus = () => focus = it.pid;
+    g.appendChild(c);
+    if (it.pid === focus) c.focus({ preventScroll: true });
+  });
+}
+function set(qid, pid, v) { (labels[qid] = labels[qid] || {})[pid] = v; save(); render(); }
+function go(i) { cur = Math.max(0, Math.min(POOL.length - 1, i)); focus = null; render(); window.scrollTo(0, 0); }
+document.getElementById("prev").onclick = () => go(cur - 1);
+document.getElementById("next").onclick = () => go(cur + 1);
+document.getElementById("todo").onclick = () => {
+  const i = POOL.findIndex(x => nDone(x) < x.items.length); if (i >= 0) go(i);
+};
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowLeft") go(cur - 1);
+  else if (e.key === "ArrowRight") go(cur + 1);
+  else if ("012".includes(e.key) && focus) set(POOL[cur].id, focus, +e.key);
+});
+document.getElementById("export").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(labels, null, 1)], { type: "application/json" }));
+  a.download = "labels.json"; a.click();
+};
+document.getElementById("import").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { labels = JSON.parse(t); save(); render(); });
+};
+go(Math.max(0, POOL.findIndex(x => nDone(x) < x.items.length)));
+</script>
+</body>
+</html>
