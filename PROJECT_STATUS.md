@@ -17,7 +17,11 @@ IDM-VTON là thử nghiệm có điều kiện. Bản gốc trước khi sửa �
 (nằm ngoài repo, chỉ tồn tại trong phiên làm việc này — nên lưu lại nơi khác nếu muốn giữ lâu dài).
 
 **(2026-11-02) ĐÃ GIẢI QUYẾT:** người dùng báo đề cương đã được sửa và chấp nhận (mục 42). Lưu ý: file
-`Đề cương đồ án tốt nghiệp.docx` trong thư mục này vẫn là bản 16/09 (IDM-VTON, VITON-HD) — chưa thay bằng bản đã sửa.
+`Đề cương đồ án tốt nghiệp.docx` trong thư mục này: **(11-07) Claude đã sửa theo trạng thái thật, dạng TRACK CHANGES (tác giả "Claude")** —
+DeCo-VTON thay IDM-VTON, phạm vi áo/quần/chân váy (bỏ đầm), vector trong bộ nhớ thay pgvector, SigLIP2 so400m + LoRA chữ + dữ liệu
+shop VN, GPU 4060 8 GB, đánh giá SSIM/LPIPS DressCode + chấm mù, thêm 2 tài liệu (DeCo-VTON, DressCode); 22 chỗ sửa. Bản 16/09 gốc: git
+history (commit trước 11-07). LƯU Ý: đây là bản Claude dựng lại từ quyết định trong file này, CÓ THỂ khác bản đã nộp và được chấp nhận —
+người dùng đối chiếu rồi Accept/Reject từng chỗ trong Word.
 (Ghi chú cũ:) **LỆCH LẠI từ 2026-10-04 (chưa đồng bộ, CÓ CHỦ Ý):** người dùng chốt thử đồ cho áo + quần + váy và tạm hoãn
 fine-tune trên VITON-HD (mục 10–11), nhưng `THIET_KE_AI_SERVICES_BAN_CUOI.md` và đề cương `.docx` vẫn ghi "chỉ áo,
 fine-tune trên VITON-HD". Báo cáo Tuần 1 đã hỏi thầy/cô có cần sửa đề cương không (câu 5.4) → chờ trả lời rồi mới
