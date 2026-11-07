@@ -1172,6 +1172,22 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       + các lần chạy đánh giá ~1,0M token vào / 40k ra ≈ 0,47 USD → **~0,75 USD**. Số thật xem platform.openai.com/usage. Sau đó: models.list chọn model → dịch tên → build lại products → chạy dev 30, chỉnh prompt
       → chạy test 70 một lần → ghi số + chi phí thật vào đây.
 
+47. **(2026-11-07) CHAU CHUỐT PHẦN AI — người dùng duyệt kế hoạch:** (1) gói bàn giao cho Vinh (README chạy 3 service, requirements,
+    smoke test, ảnh mẫu); (2) bù số đo tìm kiếm theo đề cương: NDCG@10, P50/P95/P99 dưới tải (thử đồ tắt/bật), bộ truy vấn tiếng Việt gán
+    nhãn tay; (3) gia cố service (thử đồ từ chối ảnh không/nhiều người; chatbot lỗi OpenAI → 503, phiên hết hạn); (4) /code-review; rồi báo cáo.
+    Không train thêm, không 3D (người dùng: "kệ đi"). File đề cương .docx trong repo vẫn là bản 16/09 → danh sách thiếu so theo bản cũ.
+    - **Bộ truy vấn gán nhãn tay — PHƯƠNG PHÁP GHI TRƯỚC KHI LẤY KẾT QUẢ (commit này):**
+      `results/siglip_vn/manual_eval/queries.jsonl` = 121 truy vấn tiếng Việt Claude soạn theo 7 nhóm (loại+giới 18, màu 24, chất liệu 16,
+      kiểu dáng 26, dịp/phong cách 15, không dấu/viết tắt 12, mô tả dài 10). Kho = 6.116 sp của index tìm kiếm (ảnh trải phẳng), KHÔNG lọc
+      loại/giới. Pool = hợp top-10 của SigLIP2 so400m GỐC và bản song ngữ đã train (`runs/siglip/so400m_all/merged`), bỏ trùng, xáo thứ tự
+      → người chấm không biết sp do model nào trả. Nhãn: 2 = đúng ý (đúng loại đồ + đúng mọi thuộc tính nêu trong truy vấn), 1 = gần đúng
+      (đúng loại đồ, sai/không rõ 1 thuộc tính), 0 = sai loại đồ hoặc sai ≥ 2 thuộc tính. Chỉ số (mỗi model, trung bình trên truy vấn):
+      Success@1/5/10 (có ≥ 1 sp nhãn 2 trong top k), P@10 (tỉ lệ nhãn 2; báo thêm bản lỏng nhãn ≥ 1), NDCG@10 có trọng số 0/1/2 (ideal = sắp
+      xếp nhãn của cả pool). Không báo Recall thật vì chỉ chấm pool (không biết hết sp đúng trong kho). So 2 model: chênh lệch từng truy vấn,
+      bootstrap 95% CI (10.000 lần, seed 0) + Wilcoxon cho NDCG@10, McNemar cho Success@10.
+      **Chỉ để BÁO CÁO, KHÔNG dùng chọn model**: model triển khai giữ nguyên dù kết quả thế nào (lần kiểm catalog Hàn trước, bản train kém
+      hơn ở precision đúng loại 91 vs 96). Giới hạn: truy vấn do Claude soạn (không phải log người dùng thật), một người chấm.
+
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 
 - (Cập nhật 2026-09-28) Claude được viết code implementation và hỗ trợ tối đa để kịp tiến độ;
