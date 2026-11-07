@@ -1139,19 +1139,26 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       thanh toán (COD, chuyển khoản, thẻ ATM/Visa/Mastercard qua cổng thanh toán, hoá đơn công ty). Mức ship 30.000đ / miễn phí từ 500.000đ
       và thời gian giao 1–2 / 3–5 ngày là QUYẾT ĐỊNH CỦA NHÓM (không tìm được nguồn công khai). Tham khảo: ivymoda.com/about/chinh-sach-doi-tra,
       /chinh-sach-giao-nhan-van-chuyen, /chinh-sach-thanh-toan; coolmate.me/page/chinh-sach-doi-tra.
-      Chủ đề mới `xu_huong` (get_policy enum + 2 dòng prompt): xu hướng Thu Đông 2026, tổng hợp 07/11/2026 từ ELLE Việt Nam (16/08/2026,
-      13 xu hướng sàn diễn), InStyle (19/03/2026), Numéro (06/02/2026, menswear), Hypebeast (20/03/2026, "RIP Quiet Luxury"). Ghi chú nói
-      thẳng: sàn diễn bỏ quiet luxury sang phong cách nổi bật, nhưng đồ may đo cổ điển vẫn là nền thanh lịch (khớp định vị web); phụ kiện
-      (boot, túi) shop không bán. **Cập nhật mỗi mùa.** Không cho web search tự do (lý do ở trên).
-      Đổi chính sách 7 → 15 ngày ⇒ sửa ý mong đợi "7 ngày" → "15 ngày" ở 2 kịch bản policy (s062, s063 — thuộc test) trong scenarios.jsonl +
+      Chủ đề mới `xu_huong` (get_policy enum + dòng prompt): xu hướng Thu Đông 2026, tổng hợp 07/11/2026 từ ELLE Việt Nam (16/08/2026,
+      13 xu hướng sàn diễn), InStyle (19/03/2026, bản đăng lại trên AOL), Numéro (06/02/2026, menswear), FACES (30/01/2026, menswear),
+      Hypebeast (20/03/2026, "RIP Quiet Luxury"), Badass.vn (28/09/2026, màu đồ nam = tông nâu socola/caramel); link đầy đủ trong `_note`.
+      Mọi ý trong ghi chú đều truy được về 1 trong các nguồn này (đã bỏ "nhung", "tông tối" vì chỉ thấy qua trang tổng hợp; chuyển "suit xám
+      dáng rộng thập niên 90" sang nữ vì InStyle là danh sách đồ nữ). Ghi chú nói thẳng: sàn diễn bỏ quiet luxury sang phong cách nổi bật,
+      nhưng đồ may đo cổ điển vẫn là nền thanh lịch (khớp định vị web); phụ kiện (boot, túi) shop không bán. **Cập nhật mỗi mùa.**
+      Không cho web search tự do (lý do ở trên).
+      Đổi chính sách 7 → 15 ngày ⇒ sửa ý mong đợi "7 ngày" → "15 ngày" ở 2 kịch bản policy (s062, s063 — thuộc TEST) trong scenarios.jsonl +
       make_scenarios.py. Số test 70 đã chấm với chính sách bản 1 (commit ≤ b79b35e).
-      Bộ kịch bản xu hướng `services/chatbot/eval/trends.jsonl` (8 câu, viết TRƯỚC khi chạy) — NHƯNG đã chỉnh ghi chú + prompt 2 lần sau khi
-      xem kết quả (lần 1: bot ghép nguồn sai "chuyển từ quiet luxury sang Hypebeast" → chuyển nguồn xuống cuối ghi chú; lần 2: hỏi "xu hướng
-      là gì?" thì bot nhảy sang hiện chân váy → thêm "hỏi xu hướng chung KHÔNG gọi search_products") ⇒ đây là bộ DEV, không phải test.
-      Kết quả cuối (`results/chatbot/policy_v2/`, chỉ nhánh hệ thống): xu hướng 8/8, 0 id xấu; dev 30: 29/30 (s024 "áo croptop nữ" chỉ hiện
-      2 sp < 3 cần — bot bỏ các kết quả không phải croptop, kho có 42 croptop nữ nhưng tìm bằng chữ "croptop" yếu; không chỉnh thêm để tránh
-      overfit dev); robustness 10/10, 5 id xấu thô → 0 hiển thị. Luật chấm xu hướng chỉ kiểm từ khoá → giới hạn, cần đọc tay câu trả lời.
-      Chi phí lượt này ≈ 0,1–0,15 USD (ước tính theo token).
+      Bộ kịch bản xu hướng `services/chatbot/eval/trends.jsonl` (8 câu, viết TRƯỚC khi chạy) — NHƯNG đã chỉnh ghi chú/prompt nhiều lần sau
+      khi xem kết quả ⇒ đây là bộ DEV, không phải test: (1) bot ghép nguồn sai "chuyển từ quiet luxury sang Hypebeast" → chuyển nguồn xuống
+      cuối ghi chú; (2) hỏi "xu hướng là gì?" bot nhảy sang hiện chân váy → "hỏi xu hướng chung KHÔNG gọi search_products"; (3) sau khi sửa
+      nguồn, t05 "boot cổ cao shop có bán không?" bot gợi ý chân váy → thêm luật chung vào prompt "shop CHỈ bán quần áo, không bán giày, túi,
+      phụ kiện". Câu trả lời xu hướng dao động khá mạnh khi đổi vài chữ trong ghi chú (temperature 0 vẫn vậy) → báo cáo nên nói rõ.
+      Kết quả cuối (`results/chatbot/policy_v2/`, chỉ nhánh hệ thống, prompt + ghi chú bản cuối): xu hướng 8/8, 0 id xấu; robustness 10/10,
+      6 id xấu thô → 0 hiển thị; **dev 30: 29/30 = HỒI QUY so với 30/30 sau sửa lọc giá (`after_fullk`)** — s024 "áo croptop nữ": search
+      trả 6–8 sp KHÔNG sp nào có chữ "croptop" trong tên (kho có 42 croptop nữ) → nguyên nhân là TRUY HỒI bằng chữ yếu với "croptop"; bot
+      hiện 2–3 sp tuỳ lần chạy (cần ≥ 3) nên lúc đạt lúc trượt. Không chỉnh thêm để tránh overfit dev. Luật chấm xu hướng chỉ kiểm từ khoá
+      → giới hạn, cần đọc tay câu trả lời.
+      Chi phí lượt này ≈ 0,15 USD (ước tính theo token).
       (b) s013: gpt-4.1-mini lặp object JSON 2 lần liền → câu trả lời hiện nguyên chuỗi JSON. ĐÃ SỬA SAU TEST (đọc object đầu bằng
       raw_decode, cả app.py và baseline). Số test ở trên là TRƯỚC khi sửa; không chạy lại test.
       Kiểm offline mọi nhánh (hệ thống, B1, B2) trong file dev/test/robustness: lỗi JSON lặp CHỈ xảy ra ở nhánh hệ thống, 3/80 lượt
