@@ -13,7 +13,10 @@ import os
 import sys
 import time
 
-BENCH = os.environ.get("VTON_BENCH", os.path.expanduser("~/vton_bench"))
+from dotenv import load_dotenv
+
+load_dotenv(override=True)  # .env ở thư mục gốc repo (tìm ngược từ thư mục file này): VTON_BENCH, VTON_UNET
+BENCH = os.path.expanduser(os.environ.get("VTON_BENCH", "~/vton_bench"))
 sys.path.insert(0, f"{BENCH}/catvton_src")  # detectron2, densepose
 sys.path.insert(0, f"{BENCH}/deco_src")  # decovton, thirdparty (AutoMasker)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

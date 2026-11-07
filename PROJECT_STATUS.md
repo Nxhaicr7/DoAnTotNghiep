@@ -1215,6 +1215,10 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       ảnh ghép 2 người → bắt 38/50 ⇒ là LƯỚI AN TOÀN, không đảm bảo; báo cáo ghi đúng số này.
       Chatbot: OpenAI lỗi/mất mạng → 503 (đã thử với địa chỉ OpenAI giả), timeout 30 s + thử lại 1 lần, phiên rảnh > 2 giờ tự xoá khỏi RAM.
       Smoke test sau sửa: 13/13 PASS.
+    - **(11-07) Cấu hình tập trung `.env`** (người dùng: "sao ko sửa đi" khi mở .env): cả 3 service đọc `.env` gốc repo (trước chỉ chatbot;
+      search + tryon thêm `load_dotenv(override=True)`, cài python-dotenv 1.2.4 vào ~/vton_bench/.venv_cat bằng uv, thêm vào
+      services/tryon/requirements.txt). `.env.example` + `.env` liệt kê MỌI biến của 3 service kèm mặc định (dòng # = tuỳ chọn); VTON_BENCH
+      nhận được "~". Smoke test: 13/13 PASS.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 

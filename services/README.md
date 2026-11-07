@@ -29,7 +29,9 @@ khi đang thử đồ — bình thường xung SM vài GHz; nếu kẹt ~780 MHz
 
 Tải tự động lần chạy đầu (cache HuggingFace, cần mạng): `stabilityai/sd-vae-ft-mse`, scheduler của
 `stable-diffusion-v1-5/stable-diffusion-inpainting` (thử đồ); `google/siglip2-so400m-patch14-384` (processor + phần ảnh, tìm kiếm).
-`VTON_BENCH` đổi được vị trí `~/vton_bench`; `VTON_UNET`, `SEARCH_MODEL`, `SEARCH_INDEX` đổi được đường dẫn model/index.
+**Cấu hình: một file `.env` ở thư mục gốc repo cho cả 3 service** (chép `.env.example` → `.env`; mọi biến kèm giá trị mặc định đã liệt
+kê sẵn trong `.env.example`, dòng có `#` là tuỳ chọn). `.env` đè lên biến shell cùng tên. Ví dụ đổi vị trí `~/vton_bench` (`VTON_BENCH`),
+đường dẫn model/index (`VTON_UNET`, `SEARCH_MODEL`, `SEARCH_INDEX`), tìm bằng ảnh chạy CPU (`SEARCH_VISION=cpu`).
 
 ## 2. Cài đặt
 

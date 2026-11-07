@@ -2,7 +2,7 @@
 
 Chạy (thư mục gốc repo):
   ~/miniconda3/envs/idvision/bin/python -m uvicorn services.search.app:app --host 0.0.0.0 --port 8002
-Biến môi trường (tuỳ chọn):
+Biến môi trường (tuỳ chọn; đặt trong file .env ở thư mục gốc repo, mẫu .env.example):
   SEARCH_MODEL   mặc định runs/siglip/so400m_all/merged
   SEARCH_INDEX   mặc định train_data/siglip/search_index.pt (chưa có → tự dựng từ pairs_final_all.jsonl + vector catalog tính sẵn)
   SEARCH_VISION  cuda | cpu — nơi chạy phần mã hoá ảnh (chỉ dùng cho tìm bằng ảnh và PUT /products).
@@ -46,8 +46,10 @@ import torch.nn.functional as F
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image, ImageOps
 from pydantic import BaseModel
+from dotenv import load_dotenv
 from transformers import AutoModel, AutoProcessor
 
+load_dotenv(override=True)  # .env ở thư mục gốc repo (mẫu: .env.example)
 MODEL = os.environ.get("SEARCH_MODEL", "runs/siglip/so400m_all/merged")
 INDEX = os.environ.get("SEARCH_INDEX", "train_data/siglip/search_index.pt")
 VISION = os.environ.get("SEARCH_VISION", "cuda")
