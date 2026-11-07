@@ -5,7 +5,7 @@ Tài liệu cho người tích hợp backend/frontend. Chi tiết từng endpoin
 
 | Service | Thư mục | Cổng | Môi trường Python | GPU (đo trên RTX 4060 Laptop 8 GB) | Thời gian |
 |---|---|---|---|---|---|
-| Thử đồ ảo | `services/tryon/` | 8001 | `services/tryon/requirements.txt` (Python 3.10) | 4,2 GB | 2,1–3,0 s/ảnh |
+| Thử đồ ảo | `services/tryon/` | 8001 | `services/tryon/requirements.txt` (Python 3.10) | 4,2 GB | 2,1–3,0 s/ảnh (đo trước khi thêm bước đếm người; sẽ đo lại) |
 | Tìm kiếm + gợi ý | `services/search/` | 8002 | `services/requirements-search-chatbot.txt` (Python 3.12) | 2,4 GB (1,6 GB nếu `SEARCH_VISION=cpu`) | chữ ~10 ms, ảnh 55–95 ms |
 | Chatbot stylist | `services/chatbot/` | 8003 | như service tìm kiếm | không dùng GPU (gọi OpenAI) | ~2,5 s/lượt |
 
@@ -20,7 +20,8 @@ khi đang thử đồ — bình thường xung SM vài GHz; nếu kẹt ~780 MHz
 | `runs/wise_ft3/a07/unet/` | 1,7 GB | thử đồ (ckpt fine-tune của đồ án) | xin nhóm AI (Drive) |
 | `runs/siglip/so400m_all/merged/` | 4,3 GB | tìm kiếm (model chữ song ngữ đã fine-tune) | xin nhóm AI (Drive) |
 | `train_data/siglip/search_index.pt` | 16 MB | tìm kiếm (vector 6.116 sp) | xin nhóm AI; không có thì service tự dựng từ 2 file dưới |
-| `train_data/siglip/catalog_siglip2-so400m-patch14-384.pt` + `pairs_final_all.jsonl` | 23 MB + 5 MB | dựng lại index lần đầu | xin nhóm AI |
+| `train_data/siglip/catalog_siglip2-so400m-patch14-384.pt` | 23 MB | dựng lại index lần đầu (cùng `pairs_final_all.jsonl` — file này CÓ trong git) | xin nhóm AI |
+| `product_images.zip` → giải nén ở thư mục gốc repo | 2,1 GB (16.738 ảnh) | ảnh sản phẩm + ảnh người mẫu mà `products.jsonl` trỏ tới (thẻ sản phẩm, gửi `/tryon`, `PUT /products`) | nhóm AI tạo bằng `python scripts/data/export_product_images.py` rồi gửi (Drive) |
 | `~/vton_bench/deco_src/` | nhỏ | thử đồ (code DeCo-VTON) | `git clone https://github.com/Levinna/DeCo-VTON ~/vton_bench/deco_src && git -C ~/vton_bench/deco_src checkout d57a40e` |
 | `~/vton_bench/catvton_src/` | nhỏ | thử đồ (detectron2/densepose vendored, AutoMasker) | `git clone https://github.com/Zheng-Chong/CatVTON ~/vton_bench/catvton_src && git -C ~/vton_bench/catvton_src checkout 7818397` |
 | `~/vton_bench/cat_ckpt/{DensePose,SCHP}/` | 0,8 GB | thử đồ (tách vùng áo/quần trên ảnh người) | thư mục `DensePose/` và `SCHP/` của HuggingFace repo `zhengchong/CatVTON` |

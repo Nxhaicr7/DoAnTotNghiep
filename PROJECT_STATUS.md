@@ -1191,6 +1191,8 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       service, API tóm tắt, 6 quy tắc tích hợp), `services/requirements-search-chatbot.txt`, `services/tryon/requirements.txt` (phiên bản
       lấy từ môi trường đang chạy thật), ảnh mẫu `services/tryon/samples/{person,cloth}.jpg`, `scripts/smoke_test_services.py`
       → chạy thật 3 service: **13/13 PASS**.
+      Thêm `scripts/data/export_product_images.py` → `product_images.zip` (gitignore) 16.738 ảnh / 2,1 GB = ảnh mà products.jsonl trỏ tới
+      (thư mục crawl bị gitignore nên clone repo không có ảnh) → gửi Vinh qua Drive cùng 2 model + index.
     - **(2) NDCG@10 XONG** (`scripts/siglip_ndcg.py` → `results/siglip_vn/ndcg.json`; 1 đáp án/truy vấn nên NDCG = 1/log2(hạng+2), chỉ là
       cách cho điểm theo hạng): tiếng Việt q_short gốc 22,7 → train 32,4 (+9,6, CI 95% [8,3; 10,9]); q_long 20,6 → 34,5 (+13,9 [12,4; 15,3]).
       Tìm bằng ảnh (zero-shot, một model) NDCG@10 không lọc 54,8 / lọc đúng loại 56,6 (áo 61,4, quần 41,6, đầm 75,9). Thêm dump
@@ -1202,7 +1204,10 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
     - **(2) P50/P95/P99 — CHƯA ĐO, HOÃN:** script sẵn `scripts/bench/search_latency.py` (3 kiểu yêu cầu × đồng thời 1/4 × 1000 mẫu, thử đồ
       tắt/bật, ghi nhiệt độ/xung GPU + tiến trình GPU). Lý do hoãn: lúc 11-07 GPU bị KẸT CÔNG SUẤT — xung SM 780 MHz, ~20 W khi thử đồ (lý do
       throttle 0x24), thử đồ 7,2–7,4 s/ảnh thay vì 2,1 s đã đo; đang cắm sạc (ADP0 online, pin "Not charging"), profile performance; game
-      Reverse 1999 chiếm 861 MiB + ~35% GPU khi rảnh. Đo lúc này số sẽ sai → chờ người dùng xử lý (sạc zin, tắt game) rồi chạy lại.
+      Reverse 1999 chiếm 861 MiB + ~35% GPU khi rảnh. `nvidia-smi -q`: giới hạn công suất hiện 125 W (mặc định 55 W) nhưng "SW Power Cap"
+      và "SW Thermal Slowdown" đều Active liên tục (GPU chỉ 48–50 °C → giới hạn do hệ thống laptop, không phải nhiệt GPU). Đo lúc này số
+      sẽ sai → chờ người dùng tắt game, kiểm tra chế độ hiệu năng của laptop rồi đo lại (kèm đo lại thời gian thử đồ sau khi thêm bước đếm
+      người — thêm 1 lượt DensePose mỗi yêu cầu).
     - **(3) Gia cố service XONG:**
       Thử đồ: `TryOn.count_people` (DensePose điểm ≥ 0,8, khung ≥ 5% diện tích vùng cắt) → 400 nếu ≠ 1 người. Kiểm
       (`services/tryon/check_person_count.py` → `results/tryon_input_check.json`): 300 ảnh người thật của shop → 0 từ chối nhầm (bản đầu

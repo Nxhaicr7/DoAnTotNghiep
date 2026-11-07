@@ -34,3 +34,6 @@ results/**
 __pycache__/
 *.pyc
 node_modules/
+
+# Gói ảnh bàn giao (scripts/data/export_product_images.py)
+product_images.zip
