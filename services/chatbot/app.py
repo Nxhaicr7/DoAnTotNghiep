@@ -23,9 +23,9 @@ import os
 import threading
 import time
 
-from dotenv import load_dotenv
+from services.envload import load_env
 
-load_dotenv(override=True)  # trước khi import tools (tools đọc SEARCH_URL)
+load_env()  # .env gốc repo (tools.py cũng tự nạp)
 
 from fastapi import FastAPI, HTTPException  # noqa: E402
 from openai import APIError, OpenAI  # noqa: E402
@@ -90,8 +90,9 @@ def chat_turn(history, message, cart=None, viewing=None, model=MODEL):
     for rnd in range(MAX_TOOL_ROUNDS + 1):
         kw = dict(tools=TOOL_SCHEMAS) if rnd < MAX_TOOL_ROUNDS else dict(tools=TOOL_SCHEMAS, tool_choice="none")
         r = client.chat.completions.create(model=model, messages=msgs, temperature=0, response_format=OUTPUT_SCHEMA, **kw)
-        usage[0] += r.usage.prompt_tokens
-        usage[1] += r.usage.completion_tokens
+        if r.usage:  # nhà cung cấp tương thích OpenAI có thể không trả usage
+            usage[0] += r.usage.prompt_tokens
+            usage[1] += r.usage.completion_tokens
         m = r.choices[0].message
         if not m.tool_calls:
             break
@@ -109,6 +110,10 @@ def chat_turn(history, message, cart=None, viewing=None, model=MODEL):
         out = json.JSONDecoder().raw_decode((m.content or "").strip())[0]
     except json.JSONDecodeError:
         out = {"answer": m.content or "", "product_ids": []}
+    if not isinstance(out, dict):  # JSON hợp lệ nhưng không phải object (nhà cung cấp bỏ qua json_schema)
+        out = {"answer": str(out), "product_ids": []}
+    if not isinstance(out.get("product_ids"), list):
+        out["product_ids"] = []
     return out, tool_ids, calls, usage
 
 
@@ -148,10 +153,13 @@ def chat(body: ChatIn):
         s["history"] = s["history"][-2 * HISTORY_TURNS:]
     res = dict(answer=out.get("answer", ""), product_ids=ids, dropped_product_ids=dropped, tool_calls=calls,
                model=MODEL, seconds=round(time.time() - t, 2), tokens=usage)
-    os.makedirs(os.path.dirname(LOG), exist_ok=True)
-    with open(LOG, "a") as f:
-        f.write(json.dumps(dict(res, session_id=body.session_id, message=body.message, ts=time.time()),
-                           ensure_ascii=False) + "\n")
+    try:  # lỗi ghi log (đĩa đầy, thư mục không ghi được) không được làm hỏng câu trả lời đã tính xong
+        os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True)
+        with open(LOG, "a") as f:
+            f.write(json.dumps(dict(res, session_id=body.session_id, message=body.message, ts=time.time()),
+                               ensure_ascii=False) + "\n")
+    except OSError as e:
+        print(f"không ghi được CHAT_LOG {LOG}: {e}", flush=True)
     return res
 
 

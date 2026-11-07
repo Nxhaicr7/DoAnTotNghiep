@@ -13,10 +13,11 @@ import os
 import sys
 import time
 
-from dotenv import load_dotenv
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))  # thư mục gốc repo → services.envload
+from services.envload import load_env, repo_path  # noqa: E402
 
-load_dotenv(override=True)  # .env ở thư mục gốc repo (tìm ngược từ thư mục file này): VTON_BENCH, VTON_UNET
-BENCH = os.path.expanduser(os.environ.get("VTON_BENCH", "~/vton_bench"))
+load_env()  # .env gốc repo: VTON_BENCH, VTON_UNET
+BENCH = repo_path(os.environ.get("VTON_BENCH") or "~/vton_bench")
 sys.path.insert(0, f"{BENCH}/catvton_src")  # detectron2, densepose
 sys.path.insert(0, f"{BENCH}/deco_src")  # decovton, thirdparty (AutoMasker)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +55,7 @@ def pad_cloth(im):
 
 
 class TryOn:
-    def __init__(self, device="cuda", steps=10, guidance=2.5, shape_model=False, unet_dir=os.environ.get("VTON_UNET", DEFAULT_UNET)):
+    def __init__(self, device="cuda", steps=10, guidance=2.5, shape_model=False, unet_dir=repo_path(os.environ.get("VTON_UNET") or DEFAULT_UNET)):
         """unet_dir: thư mục ckpt fine-tune (chứa unet/); None = ckpt gốc DressCode-512 (chỉ để so sánh).
         Mặc định: ckpt của đồ án = ft3 (ft2 + trộn ~25% DressCode khi train) trộn trọng số với ckpt gốc, α = 0,7 (PROJECT_STATUS mục 38)."""
         self.dev, self.steps, self.guidance = device, steps, guidance

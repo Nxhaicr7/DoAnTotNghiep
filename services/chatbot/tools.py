@@ -9,6 +9,9 @@ import os
 
 import requests
 
+from services.envload import load_env
+
+load_env()  # module này đọc SEARCH_URL / CHAT_PRODUCTS lúc import → tự nạp .env, không phụ thuộc thứ tự import
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PRODUCTS = os.environ.get("CHAT_PRODUCTS", "train_data/products.jsonl")
 SEARCH_URL = os.environ.get("SEARCH_URL", "http://localhost:8002")
@@ -48,7 +51,7 @@ def search_products(query, category=None, sub=None, gender=None, min_price=None,
     # k=10000: xếp hạng CẢ catalog rồi mới lọc giá/sub/tryon (k=100 cũ làm sót sp khi lọc giá chặt — s013, s014 bộ test)
     ids = _search("/search/text", query=query, k=10000, category=category, gender=gender)
     hits = [CATALOG[i] for i in ids if i in CATALOG and keep(CATALOG[i], gender, min_price, max_price, tryon_only, sub)]
-    return [summary(p) for p in hits[:min(limit, 10)]]
+    return [summary(p) for p in hits[:max(1, min(limit, 10))]]
 
 
 def get_product_detail(product_id):
@@ -72,7 +75,7 @@ def get_cart_items(cart):
 def get_compatible_items(product_id, limit=6):
     if product_id not in CATALOG:
         return {"error": f"không có sản phẩm {product_id}"}
-    ids = _search(f"/recommend/compatible/{product_id}", k=min(limit, 10))
+    ids = _search(f"/recommend/compatible/{product_id}", k=max(1, min(limit, 10)))
     return [summary(CATALOG[i]) for i in ids if i in CATALOG]
 
 

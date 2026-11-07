@@ -1219,6 +1219,17 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       search + tryon thêm `load_dotenv(override=True)`, cài python-dotenv 1.2.4 vào ~/vton_bench/.venv_cat bằng uv, thêm vào
       services/tryon/requirements.txt). `.env.example` + `.env` liệt kê MỌI biến của 3 service kèm mặc định (dòng # = tuỳ chọn); VTON_BENCH
       nhận được "~". Smoke test: 13/13 PASS.
+    - **(4) /code-review (mức high) trên services/ — 10 phát hiện, đã sửa 8:** (a) `load_dotenv(override=True)` + dòng rỗng của file mẫu
+      xoá key shell → thay bằng `services/envload.py`: chỉ giá trị KHÁC RỖNG của .env đè shell; CHAT_MODEL/SEARCH_URL trong .env để dạng
+      # (mặc định y hệt) để biến shell còn đổi được khi chạy đánh giá; (b) CHAT_LOG không có thư mục / lỗi ghi log → 500 sau khi đã tính
+      xong câu trả lời → bọc try, chỉ in cảnh báo; (c) VTON_UNET/VTON_BENCH: nhận "~", đường dẫn tương đối tính từ gốc repo, rỗng = mặc
+      định; (d) SEARCH_VISION sai (vd cuda:0) → dừng ngay lúc khởi động; (e) r.usage None / JSON không phải object / product_ids không
+      phải list → không 500; (f) tools.py tự nạp .env (trước phụ thuộc thứ tự import); (g) search nạp .env trước torch/transformers (biến
+      HF_* có tác dụng); (h) limit ≤ 0 từ LLM → kẹp về 1..10. KHÔNG sửa: PUT/DELETE ghi lại cả file index 16 MB trong lock (chỉ đáng kể khi
+      PUT hàng loạt ~6k sp — ghi giới hạn); đếm người chạy DensePose thêm 1 lần: đo 218 ms so với AutoMasker 493 ms khi GPU đang kẹt công
+      suất (thử đồ cả lượt 7,3 s → ~3%), giữ vì gỡ trùng phải sửa luồng AutoMasker. Kiểm: client OpenAI giả (chuỗi JSON, usage None,
+      product_ids sai kiểu → 200), CHAT_LOG không thư mục → không lỗi, SEARCH_VISION=cuda:0 → báo lỗi khởi động, limit −1/0 → 1 sp,
+      VTON_UNET tương đối → đúng thư mục; smoke test 3 service 13/13 PASS.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 

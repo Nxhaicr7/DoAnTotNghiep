@@ -41,18 +41,22 @@ import os
 import re
 import threading
 
-import torch
-import torch.nn.functional as F
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from PIL import Image, ImageOps
-from pydantic import BaseModel
-from dotenv import load_dotenv
-from transformers import AutoModel, AutoProcessor
+from services.envload import load_env
 
-load_dotenv(override=True)  # .env ở thư mục gốc repo (mẫu: .env.example)
+load_env()  # .env gốc repo — trước khi import torch/transformers để biến HF_* trong .env có tác dụng
+
+import torch  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
+from PIL import Image, ImageOps  # noqa: E402
+from pydantic import BaseModel  # noqa: E402
+from transformers import AutoModel, AutoProcessor  # noqa: E402
+
 MODEL = os.environ.get("SEARCH_MODEL", "runs/siglip/so400m_all/merged")
 INDEX = os.environ.get("SEARCH_INDEX", "train_data/siglip/search_index.pt")
 VISION = os.environ.get("SEARCH_VISION", "cuda")
+if VISION not in ("cuda", "cpu"):  # báo ngay lúc khởi động, không để tìm bằng ảnh hỏng ở yêu cầu đầu tiên
+    raise SystemExit(f"SEARCH_VISION phải là cuda | cpu, đang là {VISION!r}")
 VERSION = "siglip2-so400m-bilingual-v1"  # đổi khi đổi model → index cũ bị dựng lại
 SEED_ROWS = "pairs_final_all.jsonl"
 SEED_VECS = "train_data/siglip/catalog_siglip2-so400m-patch14-384.pt"  # thứ tự = dòng của SEED_ROWS
