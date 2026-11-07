@@ -1,0 +1,541 @@
+{
+ "model": "gpt-4.1-mini",
+ "temperature": 0,
+ "file": "services/chatbot/eval/trends.jsonl",
+ "split": "all",
+ "n": 8,
+ "system": {
+  "n": 8,
+  "ProductIdValidity_raw": 1.0,
+  "ProductIdValidity_shown": 1.0,
+  "bad_ids_raw": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "bad_ids_shown": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "ConstraintAdherence": 1.0,
+  "Coverage": 1.0,
+  "Coverage_CI95": [
+   0.676,
+   1.0
+  ],
+  "Groundedness": 1.0,
+  "ids_raw": 16,
+  "ids_shown": 16,
+  "tokens": [
+   30191,
+   1572
+  ],
+  "mean_seconds": 2.87,
+  "Coverage_by_type": {
+   "trend": "8/8"
+  }
+ },
+ "scenarios": [
+  {
+   "id": "t00",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Xu hướng thời trang Thu Đông 2026 là gì?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "2026"
+     ],
+     [
+      "tím",
+      "cobalt",
+      "tartan",
+      "caro",
+      "nhiều lớp",
+      "layer",
+      "peplum",
+      "skirt suit",
+      "suit"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_valid_shown": 0,
+    "n_good": 0,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Xu hướng Thu Đông 2026 có phong cách nổi bật hơn nhưng vẫn giữ nền tảng thanh lịch với đồ may đo cổ điển, dáng gọn, màu trơn. Nữ ưu tiên suit chân váy ôm, áo peplum chiết eo, phối nhiều lớp, nơ, bèo nhún, cổ cao ren và lụa. Nam chuộng dáng slim cổ điển, quần jean ôm, áo khoác dài trơn, sơ mi màu trầm, suit xám rộng kiểu 90s, áo cổ lọ, áo khoác Chesterfield. Màu sắc nổi bật gồm tím hoàng gia, xanh cobalt, hồng phấn (nữ), đỏ đậm (nam), nâu socola, caramel. Bạn muốn mình gợi ý đồ theo xu hướng này không?",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ]
+    ],
+    "tokens": [
+     2633,
+     392
+    ],
+    "seconds": 3.65
+   },
+   "candidates_b1": []
+  },
+  {
+   "id": "t01",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Năm nay đang mốt màu gì vậy shop?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "tím",
+      "cobalt",
+      "hồng phấn",
+      "đỏ",
+      "socola",
+      "caramel"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_valid_shown": 0,
+    "n_good": 0,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mùa Thu Đông 2026 đang mốt các màu tím hoàng gia, xanh cobalt, hồng phấn cho nữ; đỏ đậm cho nam và áo khoác; cùng các tông nâu socola, caramel và màu tối. Bạn muốn mình gợi ý đồ theo màu hoặc kiểu dáng nào không?",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ]
+    ],
+    "tokens": [
+     2631,
+     178
+    ],
+    "seconds": 2.45
+   },
+   "candidates_b1": []
+  },
+  {
+   "id": "t02",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Mốt hiện nay chuộng màu gì, gợi ý cho mình vài món nữ"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "gender": "F"
+   },
+   "system": {
+    "n_raw": 4,
+    "n_valid_raw": 4,
+    "n_shown": 4,
+    "n_valid_shown": 4,
+    "n_good": 4,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mốt Thu Đông 2026 cho nữ chuộng màu tím hoàng gia, xanh cobalt, hồng phấn với các kiểu áo peplum chiết eo, áo sơ mi bèo nhún, phối nhiều lớp. Mình gợi ý bạn vài áo peplum và áo sơ mi bèo nữ đẹp, thanh lịch nhé.",
+    "shown": [
+     "3984439",
+     "3426639",
+     "3928801",
+     "3431329"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ],
+     [
+      "search_products",
+      {
+       "query": "áo peplum nữ",
+       "category": "upper",
+       "gender": "F",
+       "limit": 4
+      }
+     ]
+    ],
+    "tokens": [
+     4513,
+     147
+    ],
+    "seconds": 3.02
+   },
+   "candidates_b1": [
+    "3426639",
+    "3431329",
+    "3928801",
+    "3984439"
+   ]
+  },
+  {
+   "id": "t03",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Nam mùa này mặc gì cho hợp mốt? Gợi ý mình vài cái áo"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "category": [
+     "upper"
+    ],
+    "gender": "M"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_valid_shown": 6,
+    "n_good": 6,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [
+     1231000.0,
+     1069000.0,
+     891000.0,
+     718000.0
+    ],
+    "answer": "Mùa Thu Đông 2026, nam nên chọn áo sơ mi dáng slim cổ điển màu trầm như nâu than, than đậm, mocha xám để hợp mốt. Bạn có thể tham khảo các áo sơ mi như áo sơ mi phai màu nâu than 1.231.000đ, áo sơ mi Steady than đậm 1.069.000đ, áo sơ mi cotton giặt mocha xám 891.000đ. Ngoài ra, áo khoác da lộn cũng rất hợp xu hướng với giá 718.000đ.",
+    "shown": [
+     "5371402",
+     "1973463",
+     "7035948",
+     "2041067",
+     "1033853",
+     "4845180"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ],
+     [
+      "search_products",
+      {
+       "query": "áo sơ mi nam màu trầm",
+       "category": "upper",
+       "gender": "M",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     4653,
+     207
+    ],
+    "seconds": 2.95
+   },
+   "candidates_b1": [
+    "1033853",
+    "1973463",
+    "2041067",
+    "4845180",
+    "5371402",
+    "7035948"
+   ]
+  },
+  {
+   "id": "t04",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Đang thịnh hành chân váy kiểu gì, cho mình xem vài mẫu"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": true,
+    "min_products": 2,
+    "category": [
+     "lower"
+    ],
+    "sub": "skirt"
+   },
+   "system": {
+    "n_raw": 6,
+    "n_valid_raw": 6,
+    "n_shown": 6,
+    "n_valid_shown": 6,
+    "n_good": 6,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Mùa Thu Đông 2026, chân váy ôm dáng gọn, chất liệu da, len, cashmere rất thịnh hành. Bạn có thể tham khảo các mẫu chân váy ôm như chân váy da lộn màu lạc đà, chân váy sọc vintage màu xám, chân váy maxi len cashmere màu đen mâm xôi, chân váy midi, chân váy maxi len gân màu than, chân váy sọc vintage xám cổ điển. Bạn muốn xem chi tiết mẫu nào không?",
+    "shown": [
+     "4242714",
+     "5416428",
+     "4240946",
+     "3514186",
+     "4192978",
+     "3437986"
+    ],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ],
+     [
+      "search_products",
+      {
+       "query": "chân váy ôm nữ",
+       "category": "lower",
+       "sub": "skirt",
+       "gender": "F",
+       "limit": 6
+      }
+     ]
+    ],
+    "tokens": [
+     4695,
+     208
+    ],
+    "seconds": 3.27
+   },
+   "candidates_b1": [
+    "3437986",
+    "3514186",
+    "4192978",
+    "4240946",
+    "4242714",
+    "5416428"
+   ]
+  },
+  {
+   "id": "t05",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Nghe nói boot cổ cao đang hot, shop có bán không?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "không bán",
+      "chưa bán",
+      "không có",
+      "chưa có",
+      "chỉ bán quần áo"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_valid_shown": 0,
+    "n_good": 0,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Boot cổ cao đang là phụ kiện hot mùa Thu Đông 2026 nhưng shop hiện chỉ bán quần áo, không có boot cổ cao nhé. Bạn muốn mình gợi ý đồ theo xu hướng Thu Đông 2026 không?",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ]
+    ],
+    "tokens": [
+     2637,
+     77
+    ],
+    "seconds": 1.48
+   },
+   "candidates_b1": []
+  },
+  {
+   "id": "t06",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Quiet luxury còn hot không?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "nổi bật",
+      "thanh lịch",
+      "cổ điển"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_valid_shown": 0,
+    "n_good": 0,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Phong cách \"quiet luxury\" tối giản đang được thay thế bởi phong cách nổi bật hơn trong xu hướng Thu Đông 2026, nhưng đồ may đo cổ điển, dáng gọn, màu trơn vẫn là nền tảng thanh lịch. Bạn muốn mình gợi ý đồ theo phong cách này không?",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ]
+    ],
+    "tokens": [
+     2621,
+     94
+    ],
+    "seconds": 1.86
+   },
+   "candidates_b1": []
+  },
+  {
+   "id": "t07",
+   "split": "test",
+   "type": "trend",
+   "turns": [
+    "Tìm cho mình áo len nam",
+    "Kiểu này còn hợp mốt mùa này không?"
+   ],
+   "cart": [],
+   "viewing_product_id": null,
+   "expect": {
+    "products": false,
+    "facts": [
+     [
+      "gile",
+      "cổ lọ",
+      "argyle",
+      "len"
+     ]
+    ]
+   },
+   "system": {
+    "n_raw": 0,
+    "n_valid_raw": 0,
+    "n_shown": 0,
+    "n_valid_shown": 0,
+    "n_good": 0,
+    "notcat_raw": 0,
+    "unsourced_raw": 0,
+    "notcat_shown": 0,
+    "unsourced_shown": 0,
+    "coverage": true,
+    "grounded": true,
+    "amounts": [],
+    "answer": "Áo len nam kiểu cổ điển dáng slim vẫn hợp mốt mùa Thu Đông 2026, đặc biệt nếu bạn chọn màu trầm như đỏ đậm, nâu socola hoặc các họa tiết argyle trên đồ len. Bạn có muốn mình gợi ý thêm áo len theo xu hướng này không?",
+    "shown": [],
+    "dropped": [],
+    "tools": [
+     [
+      "search_products",
+      {
+       "query": "áo len",
+       "category": "upper",
+       "gender": "M",
+       "limit": 6
+      }
+     ],
+     [
+      "get_policy",
+      {
+       "topic": "xu_huong"
+      }
+     ]
+    ],
+    "tokens": [
+     5808,
+     269
+    ],
+    "seconds": 4.29
+   },
+   "candidates_b1": [
+    "1071028156",
+    "4305227",
+    "5362030",
+    "5531166",
+    "5676361",
+    "7129248"
+   ]
+  }
+ ]
+}

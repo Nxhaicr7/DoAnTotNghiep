@@ -84,8 +84,8 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
   **(2026-11-07) Người dùng: làm hết tính năng AI trước (chatbot là tính năng AI cuối cùng còn thiếu); bộ ảnh demo + báo cáo để sau.**
   Đã có: `train_data/products.jsonl` (cấu trúc dữ liệu sản phẩm DO MÌNH QUYẾT ĐỊNH), code chatbot cổng 8003, 100 kịch bản + script đánh giá.
   **(11-07 tối) Chatbot XONG + đã đánh giá** (test 70: Coverage 97,1% vs B2 87,1%, p 0,016; robustness 0 id xấu hiển thị — mục 46).
-  (11-07 khuya) ĐÃ SỬA lọc giá: chatbot xếp hạng cả catalog rồi mới lọc (mục 46 lỗi a). CHỜ người dùng: câu hỏi xu hướng (web search
-  hay ghi chú xu hướng do nhóm soạn — mục 46). Còn mở: bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
+  (11-07 khuya) ĐÃ SỬA lọc giá: chatbot xếp hạng cả catalog rồi mới lọc (mục 46 lỗi a). Chính sách bản 2 (theo IVY moda) + ghi chú xu hướng Thu Đông
+  2026 có nguồn qua get_policy(xu_huong) — mục 46. Còn mở: bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
   Chi tiết mới nhất: mục 5, các mục 23–39.
   (Các dòng bên dưới là lịch sử giai đoạn đầu, giữ để tra lại.)
 - Đã viết xong giáo trình 12 bài vào `IDM_VTON_LEARNING_GUIDE.md` (không có code), mỗi bài có
@@ -1130,8 +1130,28 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       vài món nữ" → bot TỰ BỊA xu hướng ("chuộng áo len, áo ba lỗ") rồi search "màu sắc hot trend nữ" → câu nói về xu hướng không có
       nguồn, Groundedness (chỉ kiểm số tiền) không bắt được. Claude đề xuất: KHÔNG cho web search tự do (ngoài danh sách tool đề cương,
       đánh giá không lặp lại được, trang web là kênh prompt injection, gợi ý đồ không có trong kho); thay bằng 1 ghi chú xu hướng có ngày +
-      nguồn do nhóm soạn (đã có tư liệu ở mục 21) phục vụ qua get_policy, bot chỉ nói xu hướng theo ghi chú rồi search sp khớp → CHỜ
-      người dùng quyết.
+      nguồn do nhóm soạn (đã có tư liệu ở mục 21) phục vụ qua get_policy, bot chỉ nói xu hướng theo ghi chú rồi search sp khớp → người dùng ĐỒNG Ý (xem dưới).
+    - **(11-07 khuya) Chính sách bản 2 + ghi chú xu hướng** (người dùng: "đồng ý, tìm chính sách trên mạng cũng được, cho phù hợp project").
+      `services/chatbot/data/policy.json` bản 2, nguồn ghi trong trường `_note`:
+      đổi trả theo IVY moda (đổi 15 ngày, 1 lần/đơn, còn tem + hoá đơn; không đổi hàng giảm ≥ 50%/thanh lý, đồ lót, đồ bơi; lỗi shop → shop
+      chịu ship, đổi hoặc hoàn 100% về tài khoản 3–5 ngày làm việc; đổi vì lý do cá nhân → khách chịu ship, không hoàn tiền mặt, chênh
+      lệch thành phiếu mua hàng); vận chuyển (Viettel Post/GHN, kiểm tra bên ngoài không mặc thử, quay video mở hàng, báo lỗi trong 48 giờ);
+      thanh toán (COD, chuyển khoản, thẻ ATM/Visa/Mastercard qua cổng thanh toán, hoá đơn công ty). Mức ship 30.000đ / miễn phí từ 500.000đ
+      và thời gian giao 1–2 / 3–5 ngày là QUYẾT ĐỊNH CỦA NHÓM (không tìm được nguồn công khai). Tham khảo: ivymoda.com/about/chinh-sach-doi-tra,
+      /chinh-sach-giao-nhan-van-chuyen, /chinh-sach-thanh-toan; coolmate.me/page/chinh-sach-doi-tra.
+      Chủ đề mới `xu_huong` (get_policy enum + 2 dòng prompt): xu hướng Thu Đông 2026, tổng hợp 07/11/2026 từ ELLE Việt Nam (16/08/2026,
+      13 xu hướng sàn diễn), InStyle (19/03/2026), Numéro (06/02/2026, menswear), Hypebeast (20/03/2026, "RIP Quiet Luxury"). Ghi chú nói
+      thẳng: sàn diễn bỏ quiet luxury sang phong cách nổi bật, nhưng đồ may đo cổ điển vẫn là nền thanh lịch (khớp định vị web); phụ kiện
+      (boot, túi) shop không bán. **Cập nhật mỗi mùa.** Không cho web search tự do (lý do ở trên).
+      Đổi chính sách 7 → 15 ngày ⇒ sửa ý mong đợi "7 ngày" → "15 ngày" ở 2 kịch bản policy (s062, s063 — thuộc test) trong scenarios.jsonl +
+      make_scenarios.py. Số test 70 đã chấm với chính sách bản 1 (commit ≤ b79b35e).
+      Bộ kịch bản xu hướng `services/chatbot/eval/trends.jsonl` (8 câu, viết TRƯỚC khi chạy) — NHƯNG đã chỉnh ghi chú + prompt 2 lần sau khi
+      xem kết quả (lần 1: bot ghép nguồn sai "chuyển từ quiet luxury sang Hypebeast" → chuyển nguồn xuống cuối ghi chú; lần 2: hỏi "xu hướng
+      là gì?" thì bot nhảy sang hiện chân váy → thêm "hỏi xu hướng chung KHÔNG gọi search_products") ⇒ đây là bộ DEV, không phải test.
+      Kết quả cuối (`results/chatbot/policy_v2/`, chỉ nhánh hệ thống): xu hướng 8/8, 0 id xấu; dev 30: 29/30 (s024 "áo croptop nữ" chỉ hiện
+      2 sp < 3 cần — bot bỏ các kết quả không phải croptop, kho có 42 croptop nữ nhưng tìm bằng chữ "croptop" yếu; không chỉnh thêm để tránh
+      overfit dev); robustness 10/10, 5 id xấu thô → 0 hiển thị. Luật chấm xu hướng chỉ kiểm từ khoá → giới hạn, cần đọc tay câu trả lời.
+      Chi phí lượt này ≈ 0,1–0,15 USD (ước tính theo token).
       (b) s013: gpt-4.1-mini lặp object JSON 2 lần liền → câu trả lời hiện nguyên chuỗi JSON. ĐÃ SỬA SAU TEST (đọc object đầu bằng
       raw_decode, cả app.py và baseline). Số test ở trên là TRƯỚC khi sửa; không chạy lại test.
       Kiểm offline mọi nhánh (hệ thống, B1, B2) trong file dev/test/robustness: lỗi JSON lặp CHỈ xảy ra ở nhánh hệ thống, 3/80 lượt

@@ -95,8 +95,8 @@ for g, q in [("M", "Phối thêm quần cho cái áo trong giỏ hàng của mì
 
 # 4) Chính sách (12): câu trả lời phải chứa đủ các ý (mỗi ý = danh sách cách viết chấp nhận được).
 for q, facts in [
-    ("Chính sách đổi trả thế nào shop?", [["7 ngày"], ["tem mác", "tem, mác", "tem"]]),
-    ("Mua về mặc không vừa có đổi được không?", [["7 ngày"]]),
+    ("Chính sách đổi trả thế nào shop?", [["15 ngày"], ["tem mác", "tem, mác", "tem"]]),
+    ("Mua về mặc không vừa có đổi được không?", [["15 ngày"]]),  # chính sách bản 1 (đến commit b79b35e, chấm test 70) là 7 ngày
     ("Hàng giảm giá 50% có đổi trả được không?", [["không"]]),
     ("Sản phẩm lỗi thì hoàn tiền bao lâu?", [["3–5 ngày", "3-5 ngày", "3 - 5 ngày", "3 đến 5 ngày"]]),
     ("Phí ship bao nhiêu?", [["30.000", "30k", "30 nghìn"], ["500.000", "500k", "500 nghìn"]]),

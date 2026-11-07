@@ -138,9 +138,9 @@ TOOL_SCHEMAS = [
         "parameters": {"type": "object", "properties": {"product_id": {"type": "string"}, "limit": {"type": "integer"}},
                        "required": ["product_id"]}}},
     {"type": "function", "function": {
-        "name": "get_policy", "description": "Chính sách cửa hàng.",
+        "name": "get_policy", "description": "Chính sách cửa hàng; xu_huong = ghi chú xu hướng thời trang mùa này do shop tổng hợp (có nguồn).",
         "parameters": {"type": "object", "properties": {
-            "topic": {"type": "string", "enum": ["doi_tra", "van_chuyen", "thanh_toan", "thu_do"]}}, "required": ["topic"]}}},
+            "topic": {"type": "string", "enum": ["doi_tra", "van_chuyen", "thanh_toan", "thu_do", "xu_huong"]}}, "required": ["topic"]}}},
     {"type": "function", "function": {
         "name": "get_size_guide", "description": "Bảng size chung; truyền chiều cao/cân nặng để tra size theo bảng.",
         "parameters": {"type": "object", "properties": {

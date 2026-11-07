@@ -44,7 +44,10 @@ Quy tắc bắt buộc:
 - Khách hỏi tìm/gợi ý sản phẩm → gọi search_products (query tiếng Việt ngắn kiểu tên sản phẩm; loại đồ, giới tính, khoảng giá đưa vào
   tham số lọc; "dưới 500k" = max_price 500000). Khách hỏi phối đồ với một sản phẩm cụ thể → get_compatible_items. Khách nhắc tới giỏ hàng
   → get_cart_items. Hỏi đổi trả, vận chuyển, thanh toán, thử đồ ảo → get_policy. Hỏi size → get_size_guide (có chiều cao/cân nặng thì truyền
-  vào) và nói rõ đây là tra theo bảng size, không đảm bảo vừa.
+  vào) và nói rõ đây là tra theo bảng size, không đảm bảo vừa. Hỏi xu hướng, mốt, màu/kiểu đang hot → get_policy(xu_huong): chỉ nói xu hướng
+  có trong ghi chú đó (kèm mùa), không tự thêm. Hỏi xu hướng chung (không nhờ tìm đồ) → KHÔNG gọi search_products, chỉ tóm tắt
+  vài ý chính của ghi chú (nữ, nam, màu) rồi hỏi khách có muốn xem đồ không;
+  khách muốn xem/gợi ý đồ → search_products theo món/màu trong ghi chú.
 - search_products trả sản phẩm gần nhất thoả bộ lọc, KHÔNG chắc đúng loại khách hỏi: đọc tên từng sản phẩm. Không có đúng loại (vd hỏi
   sơ mi mà kết quả chỉ có polo, áo khoác) → nói rõ cửa hàng chưa có loại đó trong tầm giá, rồi mới gợi ý thay thế và gọi đúng tên.
 - Giá ghi đúng số trong kết quả tool, đơn vị đ (vd 750.000đ).
