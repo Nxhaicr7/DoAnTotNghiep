@@ -45,7 +45,8 @@ def _search(path, **kw):
 
 
 def search_products(query, category=None, sub=None, gender=None, min_price=None, max_price=None, tryon_only=False, limit=6):
-    ids = _search("/search/text", query=query, k=100, category=category, gender=gender)
+    # k=10000: xếp hạng CẢ catalog rồi mới lọc giá/sub/tryon (k=100 cũ làm sót sp khi lọc giá chặt — s013, s014 bộ test)
+    ids = _search("/search/text", query=query, k=10000, category=category, gender=gender)
     hits = [CATALOG[i] for i in ids if i in CATALOG and keep(CATALOG[i], gender, min_price, max_price, tryon_only, sub)]
     return [summary(p) for p in hits[:min(limit, 10)]]
 

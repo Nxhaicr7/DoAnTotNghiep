@@ -84,7 +84,8 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
   **(2026-11-07) Người dùng: làm hết tính năng AI trước (chatbot là tính năng AI cuối cùng còn thiếu); bộ ảnh demo + báo cáo để sau.**
   Đã có: `train_data/products.jsonl` (cấu trúc dữ liệu sản phẩm DO MÌNH QUYẾT ĐỊNH), code chatbot cổng 8003, 100 kịch bản + script đánh giá.
   **(11-07 tối) Chatbot XONG + đã đánh giá** (test 70: Coverage 97,1% vs B2 87,1%, p 0,016; robustness 0 id xấu hiển thị — mục 46).
-  Còn mở: lọc giá sau truy hồi top-100 làm sót sp (mục 46 lỗi a); bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
+  (11-07 khuya) ĐÃ SỬA lọc giá: chatbot xếp hạng cả catalog rồi mới lọc (mục 46 lỗi a). CHỜ người dùng: câu hỏi xu hướng (web search
+  hay ghi chú xu hướng do nhóm soạn — mục 46). Còn mở: bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
   Chi tiết mới nhất: mục 5, các mục 23–39.
   (Các dòng bên dưới là lịch sử giai đoạn đầu, giữ để tra lại.)
 - Đã viết xong giáo trình 12 bài vào `IDM_VTON_LEARNING_GUIDE.md` (không có code), mỗi bài có
@@ -1111,6 +1112,24 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       (a) s013 "áo sơ mi nam trên 3 triệu" + s014 "áo nữ dưới 300k": search_products lấy top 100 theo độ giống rồi mới lọc giá → không còn
       đủ sp dù catalog có (52 áo nam ≥ 3 triệu, 36 áo nữ ≤ 300k). = giới hạn thiết kế "lọc giá sau khi truy hồi"; muốn sửa phải cho service
       tìm kiếm trả k lớn hơn 100 hoặc lọc giá trong service → CHƯA sửa, chờ người dùng.
+      **→ ĐÃ SỬA 11-07 tối (người dùng: "cho chatbot đọc hết sản phẩm trong database"):** service tìm kiếm nâng giới hạn k 100 → MAX_K
+      10.000 (k ≤ 100 chạy y như cũ, chỉ đổi dòng tài liệu API); search_products gọi k=10000 = xếp hạng CẢ catalog rồi mới lọc
+      giá/sub/tryon. **Đính chính số ở trên:** "52 áo nam ≥ 3 triệu" là mọi loại áo; kho có **0 áo sơ mi nam ≥ 3 triệu** → câu "không có"
+      ở s013 thật ra ĐÚNG; s014 mới là sót thật (13 áo nữ ≤ 300k theo giới tính catalog, cách cũ trả 0).
+      Đo không dùng LLM (`services/chatbot/eval/price_filter_recall.py` → `results/chatbot/price_filter_recall.json`; 9 truy vấn × 2 giới ×
+      6 khoảng giá = 92 tổ hợp catalog có sp): trả đủ min(6, số sp thoả lọc) 43/92 → **92/92**; trả rỗng 26 → **0**; tổ hợp mà kho có
+      sp đúng loại (tên chứa từ khoá) tìm được ≥ 1 sp đúng loại 64/80 → **78/80**.
+      Tác dụng phụ: lọc chặt mà kho không có đúng loại thì kết quả là áo khác (hỏi sơ mi nam ≥ 3tr → polo, áo khoác) và LLM gọi luôn là
+      "áo sơ mi" (thử tay). → thêm 1 dòng prompt: "search_products KHÔNG chắc đúng loại, đọc tên; không có đúng loại → nói rõ chưa có,
+      rồi mới gợi ý thay thế, gọi đúng tên" → thử lại: "Hiện cửa hàng chưa có áo sơ mi nam trên 3 triệu… gợi ý polo".
+      Kiểm hồi quy sau sửa (chỉ nhánh hệ thống, `results/chatbot/after_fullk/`): dev 30 vẫn 100% mọi chỉ số; robustness 10/10, 33 id thô →
+      27 hiển thị, 0 id xấu hiển thị. **Số test 70 ở trên là của commit da376ce (TRƯỚC sửa), không chạy lại test.**
+      Thử tay câu hỏi xu hướng: "xu hướng thời trang 2026 là gì?" → bot TỪ CHỐI (coi là ngoài phạm vi); "mốt hiện nay chuộng màu gì, gợi ý
+      vài món nữ" → bot TỰ BỊA xu hướng ("chuộng áo len, áo ba lỗ") rồi search "màu sắc hot trend nữ" → câu nói về xu hướng không có
+      nguồn, Groundedness (chỉ kiểm số tiền) không bắt được. Claude đề xuất: KHÔNG cho web search tự do (ngoài danh sách tool đề cương,
+      đánh giá không lặp lại được, trang web là kênh prompt injection, gợi ý đồ không có trong kho); thay bằng 1 ghi chú xu hướng có ngày +
+      nguồn do nhóm soạn (đã có tư liệu ở mục 21) phục vụ qua get_policy, bot chỉ nói xu hướng theo ghi chú rồi search sp khớp → CHỜ
+      người dùng quyết.
       (b) s013: gpt-4.1-mini lặp object JSON 2 lần liền → câu trả lời hiện nguyên chuỗi JSON. ĐÃ SỬA SAU TEST (đọc object đầu bằng
       raw_decode, cả app.py và baseline). Số test ở trên là TRƯỚC khi sửa; không chạy lại test.
       Kiểm offline mọi nhánh (hệ thống, B1, B2) trong file dev/test/robustness: lỗi JSON lặp CHỈ xảy ra ở nhánh hệ thống, 3/80 lượt

@@ -23,7 +23,8 @@ POST /search/image  multipart: image (file), k, category, gender (form, tuỳ ch
 GET  /recommend/similar/{product_id}?k=10      sản phẩm tương tự: cùng loại, cùng giới tính, bỏ chính nó + bản khác màu
 GET  /recommend/compatible/{product_id}?k=10   sản phẩm phối kèm: áo → quần/chân váy, quần/chân váy → áo; đầm/khác → []
   category: upper | lower | dress | other ; gender: M | F (sản phẩm không rõ giới tính "?" vẫn được giữ khi lọc giới tính)
-  k tối đa 100. Giá/tồn kho KHÔNG có ở đây → backend lọc trên danh sách trả về (lấy k lớn hơn số cần hiển thị).
+  k tối đa MAX_K (10.000 ≥ cả catalog). Giá/tồn kho KHÔNG có ở đây → backend lọc trên danh sách trả về (lấy k lớn hơn số cần
+  hiển thị; chatbot lấy k = MAX_K tức xếp hạng CẢ catalog rồi mới lọc giá, để không sót sản phẩm khi lọc giá chặt).
 → 200 {"model_version": ..., "results": [{"product_id": "...", "score": 0.123}, ...]} (điểm giảm dần, không trùng sản phẩm)
 → 404 nếu product_id không có trong index (recommend).
 
@@ -62,6 +63,7 @@ text_model = _m.text_model.cuda()
 vision_model = _m.vision_model.to(VISION) if VISION == "cuda" else _m.vision_model.float()
 del _m
 lock = threading.Lock()
+MAX_K = 10_000  # trước 11-07 là 100 → chatbot lọc giá trên top-100 bị sót sản phẩm (PROJECT_STATUS mục 46)
 
 
 def load_index():
@@ -113,8 +115,8 @@ def name_key(pid):  # gộp bản khác màu: bỏ phần [..] (..) và đuôi "
 
 def rank(q, k, categories=None, gender=None, exclude=None, collapse_variants=False):
     """Điểm cosine mọi ảnh → gộp theo sản phẩm (lấy điểm cao nhất) → lọc → k sản phẩm đầu."""
-    if not 1 <= k <= 100:
-        raise HTTPException(400, "k phải trong 1..100")
+    if not 1 <= k <= MAX_K:
+        raise HTTPException(400, f"k phải trong 1..{MAX_K}")
     order = (vecs @ q).sort(descending=True)
     out, seen, keys = [], set(), set()
     if exclude:
