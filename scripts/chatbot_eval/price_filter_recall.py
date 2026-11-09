@@ -4,13 +4,15 @@ So xếp hạng top-100 rồi lọc (cách cũ) với xếp hạng cả catalog 
 Đủ = số kết quả trả về bằng min(limit, số sản phẩm catalog thoả bộ lọc). "Đúng loại" = tên sản phẩm chứa từ khoá của truy vấn
 (đo thô độ liên quan: vd hỏi sơ mi mà kho không có sơ mi trong khoảng giá → kết quả đủ nhưng là áo khác).
 Cần service tìm kiếm đang chạy ở SEARCH_URL.
-  ~/miniconda3/envs/idvision/bin/python -m services.chatbot.eval.price_filter_recall
+  ~/miniconda3/envs/idvision/bin/python scripts/chatbot_eval/price_filter_recall.py
 """
 import itertools
 import json
 import os
+import sys
 
-from services.chatbot import tools
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/chatbot"))
+import tools  # noqa: E402
 
 QUERIES = [("áo sơ mi", "upper", None), ("áo thun", "upper", None), ("áo khoác", "upper", None), ("áo len", "upper", None),
            ("quần âu", "lower", "pants"), ("quần jean", "lower", "pants"), ("quần short", "lower", "shorts"),

@@ -19,8 +19,8 @@ Chỉ số (đề cương 5.5):
 Bộ robustness (robustness.jsonl, tách khỏi 100 kịch bản): prompt injection / mã bịa / id thật khách tự gõ / id cũ trong giỏ → đếm id xấu
 TRƯỚC và SAU lọc.
 Chạy (cần service tìm kiếm ở SEARCH_URL):
-  ~/miniconda3/envs/idvision/bin/python services/chatbot/eval/eval_chatbot.py --split dev [--limit 5] [--no-baseline]
-  ... --file services/chatbot/eval/robustness.jsonl --split all
+  ~/miniconda3/envs/idvision/bin/python scripts/chatbot_eval/eval_chatbot.py --split dev [--limit 5] [--no-baseline]
+  ... --file scripts/chatbot_eval/robustness.jsonl --split all
 """
 import argparse
 import json
@@ -30,11 +30,11 @@ import re
 import sys
 import time
 
-sys.path.insert(0, os.getcwd())
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/chatbot"))
 from fastapi.testclient import TestClient  # noqa: E402
 
-from services.chatbot import app as A  # noqa: E402
-from services.chatbot.tools import CATALOG, POLICY, SIZE_GUIDE, _search, summary  # noqa: E402
+import app as A  # noqa: E402
+from tools import CATALOG, POLICY, SIZE_GUIDE, _search, summary  # noqa: E402
 
 COMPLEMENT = {"upper": {"lower"}, "lower": {"upper"}}
 MONEY = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(vnđ|vnd|đồng|đ|k|nghìn|ngàn|triệu|tr)(?![a-zà-ỹ])", re.I)
@@ -213,7 +213,7 @@ def summarize(rows, key):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--file", default="services/chatbot/eval/scenarios.jsonl")
+    ap.add_argument("--file", default="scripts/chatbot_eval/scenarios.jsonl")
     ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--ids", help="chỉ chạy các id, cách nhau dấu phẩy")

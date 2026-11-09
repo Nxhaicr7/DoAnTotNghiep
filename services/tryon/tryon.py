@@ -1,44 +1,51 @@
-"""Service thử đồ ảo: DeCo-VTON 512×384, 10 bước, ckpt fine-tune của đồ án (runs/wise_ft3/a07, PROJECT_STATUS mục 38).
+"""Thử đồ ảo bằng DeCo-VTON (512×384, 10 bước, CFG 2,5) với UNet đã fine-tune trên ảnh shop thời trang châu Á.
 
-Luồng: ảnh người + ảnh sản phẩm + loại (upper | lower; dress chỉ còn cho script train/đánh giá — API web không nhận đầm)
-  1. cắt giữa ảnh người về tỉ lệ 3:4, thu về 384×512; ảnh đồ thu + đệm trắng (giống lúc chấm mù);
-  2. AutoMasker (DensePose + SCHP) → mask đồ đang mặc. (shape_mask=True: cộng vùng theo dáng đồ MỚI — đã thử 18/10, model gốc
-     KHÔNG tốt hơn, có mẫu tệ hơn → mặc định TẮT; shape_mask.py chỉ dùng làm tăng cường mask khi fine-tune);
+Các bước:
+  1. cắt giữa ảnh người về tỉ lệ 3:4 rồi thu về 384×512; ảnh sản phẩm thu nhỏ và đệm nền trắng;
+  2. AutoMasker (DensePose + SCHP) tạo mask vùng đồ đang mặc; với quần dài thì cộng thêm vùng theo dáng quần dài (shape_mask.py);
   3. DeCo-VTON sinh ảnh 384×512;
-  4. dán lại (repaint): chỉ lấy vùng mask (nới + làm mềm) từ ảnh sinh, phóng về độ phân giải GỐC của vùng đã cắt rồi dán lên
-     ảnh người gốc → ngoài vùng đồ giữ nguyên từng điểm ảnh (mặt, nền, tay) ở độ phân giải gốc.
-Môi trường: ~/vton_bench/.venv_cat (có detectron2/densepose vendored trong catvton_src). Đường dẫn chỉnh bằng biến môi trường VTON_BENCH.
+  4. chỉ lấy vùng mask của ảnh sinh, phóng về độ phân giải gốc rồi dán lên ảnh người, phần còn lại (mặt, tay, nền) giữ nguyên.
+Code DeCo-VTON và CatVTON (detectron2, densepose, AutoMasker) nằm ngoài repo, đường dẫn đặt bằng VTON_BENCH.
 """
 import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))  # thư mục gốc repo → services.envload
-from services.envload import load_env, repo_path  # noqa: E402
+from dotenv import dotenv_values
 
-load_env()  # .env gốc repo: VTON_BENCH, VTON_UNET
-BENCH = repo_path(os.environ.get("VTON_BENCH") or "~/vton_bench")
+HERE = os.path.dirname(os.path.abspath(__file__))
+for _k, _v in dotenv_values(os.path.join(HERE, ".env")).items():
+    if _v:
+        os.environ[_k] = _v
+
+
+def local_path(p):
+    p = os.path.expanduser(p)
+    return p if os.path.isabs(p) else os.path.join(HERE, p)
+
+
+BENCH = local_path(os.environ.get("VTON_BENCH") or "~/vton_bench")
 sys.path.insert(0, f"{BENCH}/catvton_src")  # detectron2, densepose
 sys.path.insert(0, f"{BENCH}/deco_src")  # decovton, thirdparty (AutoMasker)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
 
-import cv2
-import numpy as np
-import torch
-from diffusers.image_processor import VaeImageProcessor
-from PIL import Image
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from diffusers.image_processor import VaeImageProcessor  # noqa: E402
+from PIL import Image  # noqa: E402
 
-from decovton import DeCoVTONPipeline
-from thirdparty.cloth_masker import AutoMasker
-from shape_mask import shape_aware_mask
+from decovton import DeCoVTONPipeline  # noqa: E402
+from thirdparty.cloth_masker import AutoMasker  # noqa: E402
+from shape_mask import shape_aware_mask  # noqa: E402
 
 W, H = 384, 512
-MASK_TYPE = {"upper": "upper", "lower": "lower", "dress": "overall"}
-DEFAULT_UNET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../runs/wise_ft3/a07")
+MASK_TYPE = {"upper": "upper", "lower": "lower", "dress": "overall"}  # dress chỉ dùng khi chuẩn bị dữ liệu train
+DEFAULT_UNET = local_path(os.environ.get("VTON_UNET") or "models/tryon-unet")
 
 
 def crop_box(w, h):
-    """Hộp cắt giữa theo tỉ lệ W:H (giống resize_and_crop của CatVTON)."""
+    """Hộp cắt giữa ảnh theo tỉ lệ W:H."""
     if w / h < W / H:
         nw, nh = w, w * H // W
     else:
@@ -55,9 +62,8 @@ def pad_cloth(im):
 
 
 class TryOn:
-    def __init__(self, device="cuda", steps=10, guidance=2.5, shape_model=False, unet_dir=repo_path(os.environ.get("VTON_UNET") or DEFAULT_UNET)):
-        """unet_dir: thư mục ckpt fine-tune (chứa unet/); None = ckpt gốc DressCode-512 (chỉ để so sánh).
-        Mặc định: ckpt của đồ án = ft3 (ft2 + trộn ~25% DressCode khi train) trộn trọng số với ckpt gốc, α = 0,7 (PROJECT_STATUS mục 38)."""
+    def __init__(self, device="cuda", steps=10, guidance=2.5, unet_dir=DEFAULT_UNET):
+        """unet_dir: thư mục chứa unet/ đã fine-tune; None thì dùng checkpoint gốc DressCode-512 của DeCo-VTON."""
         self.dev, self.steps, self.guidance = device, steps, guidance
         self.masker = AutoMasker(densepose_ckpt=f"{BENCH}/cat_ckpt/DensePose", schp_ckpt=f"{BENCH}/cat_ckpt/SCHP", device=device)
         ckpt = dict(base_model_path=unet_dir) if unet_dir else dict(hf_repo="levinna/DeCo-VTON", subfolder="DressCode-512/unet")
@@ -65,16 +71,12 @@ class TryOn:
         self.pipe.set_progress_bar_config(disable=True)
         self.vproc = VaeImageProcessor(vae_scale_factor=8)
         self.mproc = VaeImageProcessor(vae_scale_factor=8, do_normalize=False, do_binarize=True, do_convert_grayscale=True)
-        self.shape = None
-        if shape_model:
-            from garment_shape import GarmentShape
-            self.shape = GarmentShape(device)
+        self.shape = None  # script đánh giá có thể gán bộ đoán kind/hem từ ảnh sản phẩm
 
     @torch.no_grad()
     def count_people(self, person):
-        """Số người detectron2/DensePose thấy (điểm ≥ 0,8, khung ≥ 5% diện tích — bỏ người qua đường nhỏ ở hậu cảnh) trong vùng ảnh
-        sẽ được thử đồ (đã cắt 3:4) — để từ chối ảnh không có người hoặc nhiều người (AutoMasker chỉ lấy người đầu tiên → ảnh nhiều
-        người cho kết quả sai mà không báo lỗi). Là lưới an toàn, không bắt hết (results/tryon_input_check.json)."""
+        """Đếm người trong vùng ảnh sẽ thử đồ (DensePose, điểm ≥ 0,8, bỏ người nhỏ hơn 5% diện tích như người qua đường).
+        AutoMasker chỉ lấy người đầu tiên nên ảnh nhiều người sẽ ra kết quả sai; đây là kiểm tra an toàn, không bắt được hết."""
         p512 = person.crop(crop_box(*person.size)).resize((W, H), Image.LANCZOS)
         img = np.asarray(p512)[:, :, ::-1].copy()  # predictor nhận BGR
         boxes = self.masker.densepose_processor.predictor(img)["instances"].pred_boxes.area()
@@ -82,8 +84,8 @@ class TryOn:
 
     @torch.no_grad()
     def __call__(self, person, cloth, category, kind=None, hem=None, shape_mask=False, repaint=True, seed=42):
-        """person, cloth: PIL RGB. kind: pants|skirt|dress, hem: mini|knee|midi|maxi (None → tự đoán bằng SigLIP).
-        Trả (ảnh kết quả PIL cùng kích thước ảnh người gốc, info dict)."""
+        """person, cloth: ảnh PIL RGB. kind: pants|skirt|dress, hem: mini|knee|midi|maxi (dùng cho shape_mask).
+        Trả về (ảnh kết quả cùng kích thước ảnh người, dict thông tin và thời gian)."""
         assert category in MASK_TYPE, category
         t = {}
         t0 = time.time()
@@ -113,7 +115,7 @@ class TryOn:
 
     @staticmethod
     def paste_back(person, box, gen, mask):
-        """Dán vùng mask (nới 2%, làm mềm) của ảnh sinh lên ảnh người GỐC; ngoài vùng đó giữ nguyên ảnh gốc."""
+        """Dán vùng mask (nới 2%, làm mềm mép) của ảnh sinh lên ảnh người gốc."""
         bw, bh = box[2] - box[0], box[3] - box[1]
         k = max(3, W // 50) | 1
         m = cv2.dilate((mask > 127).astype(np.uint8) * 255, np.ones((k, k), np.uint8))

@@ -1,28 +1,34 @@
-"""6 tool của chatbot (đúng danh sách đề cương 5.5) + dữ liệu chúng đọc.
+"""Các tool mà LLM được gọi. Mỗi tool trả về (kết quả JSON cho LLM, tập product_id có trong kết quả);
+app.py chỉ cho hiển thị những id nằm trong tập này.
 
-Dữ liệu sản phẩm: train_data/products.jsonl (scripts/data/build_products.py). Tìm kiếm/phối kèm: gọi service tìm kiếm (SEARCH_URL).
-Giỏ hàng: backend gửi kèm request (lấy từ phiên đã xác thực) — LLM KHÔNG truyền user_id, không có tool sửa giỏ hàng.
-Mỗi tool trả (kết quả JSON cho LLM, tập product_id xuất hiện trong kết quả) → app.py chỉ cho phép hiển thị id trong tập này.
+Giỏ hàng do backend gửi kèm request (lấy từ phiên đăng nhập), LLM không truyền user_id và không có tool sửa giỏ hàng.
 """
 import json
 import os
 
 import requests
+from dotenv import dotenv_values
 
-from services.envload import load_env
+HERE = os.path.dirname(os.path.abspath(__file__))
+for _k, _v in dotenv_values(os.path.join(HERE, ".env")).items():
+    if _v:
+        os.environ[_k] = _v
 
-load_env()  # module này đọc SEARCH_URL / CHAT_PRODUCTS lúc import → tự nạp .env, không phụ thuộc thứ tự import
-ROOT = os.path.dirname(os.path.abspath(__file__))
-PRODUCTS = os.environ.get("CHAT_PRODUCTS", "train_data/products.jsonl")
+
+def local_path(p):
+    p = os.path.expanduser(p)
+    return p if os.path.isabs(p) else os.path.join(HERE, p)
+
+
+PRODUCTS = local_path(os.environ.get("CHAT_PRODUCTS", "data/products.jsonl"))
 SEARCH_URL = os.environ.get("SEARCH_URL", "http://localhost:8002")
-POLICY = json.load(open(os.path.join(ROOT, "data/policy.json")))
-SIZE_GUIDE = json.load(open(os.path.join(ROOT, "data/size_guide.json")))
+POLICY = json.load(open(os.path.join(HERE, "data/policy.json")))
+SIZE_GUIDE = json.load(open(os.path.join(HERE, "data/size_guide.json")))
 CATALOG = {p["id"]: p for p in map(json.loads, open(PRODUCTS))}
-CAT_VI = {"upper": "áo", "lower": "quần/chân váy", "dress": "đầm", "other": "khác"}
 
 
 def summary(p):
-    """Thông tin rút gọn của 1 sản phẩm — mọi tool dùng chung, để LLM chỉ thấy dữ liệu thật."""
+    """Thông tin rút gọn của một sản phẩm, dùng chung cho mọi tool."""
     return dict(product_id=p["id"], name=p["name_vi"] or p["name"], brand=p["brand"], category=p["category"],
                 sub=p["sub"], gender=p["gender"], price_vnd=p["price_vnd"], colors=p["colors"],
                 tryon_supported=p["tryon"]["supported"])
@@ -41,14 +47,16 @@ def keep(p, gender=None, min_price=None, max_price=None, tryon_only=False, sub=N
 
 
 def _search(path, **kw):
-    r = requests.request("POST" if path.startswith("/search") else "GET", SEARCH_URL + path,
-                         **({"json": kw} if path.startswith("/search") else {"params": kw}), timeout=30)
+    if path.startswith("/search"):
+        r = requests.post(SEARCH_URL + path, json=kw, timeout=30)
+    else:
+        r = requests.get(SEARCH_URL + path, params=kw, timeout=30)
     r.raise_for_status()
     return [x["product_id"] for x in r.json()["results"]]
 
 
 def search_products(query, category=None, sub=None, gender=None, min_price=None, max_price=None, tryon_only=False, limit=6):
-    # k=10000: xếp hạng CẢ catalog rồi mới lọc giá/sub/tryon (k=100 cũ làm sót sp khi lọc giá chặt — s013, s014 bộ test)
+    # xếp hạng cả catalog rồi mới lọc giá, nếu chỉ lấy top 100 thì lọc giá chặt sẽ hụt sản phẩm
     ids = _search("/search/text", query=query, k=10000, category=category, gender=gender)
     hits = [CATALOG[i] for i in ids if i in CATALOG and keep(CATALOG[i], gender, min_price, max_price, tryon_only, sub)]
     return [summary(p) for p in hits[:max(1, min(limit, 10))]]
@@ -80,11 +88,13 @@ def get_compatible_items(product_id, limit=6):
 
 
 def get_policy(topic):
-    return {"topic": topic, "text": POLICY[topic]} if topic in POLICY and topic != "_note" else {"error": "không có chủ đề này"}
+    if topic in POLICY and topic != "_note":
+        return {"topic": topic, "text": POLICY[topic]}
+    return {"error": "không có chủ đề này"}
 
 
 def lookup_size(category, gender, height_cm=None, weight_kg=None):
-    """Tra bảng (không dự đoán): size theo cân nặng và theo chiều cao; lệch nhau → lấy size lớn hơn."""
+    """Tra bảng size theo cân nặng và chiều cao; nếu hai cách ra khác nhau thì lấy size lớn hơn."""
     rows = SIZE_GUIDE[category][gender]
 
     def find(v, key):
@@ -110,7 +120,7 @@ def get_size_guide(category, gender, height_cm=None, weight_kg=None):
            "note": "bảng size chung của shop; size thật từng sản phẩm (nếu có) xem get_product_detail"}
     if height_cm or weight_kg:
         s = lookup_size(category, gender, height_cm, weight_kg)
-        out["size_theo_bang"] = s or "ngoài bảng size — khuyên khách liên hệ shop"
+        out["size_theo_bang"] = s or "ngoài bảng size, khuyên khách liên hệ shop"
     return out
 
 
@@ -151,21 +161,15 @@ TOOL_SCHEMAS = [
             "height_cm": {"type": "number"}, "weight_kg": {"type": "number"}}, "required": ["category", "gender"]}}},
 ]
 
+TOOLS = {"search_products": search_products, "get_product_detail": get_product_detail,
+         "get_compatible_items": get_compatible_items, "get_policy": get_policy, "get_size_guide": get_size_guide}
+
 
 def run_tool(name, args, cart):
-    """Chạy tool → (kết quả, tập product_id có trong kết quả)."""
-    if name == "search_products":
-        res = search_products(**args)
-    elif name == "get_product_detail":
-        res = get_product_detail(**args)
-    elif name == "get_cart_items":
+    if name == "get_cart_items":
         res = get_cart_items(cart)
-    elif name == "get_compatible_items":
-        res = get_compatible_items(**args)
-    elif name == "get_policy":
-        res = get_policy(**args)
-    elif name == "get_size_guide":
-        res = get_size_guide(**args)
+    elif name in TOOLS:
+        res = TOOLS[name](**args)
     else:
         res = {"error": f"không có tool {name}"}
     ids = set()

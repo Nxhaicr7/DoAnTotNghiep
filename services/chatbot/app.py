@@ -1,44 +1,25 @@
-"""API chatbot stylist (LLM + tool calling, kiểm tra product_id phía server) — đề cương mục 5.5.
+"""Chatbot service: trợ lý phối đồ dùng LLM (OpenAI) gọi tool để tìm sản phẩm, đọc giỏ hàng, chính sách, bảng size.
 
-Chạy (thư mục gốc repo, cần service tìm kiếm đang chạy ở SEARCH_URL):
-  ~/miniconda3/envs/idvision/bin/python -m uvicorn services.chatbot.app:app --host 0.0.0.0 --port 8003
-Cấu hình: file .env ở thư mục gốc repo (mẫu: .env.example; .env đè lên biến shell cùng tên):
-  OPENAI_API_KEY (bắt buộc), OPENAI_BASE_URL (nếu dùng nhà cung cấp tương thích OpenAI),
-  CHAT_MODEL (mặc định gpt-4.1-mini), SEARCH_URL (mặc định http://localhost:8002), CHAT_LOG (mặc định runs/chatbot/chat_log.jsonl).
-
-POST /chat  JSON
-  {"session_id": "abc", "message": "tìm áo sơ mi trắng nam dưới 800k",
-   "cart": [{"product_id": "1056317851", "quantity": 1, "size": "M"}],   ← backend lấy từ phiên ĐÃ XÁC THỰC (tuỳ chọn)
-   "viewing_product_id": "1033853"}                                      ← sản phẩm khách đang xem (tuỳ chọn)
-→ 200 {"answer": "...", "product_ids": [...],          ← chỉ id do tool trả về TRONG PHIÊN này + có trong catalog
-       "dropped_product_ids": [...],                    ← id LLM đưa ra nhưng bị server loại (để log/đánh giá)
-       "tool_calls": [{"name": ..., "args": {...}, "result_ids": [...]}], "model": ..., "seconds": ..., "tokens": [vào, ra]}
-  Backend PHẢI kiểm tra lại giá, tồn kho, trạng thái của product_ids trước khi dựng product card (đề cương 5.5).
-  Chatbot KHÔNG sửa giỏ hàng, không đặt hàng/thanh toán (ngoài phạm vi).
-→ 400 message rỗng; 503 khi OpenAI lỗi/quá hạn mức/mất mạng (timeout 30 s, thử lại 1 lần) → backend ẩn chatbot, báo khách thử lại sau.
-DELETE /chat/{session_id} → xoá lịch sử phiên (phiên không hoạt động 2 giờ tự xoá).   GET /health
+product_id mà LLM muốn hiển thị được kiểm lại phía server: chỉ giữ id do tool trả về trong phiên và có trong catalog.
+API chi tiết xem README.md. Cần search-service đang chạy (SEARCH_URL).
 """
 import json
 import os
 import threading
 import time
 
-from services.envload import load_env
+from fastapi import FastAPI, HTTPException
+from openai import APIError, OpenAI
+from pydantic import BaseModel
 
-load_env()  # .env gốc repo (tools.py cũng tự nạp)
-
-from fastapi import FastAPI, HTTPException  # noqa: E402
-from openai import APIError, OpenAI  # noqa: E402
-from pydantic import BaseModel  # noqa: E402
-
-from services.chatbot.tools import CATALOG, TOOL_SCHEMAS, run_tool, summary
+from tools import CATALOG, TOOL_SCHEMAS, local_path, run_tool, summary  # tools.py nạp luôn file .env
 
 MODEL = os.environ.get("CHAT_MODEL", "gpt-4.1-mini")
-LOG = os.environ.get("CHAT_LOG", "runs/chatbot/chat_log.jsonl")
+LOG = local_path(os.environ.get("CHAT_LOG", "logs/chat_log.jsonl"))
 MAX_TOOL_ROUNDS = 3
 MAX_PRODUCTS = 8
 HISTORY_TURNS = 6
-SESSION_TTL = 2 * 3600  # phiên không hoạt động quá 2 giờ → xoá khỏi RAM
+SESSION_TTL = 2 * 3600  # phiên không hoạt động quá 2 giờ thì xoá khỏi bộ nhớ
 
 SYSTEM = """Bạn là trợ lý phối đồ (stylist) của một website bán quần áo. Trả lời bằng tiếng Việt, ngắn gọn, thân thiện.
 Quy tắc bắt buộc:
@@ -64,7 +45,7 @@ OUTPUT_SCHEMA = {"type": "json_schema", "json_schema": {"name": "stylist_reply",
     "properties": {"answer": {"type": "string"}, "product_ids": {"type": "array", "items": {"type": "string"}}}}}}
 
 client = OpenAI(timeout=30, max_retries=1)
-app = FastAPI(title="AI Stylist chatbot")
+app = FastAPI(title="Chatbot service")
 sessions, lock = {}, threading.Lock()
 
 
@@ -84,13 +65,14 @@ def context_message(cart, viewing):
 
 
 def chat_turn(history, message, cart=None, viewing=None, model=MODEL):
-    """Một lượt chat: vòng tool (tối đa MAX_TOOL_ROUNDS) → JSON cuối. Trả (kết quả thô, tập id từ tool, tool_calls, usage)."""
+    """Một lượt chat: gọi tool tối đa MAX_TOOL_ROUNDS vòng rồi lấy JSON cuối.
+    Trả về (kết quả của LLM, tập id do tool trả về, danh sách lần gọi tool, số token vào/ra)."""
     msgs = [{"role": "system", "content": SYSTEM}, *history, context_message(cart, viewing), {"role": "user", "content": message}]
     tool_ids, calls, usage = set(), [], [0, 0]
     for rnd in range(MAX_TOOL_ROUNDS + 1):
         kw = dict(tools=TOOL_SCHEMAS) if rnd < MAX_TOOL_ROUNDS else dict(tools=TOOL_SCHEMAS, tool_choice="none")
         r = client.chat.completions.create(model=model, messages=msgs, temperature=0, response_format=OUTPUT_SCHEMA, **kw)
-        if r.usage:  # nhà cung cấp tương thích OpenAI có thể không trả usage
+        if r.usage:
             usage[0] += r.usage.prompt_tokens
             usage[1] += r.usage.completion_tokens
         m = r.choices[0].message
@@ -101,16 +83,16 @@ def chat_turn(history, message, cart=None, viewing=None, model=MODEL):
             try:
                 args = json.loads(tc.function.arguments or "{}")
                 res, ids = run_tool(tc.function.name, args, cart)
-            except Exception as e:  # tham số sai / service tìm kiếm lỗi → báo lại cho LLM, không làm hỏng lượt chat
+            except Exception as e:  # tham số sai hoặc search-service lỗi: báo lại cho LLM thay vì hỏng cả lượt chat
                 args, res, ids = tc.function.arguments, {"error": f"{type(e).__name__}: {e}"}, set()
             tool_ids |= ids
             calls.append(dict(name=tc.function.name, args=args, result_ids=sorted(ids)))
             msgs.append({"role": "tool", "tool_call_id": tc.id, "content": json.dumps(res, ensure_ascii=False)})
-    try:  # raw_decode: gpt-4.1-mini đôi khi lặp lại cả object JSON 2 lần liền nhau → chỉ lấy object đầu (lỗi gặp ở s013 bộ test)
+    try:  # model đôi khi lặp lại object JSON hai lần liền nhau, chỉ lấy object đầu
         out = json.JSONDecoder().raw_decode((m.content or "").strip())[0]
     except json.JSONDecodeError:
         out = {"answer": m.content or "", "product_ids": []}
-    if not isinstance(out, dict):  # JSON hợp lệ nhưng không phải object (nhà cung cấp bỏ qua json_schema)
+    if not isinstance(out, dict):
         out = {"answer": str(out), "product_ids": []}
     if not isinstance(out.get("product_ids"), list):
         out["product_ids"] = []
@@ -118,7 +100,7 @@ def chat_turn(history, message, cart=None, viewing=None, model=MODEL):
 
 
 def validate(raw_ids, allowed):
-    """Chỉ giữ id có trong catalog VÀ do tool trả về trong phiên; bỏ trùng; tối đa MAX_PRODUCTS."""
+    """Giữ id có trong catalog và do tool trả về trong phiên, bỏ trùng, tối đa MAX_PRODUCTS."""
     keep, drop = [], []
     for i in map(str, raw_ids):
         (keep if i in allowed and i in CATALOG and i not in keep else drop).append(i)
@@ -142,7 +124,7 @@ def chat(body: ChatIn):
         s["t"] = t
     try:
         out, tool_ids, calls, usage = chat_turn(s["history"], body.message, body.cart, body.viewing_product_id)
-    except APIError as e:  # OpenAI lỗi/hết hạn mức/mất mạng → 503 để backend ẩn chatbot, không trả 500
+    except APIError as e:  # OpenAI lỗi, hết hạn mức hoặc mất mạng
         raise HTTPException(503, f"chatbot tạm thời không dùng được ({type(e).__name__})")
     with lock:
         s["allowed"] |= tool_ids
@@ -153,13 +135,13 @@ def chat(body: ChatIn):
         s["history"] = s["history"][-2 * HISTORY_TURNS:]
     res = dict(answer=out.get("answer", ""), product_ids=ids, dropped_product_ids=dropped, tool_calls=calls,
                model=MODEL, seconds=round(time.time() - t, 2), tokens=usage)
-    try:  # lỗi ghi log (đĩa đầy, thư mục không ghi được) không được làm hỏng câu trả lời đã tính xong
-        os.makedirs(os.path.dirname(LOG) or ".", exist_ok=True)
+    try:  # ghi log lỗi thì chỉ cảnh báo, vẫn trả câu trả lời
+        os.makedirs(os.path.dirname(LOG), exist_ok=True)
         with open(LOG, "a") as f:
             f.write(json.dumps(dict(res, session_id=body.session_id, message=body.message, ts=time.time()),
                                ensure_ascii=False) + "\n")
     except OSError as e:
-        print(f"không ghi được CHAT_LOG {LOG}: {e}", flush=True)
+        print(f"không ghi được log {LOG}: {e}", flush=True)
     return res
 
 

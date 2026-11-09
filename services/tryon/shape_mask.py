@@ -1,10 +1,10 @@
-"""Mask theo dáng đồ MỚI cho quần/chân váy/đầm (sửa lỗi chấm mù v2: DeCo giữ dáng đồ đang mặc khi đổi váy↔quần, ngắn↔dài).
+"""Mask theo dáng của món đồ MỚI cho quần/chân váy/đầm.
 
-AutoMasker (CatVTON/DeCo) chỉ che vùng đồ ĐANG mặc → mask có dáng đồ cũ, model tô đầy theo dáng đó. Ở đây cộng thêm vùng
-mà đồ MỚI sẽ chiếm, tính từ DensePose: eo (đáy thân), gối (đỉnh cẳng chân), cổ chân (đáy cẳng chân) → gấu (hem) theo độ dài.
-  - quần dài/short: từng ống = đùi + cẳng chân (DensePose) từ eo tới gấu, nới ngang;
+AutoMasker chỉ che vùng đồ đang mặc, nên khi thử quần dài lên người đang mặc quần short (hoặc váy) model sẽ vẽ theo dáng đồ cũ.
+Ở đây cộng thêm vùng mà đồ mới sẽ chiếm, tính từ DensePose: eo (đáy thân), gối, cổ chân, rồi lấy gấu theo độ dài (hem).
+  - quần: mỗi ống gồm đùi + cẳng chân từ eo tới gấu, nới ngang một chút;
   - chân váy/đầm: bao lồi hai chân từ eo tới gấu, xoè thêm ở gấu.
-Luôn giữ nguyên vùng mặt/tay/bàn chân (strong protect).
+Vùng mặt, tay, bàn chân luôn được giữ nguyên.
 """
 import cv2
 import numpy as np

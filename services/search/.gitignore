@@ -1,0 +1,5 @@
+.env
+models/
+data/*.pt
+data/*.tmp
+__pycache__/

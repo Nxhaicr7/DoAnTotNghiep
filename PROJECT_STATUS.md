@@ -1296,6 +1296,21 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       host.docker.internal:8001–8003, catalog gọi PUT/DELETE index, endpoint chat lấy giỏ hàng thật, ô tìm kiếm dùng AI). Ảnh lên MinIO:
       mục 6 README.
 
+49. **(2026-11-10) TÁCH 3 SERVICE THÀNH THƯ MỤC ĐỘC LẬP để người dùng tự chép sang repo backend của Vinh** (người dùng: tự commit/push
+    từng service lên một nhánh của repo Vinh; chọn "3 thư mục riêng" `services/{tryon,search,chatbot}-service` và "comment gọn, tự nhiên").
+    - Mỗi thư mục `services/tryon|search|chatbot/` giờ tự chạy được (`uvicorn app:app` ngay trong thư mục), có `README.md`,
+      `requirements.txt`, `.env.example`, `.gitignore` riêng; đọc `.env` trong chính thư mục (máy này: `.env` từng service trỏ tới
+      runs/, train_data/ bằng đường dẫn tuyệt đối). Mặc định: search `models/siglip2-bilingual` + `data/search_index.pt`; chatbot
+      `data/products.jsonl` + `logs/chat_log.jsonl`; tryon `models/tryon-unet` + `~/vton_bench`.
+    - Bỏ phụ thuộc chung: `services/catalog_enums.py` (enum chép vào từng service), `services/envload.py` chỉ còn cho script dịch tên,
+      `services/requirements-search-chatbot.txt` (tách thành 2 file). Search không còn tự dựng index lúc khởi động → `scripts/build_search_index.py`
+      (đã kiểm: dựng lại ra index giống hệt bản đang chạy). Chatbot eval chuyển `services/chatbot/eval/` → `scripts/chatbot_eval/`;
+      `garment_shape.py` → `scripts/tryon_eval/` (TryOn bỏ tham số shape_model; eval_wild tự gán `tr.shape`).
+    - Comment/docstring viết lại gọn, bỏ tham chiếu nội bộ (PROJECT_STATUS mục…, mã kịch bản s0xx, ngày sửa, chấm mù, đề cương mục).
+      Logic không đổi; prompt chatbot giữ nguyên từng chữ (để kết quả đánh giá còn đúng).
+    - Kiểm: chạy 3 service từ thư mục riêng → smoke test 13/13 PASS; thử đồ JEANS 200; `check_search_api.py` 0 lỗi; index sau PUT/DELETE
+      giống hệt trước; import eval chatbot OK; py_compile toàn bộ script liên quan.
+
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 
 - (Cập nhật 2026-09-28) Claude được viết code implementation và hỗ trợ tối đa để kịp tiến độ;

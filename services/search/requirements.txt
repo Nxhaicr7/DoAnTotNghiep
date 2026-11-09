@@ -1,0 +1,15 @@
+# Python 3.12. Cài torch theo bản CUDA của máy trước, ví dụ CUDA 12.8:
+#   pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.5.0
+accelerate==1.13.0
+sentencepiece==0.2.1
+protobuf==6.31.1
+numpy==2.3.2
+pillow==11.3.0
+fastapi==0.162.0
+uvicorn==0.34.3
+python-multipart==0.0.33
+pydantic==2.13.4
+python-dotenv==1.2.4

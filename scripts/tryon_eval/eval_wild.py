@@ -9,6 +9,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
 from tryon import TryOn
+from garment_shape import GarmentShape  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("list"); ap.add_argument("out")
@@ -18,7 +19,8 @@ ap.add_argument("--labels", help="json {tên: {kind, hem}} = thuộc tính catal
 a = ap.parse_args()
 items = [json.loads(l) for l in open(a.list)]
 items = [it for it in items if it["category"] in a.cats.split(",")][:a.limit or None]
-tr = TryOn(shape_model=True)
+tr = TryOn()
+tr.shape = GarmentShape("cuda")  # đoán kind/hem từ ảnh sản phẩm khi không có nhãn
 lab = json.load(open(a.labels)) if a.labels else {}
 for variant, sm in (("shape", True), ("base", False)):
     d = f"{a.out}/{variant}"; os.makedirs(f"{d}/masks", exist_ok=True)

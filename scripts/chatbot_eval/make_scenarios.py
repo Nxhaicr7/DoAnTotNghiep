@@ -1,8 +1,8 @@
-"""Sinh 100 kịch bản đánh giá chatbot (viết TRƯỚC khi chỉnh prompt) → services/chatbot/eval/scenarios.jsonl.
+"""Sinh 100 kịch bản đánh giá chatbot (viết TRƯỚC khi chỉnh prompt) → scripts/chatbot_eval/scenarios.jsonl.
 
 Mỗi kịch bản: turns (câu khách, lượt cuối được chấm), cart, viewing_product_id, expect (ràng buộc kiểm tra được bằng dữ liệu catalog).
 split: dev (30, dùng để chỉnh prompt) / test (70, chỉ dùng để báo cáo). Sản phẩm trong giỏ/đang xem chọn ngẫu nhiên seed 0.
-Chạy: python3 services/chatbot/eval/make_scenarios.py
+Chạy: python3 scripts/chatbot_eval/make_scenarios.py
 """
 import json
 import random
@@ -151,7 +151,7 @@ assert len(S) == 100, len(S)
 idx = list(range(100))
 random.Random(1).shuffle(idx)
 dev = set(idx[:30])
-with open("services/chatbot/eval/scenarios.jsonl", "w") as f:
+with open("scripts/chatbot_eval/scenarios.jsonl", "w") as f:
     for i, s in enumerate(S):
         f.write(json.dumps(dict(id=f"s{i:03d}", split="dev" if i in dev else "test", **s), ensure_ascii=False) + "\n")
 print({t: sum(s["type"] == t for s in S) for t in dict.fromkeys(s["type"] for s in S)}, "dev", len(dev))
