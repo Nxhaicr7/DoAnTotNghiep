@@ -1,6 +1,6 @@
 """Service thử đồ ảo: DeCo-VTON 512×384, 10 bước, ckpt fine-tune của đồ án (runs/wise_ft3/a07, PROJECT_STATUS mục 38).
 
-Luồng: ảnh người + ảnh sản phẩm + loại (upper | lower | dress)
+Luồng: ảnh người + ảnh sản phẩm + loại (upper | lower; dress chỉ còn cho script train/đánh giá — API web không nhận đầm)
   1. cắt giữa ảnh người về tỉ lệ 3:4, thu về 384×512; ảnh đồ thu + đệm trắng (giống lúc chấm mù);
   2. AutoMasker (DensePose + SCHP) → mask đồ đang mặc. (shape_mask=True: cộng vùng theo dáng đồ MỚI — đã thử 18/10, model gốc
      KHÔNG tốt hơn, có mẫu tệ hơn → mặc định TẮT; shape_mask.py chỉ dùng làm tăng cường mask khi fine-tune);

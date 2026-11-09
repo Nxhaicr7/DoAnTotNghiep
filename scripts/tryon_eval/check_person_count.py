@@ -1,18 +1,20 @@
 """Kiểm tra luật từ chối ảnh của service thử đồ (count_people): tỉ lệ từ chối NHẦM trên ảnh người thật của shop, ảnh đồ trải phẳng
 (phải = 0 người), ảnh ghép 2 người (phải ≥ 2). Chỉ nạp AutoMasker (DensePose), không nạp model sinh ảnh.
-  cd services/tryon && ~/vton_bench/.venv_cat/bin/python check_person_count.py  → ../../results/tryon_input_check.json
+  (thư mục gốc repo) ~/vton_bench/.venv_cat/bin/python scripts/tryon_eval/check_person_count.py  → results/tryon_input_check.json
 """
 import json
 import os
 import random
+import sys
 import types
 from collections import Counter
 
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
 from tryon import BENCH, AutoMasker, TryOn
 
-ROOT = "../.."
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 N = 300
 
 

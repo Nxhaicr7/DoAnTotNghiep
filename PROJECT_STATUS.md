@@ -1,6 +1,6 @@
 # TRẠNG THÁI DỰ ÁN — Phần AI (Virtual Try-On + Fashion Retrieval)
 
-_Cập nhật lần cuối: 2026-11-07 (chatbot stylist XONG + đánh giá test 70 + robustness — mục 46; đủ 4 tính năng AI của đề cương)_
+_Cập nhật lần cuối: 2026-11-10 (rà soát + làm gọn service AI, chốt phương án A: catalog dùng 6.116 sp của nhóm AI — mục 48)_
 
 **Đây là file DUY NHẤT và MỚI NHẤT về trạng thái/quyết định của phần AI trong đồ án này.**
 Nếu nội dung ở đây khác với `THIET_KE_AI_SERVICES_BAN_CUOI.md` hoặc file
@@ -47,12 +47,12 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
   - Phạm vi: **áo, quần (kể cả chân váy) và váy/đầm, mỗi lần thử MỘT món** (chốt 2026-10-04, mục 11).
   - **(2026-11-02) Nguyên tắc mới (người dùng):** web là của đồ án nên ĐƯỢC TUỲ Ý chọn loại đồ hỗ trợ, tiêu chí = kết quả
     tốt nhất. **CHỐT (2026-11-02): thử đồ chỉ áo + quần (dài, short) + chân váy, BỎ đầm** (mục 42). API `services/tryon/app.py`
-    trả 400 với category=dress / kind=dress. Dòng "Phạm vi" ngay trên là lịch sử.
+    nhận `product_type` (enum của catalog, mục 48) và trả 400 với DRESS / loại không phải áo-quần-chân váy. Dòng "Phạm vi" ngay trên là lịch sử.
   - **Mô hình nền: DeCo-VTON (ECCV 2026, SD1.5 inpainting 860M), 512×384, 10 bước, CFG 2,5** — chốt 2026-10-15 qua chấm mù v2
     (mục 23–24). IDM-VTON, CatVTON, FastFit, Mobile-VTON đã loại. (Lịch sử IDM-VTON/LoRA ở mục 7–10 chỉ còn để tra lại.)
   - **Model triển khai: CHỈ MỘT ckpt fine-tune của đồ án `runs/wise_ft3/a07`** (đổi 26/10 từ `runs/wise_ft2/a07`, mục 38) (người dùng chốt 2026-10-25, KHÔNG dùng ckpt gốc;
     mục 34). Cách làm: full fine-tune UNet trên ~5.900 cặp ảnh shop châu Á tự crawl + ~25% DressCode (ft3, mục 26–31, 38) rồi trộn trọng số với ckpt
-    gốc α = 0,7 (WiSE-FT). Service `services/tryon/` mặc định dùng ckpt này; quần dài (kind=pants, hem=maxi) dùng mask theo dáng (mục 33).
+    gốc α = 0,7 (WiSE-FT). Service `services/tryon/` mặc định dùng ckpt này; quần dài (product_type PANTS/JEANS) dùng mask theo dáng (mục 33).
 - **RÀNG BUỘC TRIỂN KHAI (người dùng chốt 2026-10-11):** web chạy LOCAL trên laptop RTX 4060 Laptop **8 GB VRAM** (tối đa
   12 GB nếu mượn máy). Thời gian chờ thử đồ: **càng ngắn càng tốt, mục tiêu vài giây**; độ chính xác sẽ cải thiện bằng train.
   → IDM-VTON (16,4 GB) KHÔNG chạy được khi triển khai; mọi model >8 GB bị loại. ⛔ Dừng kế hoạch LoRA cho IDM-VTON (mục 9)
@@ -87,9 +87,11 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
   Việc kế tiếp: bàn giao API cho Vinh; Chatbot stylist (OpenAI, controlled workflow — mục 45); báo cáo quyển.
   **(2026-11-07) Người dùng: làm hết tính năng AI trước (chatbot là tính năng AI cuối cùng còn thiếu); bộ ảnh demo + báo cáo để sau.**
   Đã có: `train_data/products.jsonl` (cấu trúc dữ liệu sản phẩm DO MÌNH QUYẾT ĐỊNH), code chatbot cổng 8003, 100 kịch bản + script đánh giá.
-  **(11-07 tối) Chatbot XONG + đã đánh giá** (test 70: Coverage 97,1% vs B2 87,1%, p 0,016; robustness 0 id xấu hiển thị — mục 46).
+  **(11-07 tối) Chatbot XONG + đã đánh giá** (test 70: Coverage 97,1% vs B2 87,1%, p 0,016; robustness 0 id xấu hiển thị — mục 46; chạy lại 11-10 với hệ thống hiện tại: 97,1% vs B2 82,9%, p 0,0063 — mục 48).
   (11-07 khuya) ĐÃ SỬA lọc giá: chatbot xếp hạng cả catalog rồi mới lọc (mục 46 lỗi a). Chính sách bản 2 (theo IVY moda) + ghi chú xu hướng Thu Đông
   2026 có nguồn qua get_policy(xu_huong) — mục 46. Còn mở: bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
+  **(11-10) Rà soát repo backend của Vinh + làm gọn service AI; CHỐT phương án A** (catalog-service nạp 6.116 sp của nhóm AI,
+  giữ nguyên id; API AI nhận thẳng enum ProductType/Gender của catalog) — mục 48.
   Chi tiết mới nhất: mục 5, các mục 23–39.
   (Các dòng bên dưới là lịch sử giai đoạn đầu, giữ để tra lại.)
 - Đã viết xong giáo trình 12 bài vào `IDM_VTON_LEARNING_GUIDE.md` (không có code), mỗi bài có
@@ -1234,6 +1236,65 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       suất (thử đồ cả lượt 7,3 s → ~3%), giữ vì gỡ trùng phải sửa luồng AutoMasker. Kiểm: client OpenAI giả (chuỗi JSON, usage None,
       product_ids sai kiểu → 200), CHAT_LOG không thư mục → không lỗi, SEARCH_VISION=cuda:0 → báo lỗi khởi động, limit −1/0 → 1 sp,
       VTON_UNET tương đối → đúng thư mục; smoke test 3 service 13/13 PASS.
+
+48. **(2026-11-10) RÀ SOÁT REPO BACKEND (Vinh, github.com/QuangVinh04/fashion_store) + LÀM GỌN SERVICE AI. Người dùng: "Chọn A,
+    dọn dẹp lại code theo đề xuất".**
+    - Repo Vinh (203 commit): Spring Boot 5 service + gateway + 2 BFF, Keycloak, database riêng từng service, outbox + RabbitMQ, saga
+      đặt hàng/huỷ, PayOS, GHN, MinIO. Chưa có điểm nối AI nào (gateway không có route, storefront không có UI thử đồ/chat/tìm bằng
+      ảnh; README ghi search/recommendation-service "chưa có code" = service tìm kiếm của mình). Catalog seed chỉ 38 sp tự sinh (id
+      `prod-xx`, ảnh Unsplash dùng chung), tìm kiếm = LIKE trên tên; ProductType 14 giá trị, Gender MEN/WOMEN/UNISEX/KIDS, id chuỗi
+      (UUID khi tạo mới). Đã có API gợi ý size theo sản phẩm. Ghi chú cho Vinh: 2 link README hỏng (microservices-roadmap.md,
+      refactor-plan.md), thư mục platform/kafka|helm|kubernetes|observability chỉ có README giữ chỗ, rác trong git (plan.js, scratch/,
+      145 file .agents/.claude, 3 file node_modules), 11 file docs ghi tên Claude/Antigravity/Codex (trái mục 29).
+    - **CHỐT phương án A:** catalog-service nạp 6.116 sp của `products.jsonl` với id GIỮ NGUYÊN → service AI và catalog chung id.
+      `scripts/data/export_catalog_seed.py` → `train_data/catalog_seed_ai.sql` (12 MB, gitignore): sp PUBLISHED, 839 thương hiệu,
+      16.738 ảnh (url = MinIO `fashion-media/ai-products/<đường dẫn trong product_images.zip>`, ảnh trải phẳng là ảnh chính), 26.203
+      biến thể theo size + tồn kho, 4 bảng size `sc-ai-{upper,lower}-{men,women}` dựng từ `size_guide.json` của chatbot (đầm/bộ đồ →
+      bảng áo). Size/tồn kho/khối lượng gói hàng là số TỰ ĐẶT (crawl không có). **Kiểm:** Postgres 16 + migration V1–V40 + seed gốc
+      02 của Vinh + seed này → không lỗi ràng buộc, đếm đúng 6.116/26.203/16.738. CHƯA kiểm được catalog-service khởi động trên DB này
+      (không được phép build/chạy code repo ngoài trên máy) → Vinh tự chạy `GET /api/v1/products` sau khi nạp.
+    - **`product_type` (enum của catalog) thêm vào `products.jsonl`** (`build_products.py`, luật từ khoá trên tên tiếng Việt; áo không
+      khớp từ khoá nào, vd "áo tay dài", → T_SHIRT; blouse → SHIRT; cardigan/len/nỉ → SWEATER; gile/vest/suit → JACKET; quần có
+      jean/denim/bò → JEANS; 30 bộ đồ "other" → null). Phân bố: PANTS 1.423, SWEATER 1.146, SHIRT 747, T_SHIRT 730, JEANS 459, DRESS
+      392, POLO 367, SKIRT 348, JACKET 180, HOODIE 178, SHORTS 116. `tryon` rút còn `{supported}`. Các trường khác KHÔNG đổi (đã so).
+    - **API AI nhận thẳng enum của catalog** (`services/catalog_enums.py`):
+      thử đồ `POST /tryon` nhận `product_type` thay cho category/kind/hem (áo 6 loại → upper; JEANS/PANTS → lower + mask quần dài như
+      cũ; SHORTS/SKIRT → lower; DRESS/khác → 400); tìm kiếm thêm bộ lọc `product_type` (lọc đúng loại), `gender` nhận MEN/WOMEN (vẫn
+      nhận M/F cho chatbot), `PUT /products` nhận `product_type` + `gender` MEN|WOMEN|UNISEX|KIDS (bỏ `category`). Index tìm kiếm lấy
+      thông tin sp từ products.jsonl → 851 sp trước là giới tính "?" (pairs) nay có M/F → lọc giới tính chặt hơn (chatbot cũng chịu
+      ảnh hưởng nhẹ; KHÔNG chạy lại đánh giá chatbot test 70). Index cũ chưa có product_type tự dựng lại khi khởi động (bản cũ:
+      scratchpad phiên). File `search_index.pt` gửi Vinh phải là bản mới.
+    - **Dọn code:** 5 script đánh giá thử đồ chuyển `services/tryon/` → `scripts/tryon_eval/` (thêm sys.path tới services/tryon,
+      check_person_count hết phụ thuộc thư mục chạy), `services/search/check_api.py` → `scripts/check_search_api.py` (thêm kiểm lọc
+      product_type + PUT enum mới); `scripts/bench/search_latency.py` gửi product_type=SHIRT. Cả 3 service chạy từ thư mục gốc repo (`python -m uvicorn services.tryon.app:app`). GIỮ (đang dùng):
+      MASK_TYPE có dress (prep_deco_data.py), shape_model/garment_shape (eval_wild.py), chatbot/eval/.
+    - **Không làm (đẩy lại đề xuất #5 của chính mình):** chatbot KHÔNG chuyển sang API gợi ý size của Vinh — API đó cần product_id (chatbot
+      trả lời cả câu không gắn sp), cần cả hệ thống backend chạy, và sẽ làm kết quả đánh giá chatbot không còn đúng. Thay vào đó bảng
+      size của chatbot được nạp vào catalog (4 bảng sc-ai-*) → hai bên cùng một bảng.
+    - **Kiểm (10/11):** smoke test 3 service 13/13 PASS (thử đồ SHIRT 2,89 s; DRESS → 400); thử đồ JEANS/SKIRT → 200 (ảnh JEANS nhìn
+      đúng); `product_type` rỗng → 422, ACTIVEWEAR → 400; `check_search_api.py` 0 lỗi (hồi quy chữ 20/20 ≥ 9/10 top-10, ảnh top-1
+      50/50, gợi ý 0 vi phạm, lọc JEANS+WOMEN đúng, PUT/DELETE idempotent); `price_filter_recall` chạy lại: cách đang dùng (k=10000)
+      GIỮ NGUYÊN 92/92 tổ hợp đủ, 78/80 đúng loại; chỉ số của cách cũ (top-100) đổi 43→50 đủ do giới tính mới — file kết quả
+      `results/chatbot/price_filter_recall.json` giữ bản đã báo cáo (khôi phục từ git), không ghi đè.
+    - **(11-10) CHẠY LẠI TEST 70 chatbot** (người dùng yêu cầu; hệ thống HIỆN TẠI = sau sửa lọc giá k=10000, chính sách bản 2 + dòng prompt
+      "đọc tên, không đúng loại thì nói rõ", raw_decode, index tìm kiếm có giới tính mới; gpt-4.1-mini, temperature 0, 1 lần chạy) →
+      `results/chatbot/after_catalog_A/` (+ `after_catalog_A.log`). Số cũ (11-07) giữ nguyên ở file gốc.
+      | | Hệ thống | B1 oracle-candidates | B2 RAG không tool |
+      |---|---|---|---|
+      | ProductIdValidity (id thô) | 100% (259 id) | 100% (216) | 100% (210) |
+      | ConstraintAdherence | 100% | 99,5% | 92,1% |
+      | Coverage [Wilson 95%] | **97,1% [90,2–99,2]** (68/70) | 92,9% [84,3–96,9] | **82,9% [72,4–89,9]** |
+      | Groundedness | 100% | 100% | 98,6% |
+      | Thời gian TB / kịch bản | 2,91 s | 1,71 s | 1,83 s |
+      McNemar Coverage: hệ thống vs B2 = 11 vs 1, **p = 0,0063**; vs B1 = 3 vs 0, p = 0,25. Coverage hệ thống không đổi nhưng KHÁC kịch bản:
+      ĐẠT thêm s013, s014 (nhờ sửa lọc giá); TRƯỢT mới s029 "đầm maxi đi biển", s035 "áo khoác gió nam" — search vẫn trả đủ sp, bot chỉ
+      chọn hiện 2 sp đúng tên (maxi / khoác gió) trong khi luật chấm cần ≥ 3 → tác dụng phụ của dòng prompt "đọc tên, đúng loại" (giống
+      s024 ở dev), KHÔNG do đổi giới tính (6 sp hiện ở lần trước đều đúng giới). B2 trượt thêm s027, s032, s060 (B2 không lọc, nên không
+      liên quan index; dao động của LLM + ngữ cảnh chính sách bản 2). Lưu ý báo cáo: prompt đã chỉnh sau khi xem test 11-07 (lỗi a) → test
+      không còn "sạch" hoàn toàn; nên báo cả hai lần chạy. Chi phí ≈ 0,32 USD (714k token vào / 23k ra, ước tính theo giá niêm yết).
+    - Yêu cầu cho backend viết theo mẫu `docs/api-requests.md` của Vinh ở `services/README.md` mục 7 (route gateway `/api/v1/ai/**` →
+      host.docker.internal:8001–8003, catalog gọi PUT/DELETE index, endpoint chat lấy giỏ hàng thật, ô tìm kiếm dùng AI). Ảnh lên MinIO:
+      mục 6 README.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 

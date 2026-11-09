@@ -70,7 +70,7 @@ def main():
     def tryon_loop():
         s = requests.Session()
         while not stop.is_set():
-            r = s.post(f"{a.tryon_url}/tryon", data={"category": "upper"}, timeout=120, files={
+            r = s.post(f"{a.tryon_url}/tryon", data={"product_type": "SHIRT"}, timeout=120, files={
                 "person": open(os.path.join(SAMPLES, "person.jpg"), "rb"), "cloth": open(os.path.join(SAMPLES, "cloth.jpg"), "rb")})
             if r.status_code == 200:
                 tryon_done[0] += 1

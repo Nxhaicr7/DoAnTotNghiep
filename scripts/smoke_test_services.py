@@ -45,12 +45,12 @@ def tryon():
     check("tryon /health", lambda: expect(requests.get(f"{u}/health", timeout=10), 200) and None)
 
     def ok():
-        r = expect(requests.post(f"{u}/tryon", files=files(), data={"category": "upper"}, timeout=120), 200)
+        r = expect(requests.post(f"{u}/tryon", files=files(), data={"product_type": "SHIRT"}, timeout=120), 200)
         assert r.headers["content-type"] == "image/jpeg" and len(r.content) > 10_000, "không phải ảnh jpeg"
         return f"X-Tryon-Seconds={r.headers.get('X-Tryon-Seconds')}"
     check("tryon POST /tryon áo → 200 ảnh", ok)
-    check("tryon category=dress → 400", lambda: expect(
-        requests.post(f"{u}/tryon", files=files(), data={"category": "dress"}, timeout=30), 400) and None)
+    check("tryon product_type=DRESS → 400", lambda: expect(
+        requests.post(f"{u}/tryon", files=files(), data={"product_type": "DRESS"}, timeout=30), 400) and None)
 
 
 def search():
@@ -62,7 +62,7 @@ def search():
         return f"{d['products']} sp, {d['model_version']}"
 
     def text():
-        d = expect(requests.post(f"{u}/search/text", json={"query": "áo sơ mi trắng nam", "k": 5, "category": "upper"},
+        d = expect(requests.post(f"{u}/search/text", json={"query": "áo sơ mi trắng nam", "k": 5, "product_type": "SHIRT", "gender": "MEN"},
                                  timeout=30), 200).json()
         assert len(d["results"]) == 5, d
         state["pid"] = d["results"][0]["product_id"]

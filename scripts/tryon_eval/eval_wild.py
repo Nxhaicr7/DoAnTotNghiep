@@ -1,12 +1,13 @@
 """So mask gốc (AutoMasker) vs mask theo dáng đồ mới trên ảnh đời thường của chấm mù v2 (wild150.jsonl), chỉ quần/đầm (100 mẫu).
 Lưu <out>/<variant>/<name> (ảnh 384×512 sinh ra), <out>/<variant>/masks/, log.jsonl (thời gian, kind/hem đoán), vram.json.
-Chạy: ~/vton_bench/.venv_cat/bin/python services/tryon/eval_wild.py ~/vton_bench/wild150.jsonl results/tryon_shape_mask [--cats lower,dress] [--labels results/tryon_shape_mask/labels_kind_hem.json]
+Chạy: ~/vton_bench/.venv_cat/bin/python scripts/tryon_eval/eval_wild.py ~/vton_bench/wild150.jsonl results/tryon_shape_mask [--cats lower,dress] [--labels results/tryon_shape_mask/labels_kind_hem.json]
 """
-import argparse, json, os
+import argparse, json, os, sys
 
 import torch
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
 from tryon import TryOn
 
 ap = argparse.ArgumentParser()

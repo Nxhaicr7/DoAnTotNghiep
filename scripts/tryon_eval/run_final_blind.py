@@ -1,13 +1,14 @@
 """Sinh ảnh cho CHẤM MÙ CUỐI (PROJECT_STATUS mục 39): ckpt GỐC vs ckpt của đồ án (wise_ft3/a07), đi ĐÚNG đường của app.py
 (exif_transpose, mask quần dài khi kind=pants & hem=maxi, dán lại về ảnh gốc, seed 42) → hai bên chỉ khác ckpt.
 Lưu <out>/<model>/<id>.jpg (ảnh đầy đủ như người dùng web nhận) + <out>/<model>/log.jsonl; chạy lại thì bỏ qua ảnh đã có.
-Chạy (thư mục gốc repo): ~/vton_bench/.venv_cat/bin/python services/tryon/run_final_blind.py results/final_blind/final_pairs.jsonl results/final_blind/out
+Chạy (thư mục gốc repo): ~/vton_bench/.venv_cat/bin/python scripts/tryon_eval/run_final_blind.py results/final_blind/final_pairs.jsonl results/final_blind/out
 """
 import gc, json, os, sys
 
 import torch
 from PIL import Image, ImageOps
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
 from tryon import DEFAULT_UNET, TryOn
 
 pairs = [json.loads(l) for l in open(sys.argv[1])]

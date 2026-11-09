@@ -1,10 +1,10 @@
 """Cổng quyết định fine-tune: ckpt GỐC vs ckpt FINE-TUNE, cùng service mặc định (mask gốc, 512, 10 bước, seed 42), trên 150 ảnh wild
 của chấm mù v2 (áo 50 — kiểm tra không tụt; quần 50, đầm 50 — mục tiêu cải thiện). Sinh trang chấm A/B mù cho người dùng.
-Chạy: ~/vton_bench/.venv_cat/bin/python services/tryon/eval_gate.py --ft runs/ft1/final --out results/gate_ft1
+Chạy: ~/vton_bench/.venv_cat/bin/python scripts/tryon_eval/eval_gate.py --ft runs/ft1/final --out results/gate_ft1
 Chấm: mở <out>/ab.html, chọn trái/phải/ngang nhau/cả hai hỏng cho từng mẫu → nút "Xuất CSV" → lưu <out>/ratings.csv
-Tổng hợp: python3 services/tryon/eval_gate.py --out results/gate_ft1 --score <out>/ratings.csv
+Tổng hợp: python3 scripts/tryon_eval/eval_gate.py --out results/gate_ft1 --score <out>/ratings.csv
 """
-import argparse, collections, csv, json, os, random
+import argparse, collections, csv, json, os, random, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--list", default=os.path.expanduser("~/vton_bench/wild150.jsonl"))
@@ -33,6 +33,7 @@ for tag, unet in (("orig", None), ("ft", a.ft)):
         continue
     import torch
     from PIL import Image
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
     from tryon import TryOn
     tr = TryOn(unet_dir=unet)
     for it in items:

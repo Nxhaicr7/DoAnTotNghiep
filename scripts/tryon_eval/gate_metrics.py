@@ -4,7 +4,7 @@
   - chan_tran: thử quần DÀI (kind=pants, hem=maxi — 14 mẫu, `labels_kind_hem.json`) mà đùi/ống chân ảnh sinh lộ da > 0,5 → model xoá quần.
 Số đo da lấy từ scripts/data/body_coverage.py chạy trên <gate>/<tag>/*.jpg. Kiểm lại trên ft1 (21/10): khớp đúng các ca nhìn mắt
 (tay dài #11, #33; chân trần #52, #54).
-Chạy: python3 services/tryon/gate_metrics.py results/gate_ft1 orig final
+Chạy: python3 scripts/tryon_eval/gate_metrics.py results/gate_ft1 orig final
 """
 import json, sys
 

@@ -5,9 +5,11 @@ Nguồn: pairs_final_all.jsonl (ảnh, loại, giới tính — đúng bộ sả
 Chỉ ghi trường CÓ THẬT trong dữ liệu crawl; thiếu thì null. Tồn kho KHÔNG có trong crawl → backend quản lý.
 
 Trường: id (khoá, = product_id của service tìm kiếm), source, name (gốc), name_vi, brand, category (upper|lower|dress|other),
-  sub (pants|shorts|skirt|null), gender (M|F|?), price_vnd (shop Hàn: quy đổi, xem price_note), price_original, currency,
-  colors / sizes / description (chỉ shop VN có, còn lại null), url (trang gốc), images.product (ảnh trải phẳng) / images.model
-  (ảnh người mẫu), tryon {supported, category, kind, hem} = tham số gửi service thử đồ.
+  sub (pants|shorts|skirt|null), product_type (enum ProductType của catalog-service: T_SHIRT, SHIRT, POLO, HOODIE, SWEATER,
+  JACKET, JEANS, PANTS, SHORTS, SKIRT, DRESS; bộ đồ "other" → null), gender (M|F|?), price_vnd (shop Hàn: quy đổi, xem
+  price_note), price_original, currency, colors / sizes / description (chỉ shop VN có, còn lại null), url (trang gốc),
+  images.product (ảnh trải phẳng) / images.model (ảnh người mẫu), tryon.supported (áo + quần/chân váy; backend gửi
+  product_type cho service thử đồ).
 Chạy: python3 scripts/data/build_products.py
 Tên tiếng Việt (name_vi) của sản phẩm shop Hàn lấy từ train_data/product_names_vi.json nếu có
 (scripts/data/translate_product_names.py); shop VN thì name_vi = name.
@@ -53,6 +55,25 @@ def vn_gender(title, tags):
     return "?"
 
 
+UPPER_TYPES = [  # (từ khoá trong tên tiếng Việt, ProductType) — thứ tự = ưu tiên; không khớp → T_SHIRT (vd "áo tay dài")
+    (r"hoodie", "HOODIE"), (r"polo|rugby", "POLO"),
+    (r"khoác|blazer|vest|gile|jacket|bomber|anorak|suits?|măng tô|parka|phao", "JACKET"),
+    (r"sơ mi|blouse", "SHIRT"),
+    (r"len|cardigan|sweater|nỉ|sweatshirt|pullover|crewneck|fleece|dệt kim|knit", "SWEATER"),
+]
+
+
+def product_type(cat, sub, name):
+    n = name.lower()
+    if cat == "upper":
+        return next((t for pat, t in UPPER_TYPES if re.search(rf"\b(?:{pat})\b", n)), "T_SHIRT")
+    if cat == "lower":
+        if sub in ("skirt", "shorts"):
+            return sub.upper()
+        return "JEANS" if re.search(r"\b(?:jeans?|denim|bò)\b", n) else "PANTS"
+    return "DRESS" if cat == "dress" else None
+
+
 def option_values(d, keys):
     for o in d.get("options") or []:
         if any(k in o["name"].lower() for k in keys):
@@ -86,14 +107,10 @@ def main():
             missing.append((src, pid))
             continue
         cat, sub = r["norm_cat"], r.get("sub")
-        kind = {"pants": "pants", "shorts": "pants", "skirt": "skirt"}.get(sub)
-        hem = {"pants": "maxi", "shorts": "mini"}.get(sub)
         rec = dict(id=pid, source=src, name=r["name"], name_vi=None, brand=r["brand"], category=cat, sub=sub,
-                   gender=r["gender"], price_vnd=None, price_original=None, currency=None, price_note=None,
-                   colors=None, sizes=None, description=None, url=m.get("url"),
-                   images=dict(product=p["cloth"], model=p["person"]),
-                   tryon=dict(supported=cat in ("upper", "lower"), category=cat if cat in ("upper", "lower") else None,
-                              kind=kind, hem=hem))
+                   product_type=None, gender=r["gender"], price_vnd=None, price_original=None, currency=None,
+                   price_note=None, colors=None, sizes=None, description=None, url=m.get("url"),
+                   images=dict(product=p["cloth"], model=p["person"]), tryon=dict(supported=cat in ("upper", "lower")))
         if src in ("musinsa", "29cm"):
             krw = m["price"]
             rec.update(price_original=krw, currency="KRW", price_vnd=round(krw * KRW_TO_VND, -3),
@@ -109,6 +126,7 @@ def main():
                 rec["gender"] = vn_gender(m.get("title", r["name"]), m.get("tags"))
             if rec["gender"] == "?":
                 rec["gender"] = SHOP_GENDER.get(src, "?")
+        rec["product_type"] = product_type(cat, sub, rec["name_vi"] or rec["name"])
         out.append(rec)
 
     assert not missing, f"thiếu meta: {missing[:5]}"

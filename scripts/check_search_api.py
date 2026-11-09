@@ -21,6 +21,7 @@ from siglip_catalog_check import CAT_Q, LOOK_Q  # noqa: E402
 API = "http://localhost:8002"
 rows = [json.loads(l) for l in open("pairs_final_all.jsonl")]
 meta = {r["id"]: r for r in reversed(rows)}  # dòng đầu tiên của mỗi sản phẩm
+prods = {p["id"]: p for p in map(json.loads, open("train_data/products.jsonl"))}  # product_type, giới tính của service
 fails = 0
 
 
@@ -79,6 +80,10 @@ for pid in sample[:20]:
 check(bad == 0, f"gợi ý tương tự/phối kèm đúng ràng buộc (20 sản phẩm), số vi phạm: {bad}")
 check(requests.get(f"{API}/recommend/similar/khong-ton-tai").status_code == 404, "sản phẩm không tồn tại → 404")
 check(requests.post(f"{API}/search/text", json=dict(query="áo", category="dress-x")).status_code == 400, "category sai → 400")
+res = requests.post(f"{API}/search/text", json=dict(query="quần xanh", k=20, product_type="JEANS", gender="WOMEN")).json()["results"]
+check(len(res) == 20 and all(prods[x["product_id"]]["product_type"] == "JEANS" and prods[x["product_id"]]["gender"] in ("F", "?")
+                             for x in res), "lọc product_type=JEANS, gender=WOMEN → đúng loại + giới tính")
+check(requests.post(f"{API}/search/text", json=dict(query="áo", product_type="BLOUSE")).status_code == 400, "product_type sai → 400")
 
 # 4. PUT / DELETE
 n0 = requests.get(f"{API}/health").json()["products"]
@@ -86,7 +91,7 @@ p = meta[sample[0]]
 data = open(p["cloth"], "rb").read()
 for _ in range(2):
     r = requests.put(f"{API}/products/test-upsert", files=[("images", ("a.jpg", io.BytesIO(data)))],
-                     data=dict(category=p["norm_cat"], gender=p["gender"], name="test"))
+                     data=dict(product_type=prods[sample[0]]["product_type"], gender="WOMEN", name="test"))
     check(r.status_code == 200, f"PUT /products → {r.status_code}")
 check(requests.get(f"{API}/health").json()["products"] == n0 + 1, "PUT 2 lần cùng id → chỉ thêm 1 sản phẩm")
 top = requests.post(f"{API}/search/image", files=dict(image=io.BytesIO(data)), data=dict(k=2)).json()["results"]
