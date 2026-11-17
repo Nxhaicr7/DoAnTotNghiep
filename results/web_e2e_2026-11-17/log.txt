@@ -1,0 +1,22 @@
+[shot] 01_home.png
+[OK]   home (1.1s)
+       số link sp trên trang tìm chữ: 24
+[shot] 02_search_text.png
+[OK]   search_text (1.0s)
+[shot] 03_search_image.png
+[OK]   search_image (1.6s)
+[shot] 04_product_detail.png
+[shot] 05_similar_compatible.png
+[OK]   detail_recs (4.3s)
+[shot] 08_quick_search.png
+[OK]   quick_search (2.6s)
+[shot] 09_chat_logged_out.png
+[OK]   logged_out_guards (2.0s)
+       sau đăng nhập: http://localhost:8083/profile
+[OK]   login (1.1s)
+       thử đồ trả ảnh sau 3.2s (tính từ lúc bấm)
+[shot] 06_tryon.png
+[OK]   tryon (5.0s)
+       chatbot trả lời sau 6.8s, thẻ sp: 4
+[shot] 07_chat.png
+[OK]   chat (7.7s)

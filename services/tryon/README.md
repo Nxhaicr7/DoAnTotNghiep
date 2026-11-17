@@ -13,6 +13,13 @@ Cổng mặc định 8001.
 | code CatVTON (detectron2, densepose, AutoMasker) | `~/vton_bench/catvton_src/` | `git clone https://github.com/Zheng-Chong/CatVTON ~/vton_bench/catvton_src && git -C ~/vton_bench/catvton_src checkout 7818397` |
 | checkpoint DensePose, SCHP (0,8 GB) | `~/vton_bench/cat_ckpt/{DensePose,SCHP}/` | thư mục cùng tên trong HuggingFace repo `zhengchong/CatVTON` |
 
+Gói bàn giao `tryon-unet.zip` chứa thư mục `unet/`, giải nén bằng:
+
+```bash
+mkdir -p models/tryon-unet
+unzip tryon-unet.zip -d models/tryon-unet
+```
+
 Lần chạy đầu tải thêm `stabilityai/sd-vae-ft-mse` và scheduler của `stable-diffusion-v1-5/stable-diffusion-inpainting` (cần mạng).
 
 ```bash

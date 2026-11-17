@@ -45,7 +45,8 @@ Script đánh giá nằm ở `scripts/` (`tryon_eval/`, `chatbot_eval/`, `check_
 
 ```bash
 python3 scripts/data/export_catalog_seed.py          # → train_data/catalog_seed_ai.sql (12 MB)
-# sau seed gốc 02-catalog-seed.sql (dùng lại danh mục cat-* và size-* của nó); chạy lại nhiều lần an toàn
+# sau seed gốc 02-catalog-seed.sql (dùng lại danh mục cat-* và size-* của nó); chạy lại nhiều lần an toàn,
+# metadata/ảnh sản phẩm được cập nhật và liên kết danh mục AI được dựng lại
 docker compose exec -T catalog-postgres psql -U root -d catalog_database < catalog_seed_ai.sql
 # ảnh: giải nén product_images.zip vào một thư mục TRỐNG (đừng chạy ở gốc repo AI — ở đó Asia_shops/ là cả bộ crawl) rồi chép lên
 # MinIO đúng tiền tố mà product_image.url trỏ tới, mở quyền đọc công khai

@@ -1,0 +1,31 @@
+[shot] 01_home.png
+[OK]   home (1.0s)
+       số link sp trên trang tìm chữ: 24
+[shot] 02_search_text.png
+[OK]   search_text (1.0s)
+[shot] 03_search_image.png
+[OK]   search_image (1.6s)
+[shot] 04_product_detail.png
+[shot] 05_similar_compatible.png
+[OK]   detail_recs (4.1s)
+[shot] 08_quick_search.png
+[OK]   quick_search (2.6s)
+[expected console] Failed to load resource: net::ERR_FAILED
+[shot] 09_quick_search_fallback.png
+[OK]   quick_search_fallback (1.8s)
+[shot] 10_chat_logged_out.png
+[OK]   logged_out_guards (2.0s)
+       sau đăng nhập: http://localhost:8083/profile
+[OK]   login (1.0s)
+       thử đồ trả ảnh sau 3.3s (tính từ lúc bấm)
+[shot] 11_tryon_upper.png
+[OK]   tryon_upper (4.9s)
+       thử đồ trả ảnh sau 3.3s (tính từ lúc bấm)
+[shot] 12_tryon_pants.png
+[OK]   tryon_pants (5.0s)
+       thử đồ trả ảnh sau 3.3s (tính từ lúc bấm)
+[shot] 13_tryon_skirt.png
+[OK]   tryon_skirt (4.9s)
+       chatbot trả lời sau 5.3s, thẻ sp: 5
+[shot] 14_chat.png
+[OK]   chat (6.2s)

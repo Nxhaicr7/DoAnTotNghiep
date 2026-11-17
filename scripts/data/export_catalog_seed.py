@@ -45,11 +45,15 @@ def sql(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
-def insert(f, table, cols, rows, chunk=1000):
+def insert(f, table, cols, rows, chunk=1000, update_existing=False):
     for i in range(0, len(rows), chunk):
         f.write(f"INSERT INTO {table} ({', '.join(cols)}, created_at, updated_at) VALUES\n")
         f.write(",\n".join("  (" + ", ".join(map(sql, r)) + ", now(), now())" for r in rows[i:i + chunk]))
-        f.write("\nON CONFLICT DO NOTHING;\n\n")
+        if update_existing:
+            assignments = ", ".join(f"{col} = EXCLUDED.{col}" for col in cols if col != "id")
+            f.write(f"\nON CONFLICT (id) DO UPDATE SET {assignments}, updated_at = now();\n\n")
+        else:
+            f.write("\nON CONFLICT DO NOTHING;\n\n")
 
 
 def main():
@@ -96,7 +100,7 @@ def main():
             variants.append((vid, pid, s, f"AI-{pid}-{s}", p["price_vnd"], True, f"SIZE:size-{s.lower()}", s, f"size-{s.lower()}",
                              weight, length * 10, width * 10, height * 10))
             qty = 30 + int(hashlib.md5(vid.encode()).hexdigest(), 16) % 91
-            stock.append((f"inv-ai-{pid}-{s.lower()}", vid, pid, qty, 0, "ACTIVE", 10))
+            stock.append((f"inv-ai-{pid}-{s.lower()}", vid, pid, qty, 0, 10))
         if p["product_type"] in CATEGORY:
             cats.append((f"pc-ai-{pid}", pid, CATEGORY[p["product_type"]]))
 
@@ -108,12 +112,15 @@ def main():
                                      "weight_min", "weight_max"], chart_rows)
         insert(f, "brand", ["id", "name", "slug", "active"], brands)
         insert(f, "product", ["id", "name", "description", "slug", "brand_id", "status", "featured", "gender", "product_type",
-                              "base_price", "thumbnail_url", "size_chart_id", "weight", "length", "width", "height"], products)
+                              "base_price", "thumbnail_url", "size_chart_id", "weight", "length", "width", "height"], products,
+               update_existing=True)
         f.write("UPDATE product SET published_at = now() WHERE brand_id LIKE 'brand-ai-%' AND published_at IS NULL;\n\n")
-        insert(f, "product_image", ["id", "product_id", "url", "alt_text", "display_order", "sort_order", "is_primary"], images)
+        insert(f, "product_image", ["id", "product_id", "url", "alt_text", "display_order", "sort_order", "is_primary"], images,
+               update_existing=True)
         insert(f, "product_variant", ["id", "product_id", "size", "sku", "price", "active", "option_signature", "display_name",
                                       "size_option_id", "weight_gram", "length_mm", "width_mm", "height_mm"], variants)
-        insert(f, "inventory", ["id", "variant_id", "product_id", "quantity", "reserved_quantity", "status", "min_threshold"], stock)
+        insert(f, "inventory", ["id", "variant_id", "product_id", "quantity", "reserved_quantity", "min_threshold"], stock)
+        f.write("DELETE FROM product_category WHERE id LIKE 'pc-ai-%';\n\n")
         insert(f, "product_category", ["id", "product_id", "category_id"], cats)
         f.write("COMMIT;\n")
     print(f"{OUT}: {len(products)} sp, {len(brands)} thương hiệu, {len(images)} ảnh, {len(variants)} biến thể (size), "

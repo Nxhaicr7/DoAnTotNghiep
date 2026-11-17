@@ -27,6 +27,31 @@ SLEEVE = [("sleeveless", re.compile(r"슬리브리스|민소매|나시|베스트
           ("short", re.compile(r"반소매|반팔|ngắn tay|cộc tay|short ?sleeve|half ?sleeve", re.I)),
           ("long", re.compile(r"후디|후드|스웨트|맨투맨|카디건|터틀넥|cardigan|hood|sweat|áo len|áo nỉ|áo khoác|blazer|măng tô|suit", re.I))]
 
+# Kiểm mắt catalog web 18/11: bộ ghép tự động đã chọn nhầm ảnh cận chi tiết hoặc ảnh nhiều món cho 12 sản phẩm Biluxury.
+# Ba ảnh trong assets/catalog_fixes là ảnh đơn dẫn xuất từ ảnh crawl nhiều màu; các ảnh còn lại là file crawl gốc.
+CATALOG_IMAGE_OVERRIDES = {
+    ("biluxury.vn", "1050182974"): "VN_shops/haravan/biluxury.vn/img/1050182974/0.jpg",
+    ("biluxury.vn", "1064395767"): "VN_shops/haravan/biluxury.vn/img/1064395767/0.jpg",
+    ("biluxury.vn", "1066211418"): "VN_shops/haravan/biluxury.vn/img/1066211418/0.jpg",
+    ("biluxury.vn", "1067052657"): "VN_shops/haravan/biluxury.vn/img/1067052657/0.jpg",
+    ("biluxury.vn", "1068859519"): "assets/catalog_fixes/1068859519.png",
+    ("biluxury.vn", "1069383705"): "VN_shops/haravan/biluxury.vn/img/1069383705/0.jpg",
+    ("biluxury.vn", "1070143301"): "assets/catalog_fixes/1070143301.png",
+    ("biluxury.vn", "1070188359"): "VN_shops/haravan/biluxury.vn/img/1070188359/0.jpg",
+    ("biluxury.vn", "1073512631"): "VN_shops/haravan/biluxury.vn/img/1073512631/10.jpg",
+    ("biluxury.vn", "1074241719"): "VN_shops/haravan/biluxury.vn/img/1074241719/0.jpg",
+    ("biluxury.vn", "1074242371"): "VN_shops/haravan/biluxury.vn/img/1074242371/2.jpg",
+    ("biluxury.vn", "1075043459"): "assets/catalog_fixes/1075043459.png",
+}
+
+# Một số danh mục crawl Biluxury không chứa từ khoá loại đồ nên norm() xếp nhầm vào other/upper.
+CATALOG_CATEGORY_OVERRIDES = {
+    ("biluxury.vn", "1069335345"): "upper",
+    ("biluxury.vn", "1071634655"): "upper",
+    ("biluxury.vn", "1071636784"): "lower",
+    ("biluxury.vn", "1076930908"): "other",  # bộ áo + quần, không gửi sang virtual try-on
+}
+
 
 def dress_or_skirt(r, source):
     if source == "29cm" and SUB_29CM.get(str(r["id"])) in ("skirt", "dress"):
@@ -69,7 +94,10 @@ rows = []
 for root in ROOTS:
     try:
         for l in open(f"{root}/pairs_final.jsonl"):
-            r = json.loads(l); r["source"] = root.split("/")[-1]; r["norm_cat"] = norm(r, r["source"])
+            r = json.loads(l); r["source"] = root.split("/")[-1]
+            key = (r["source"], str(r["id"]))
+            r["cloth"] = CATALOG_IMAGE_OVERRIDES.get(key, r["cloth"])
+            r["norm_cat"] = CATALOG_CATEGORY_OVERRIDES.get(key, norm(r, r["source"]))
             if r["source"] == "29cm" and "한복" in (ITEMS_29CM.get(str(r["id"]), {}).get("small_name") or ""):
                 r["norm_cat"] = "other"
             r.update(detail(r, r["source"])); rows.append(r)

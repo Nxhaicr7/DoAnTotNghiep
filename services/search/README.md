@@ -10,6 +10,13 @@ Dùng SigLIP2 so400m, phần mã hoá chữ được fine-tune thêm trên dữ 
 | model (thư mục `merged`, 4,3 GB) | `models/siglip2-bilingual/` | lấy từ Drive của nhóm |
 | index (16 MB) | `data/search_index.pt` | lấy từ Drive, hoặc dựng bằng `scripts/build_search_index.py` bên repo AI |
 
+Gói bàn giao `siglip2-bilingual.zip` chứa trực tiếp các file model, giải nén bằng:
+
+```bash
+mkdir -p models/siglip2-bilingual
+unzip siglip2-bilingual.zip -d models/siglip2-bilingual
+```
+
 Lần chạy đầu sẽ tải processor `google/siglip2-so400m-patch14-384` từ HuggingFace (cần mạng).
 
 ```bash

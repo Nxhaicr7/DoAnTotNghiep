@@ -37,3 +37,6 @@ node_modules/
 
 # Gói ảnh bàn giao (scripts/data/export_product_images.py)
 product_images.zip
+# Gói model bàn giao — lưu Drive, không đưa lên Git
+siglip2-bilingual.zip
+tryon-unet.zip

@@ -1,6 +1,6 @@
 # TRẠNG THÁI DỰ ÁN — Phần AI (Virtual Try-On + Fashion Retrieval)
 
-_Cập nhật lần cuối: 2026-11-10 (rà soát + làm gọn service AI, chốt phương án A: catalog dùng 6.116 sp của nhóm AI — mục 48)_
+_Cập nhật lần cuối: 2026-11-18 (sửa ảnh catalog lỗi + loại sản phẩm, dựng lại vector/seed, E2E mở rộng 12/12 PASS — mục 52)_
 
 **Đây là file DUY NHẤT và MỚI NHẤT về trạng thái/quyết định của phần AI trong đồ án này.**
 Nếu nội dung ở đây khác với `THIET_KE_AI_SERVICES_BAN_CUOI.md` hoặc file
@@ -92,6 +92,13 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
   2026 có nguồn qua get_policy(xu_huong) — mục 46. Còn mở: bàn giao API cho Vinh; ảnh demo; báo cáo quyển.
   **(11-10) Rà soát repo backend của Vinh + làm gọn service AI; CHỐT phương án A** (catalog-service nạp 6.116 sp của nhóm AI,
   giữ nguyên id; API AI nhận thẳng enum ProductType/Gender của catalog) — mục 48.
+  **(11-14) Ghép nối vào repo Vinh (nhánh local `ai-integration`, CHƯA commit):** route gateway `/api/v1/ai/**`, frontend storefront
+  (thử đồ, tìm kiếm AI chữ + ảnh, tương tự/phối cùng, chatbot). Mua hàng sp AI chạy trọn luồng. (Cũ: ufw chặn container → host — mục 50.)
+  **(11-17) ufw đã mở → chạy thử trọn 4 tính năng AI trên web thật qua :8083: PASS, có ảnh chụp (mục 51).** Nhánh `ai-integration` vẫn
+  CHƯA commit; main của Vinh có thêm 9 commit, không xung đột.
+  **(11-18) Đã sửa nốt dữ liệu catalog và ca kiểm tra còn thiếu (mục 52):** ảnh cận/nhiều món, loại sản phẩm sai, vector/index/seed;
+  E2E web 12/12 PASS gồm fallback tìm kiếm và thử đồ áo + quần + chân váy. Phần kỹ thuật AI + tích hợp đã chốt; còn người dùng commit
+  nhánh `ai-integration`, đóng gói bàn giao và viết báo cáo quyển.
   Chi tiết mới nhất: mục 5, các mục 23–39.
   (Các dòng bên dưới là lịch sử giai đoạn đầu, giữ để tra lại.)
 - Đã viết xong giáo trình 12 bài vào `IDM_VTON_LEARNING_GUIDE.md` (không có code), mỗi bài có
@@ -1310,6 +1317,75 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       Logic không đổi; prompt chatbot giữ nguyên từng chữ (để kết quả đánh giá còn đúng).
     - Kiểm: chạy 3 service từ thư mục riêng → smoke test 13/13 PASS; thử đồ JEANS 200; `check_search_api.py` 0 lỗi; index sau PUT/DELETE
       giống hệt trước; import eval chatbot OK; py_compile toàn bộ script liên quan.
+
+50. **(2026-11-14) GHÉP NỐI VÀO REPO VINH + FRONTEND AI.** Nhánh `ai-service` đã được merge vào `main` của Vinh (PR #10, 11-11), main
+    chưa có điểm nối AI nào. Người dùng chọn: tìm kiếm/gợi ý công khai, thử đồ + chat cần đăng nhập; chatbot CHƯA gửi giỏ hàng (chưa viết
+    endpoint Java); sửa trên nhánh local mới `ai-integration` từ main 11-11 (`~/Downloads/fashion_store`), người dùng tự commit; FE đủ 4 tính năng.
+    - **Gói bàn giao kiểm đúng như Vinh nhận:** code `ai-services/` trên main giống hệt `services/` repo này; 2 zip giải nén ra byte-identical
+      với `runs/`; chạy 3 service từ `fashion_store/ai-services` → smoke test 13/13 PASS. LƯU Ý: zip chứa nguyên đường dẫn
+      `runs/siglip/so400m_all/merged/…` và `runs/wise_ft3/a07/unet/…`, README bảo đặt ở `models/siglip2-bilingual/`, `models/tryon-unet/unet/`
+      → giải nén xong phải `mv` (hoặc nén lại đúng cấu trúc). `ai-services/chatbot-service/data/products.jsonl` (5,2 MB) không bị gitignore.
+    - **Seed catalog hỏng trên main mới:** Vinh xoá cột `inventory.status` (commit d34bfdd, V20) → `catalog_seed_ai.sql` cũ lỗi, rollback cả
+      file. Đã sửa `scripts/data/export_catalog_seed.py` (bỏ cột status) và dựng lại seed; diff chỉ khác các dòng inventory. File seed gửi
+      Vinh phải là bản mới. Nạp vào stack thật: 6.116 sp / 26.203 biến thể / 16.738 ảnh; ảnh lên MinIO đủ 16.738, CORS cho :8083 OK.
+    - **Stack chạy thật (docker compose, build jar trong container maven JDK 21):** catalog trả đúng sp AI (1033853: SHIRT/MEN, ảnh chính
+      trải phẳng), gợi ý size → L; qua BFF đăng nhập `customer@fashion.local`: thêm giỏ sp AI → checkout "mua ngay" 916.000đ → tạo đơn →
+      saga lên PROCESSING (biến thể color NULL KHÔNG gây lỗi). Checkout cần `GHN_ALLOW_MOCK=true` trong `.env` local (không liên quan AI).
+      Image `quay.io/minio/minio` giờ 401, `minio/minio` Docker Hub bị gỡ → người dùng chọn dùng `pgsty/minio` gắn tag local thành quay.io.
+    - **Gateway (repo Vinh):** route `ai-search` (POST `/api/v1/ai/search/**`) + `ai-recommend` (GET `/api/v1/ai/recommend/**`) → :8002, 5 s; `ai-tryon`
+      (POST `/api/v1/ai/tryon` → :8001, 60 s), `ai-chat` (`/api/v1/ai/chat`, `/api/v1/ai/chat/*` → :8003, 30 s), StripPrefix=3; PUT/DELETE
+      `/products` của search KHÔNG có route. SecurityConfig: permitAll POST search + GET recommend. compose: `extra_hosts` cho api-gateway.
+      Test mới `AiRoutingTest` (4) + test cũ: 36/36 PASS.
+    - **Frontend storefront:** `src/api/ai.ts` (fetch riêng vì service trả JSON thô/ảnh; lấy chi tiết sp từ catalog theo thứ tự điểm, bỏ
+      sp không có/chưa bán), nút "Thử đồ ảo" + dialog ở trang chi tiết (chỉ 10 loại hỗ trợ, cần đăng nhập), 2 khối "Sản phẩm tương tự" /
+      "Gợi ý phối cùng" (có AI thì ẩn khối "liên quan" cũ), ô tìm nhanh dùng AI (lỗi thì quay về tìm theo tên) + nút tìm bằng ảnh, trang
+      `/search`, khung chat nổi (gửi sp đang xem). `npm run typecheck` + `vite build` PASS.
+    - **CHƯA KIỂM ĐƯỢC KHI CHẠY THẬT:** ufw trên laptop chặn container → host (log kernel `[UFW BLOCK] SRC=172.19.x DST=172.17.0.1 DPT=8002`)
+      → gateway gọi AI bị 504, BFF gọi Vite :3000 bị 500 → chưa mở được giao diện qua :8083, chưa chụp màn hình. Người dùng 2 lần báo đã chạy
+      lệnh mở nhưng `/etc/ufw/user.rules` không đổi. Cần: `sudo ufw allow proto tcp from 172.16.0.0/12 to any port 3000,8001:8003`.
+      (Cầu nối qua unix socket để lách firewall bị chặn quyền — không làm.) → ĐÃ GIẢI QUYẾT 11-17, xem mục 51.
+
+51. **(2026-11-17) CHẠY THỬ TRỌN LUỒNG AI TRÊN WEB THẬT — PASS.** Người dùng chạy lệnh ufw (rule `3000,8001:8003/tcp ALLOW 172.16.0.0/12`).
+    - Cách bật: 3 service chạy từ `~/Downloads/fashion_store/ai-services/*-service` (search + chatbot: `~/miniconda3/envs/idvision/bin/python
+      -m uvicorn app:app --port 8002|8003`; thử đồ: `~/vton_bench/.venv_cat/bin/python -m uvicorn app:app --port 8001`); `docker compose up -d`
+      (image build 11-14, jar gateway build sau lần sửa cuối); Vite storefront `npm run dev` (:3000). Volume cũ còn nguyên (6.116 sp, ảnh MinIO).
+    - Qua gateway :8080 (curl): tìm chữ 200 (0,41 s), tìm ảnh 200 (0,28 s), tương tự / phối cùng 200; thử đồ + chat không token → 401 (đúng
+      thiết kế). Hết 504.
+    - Trình duyệt thật (Playwright, `scripts/e2e_web_ai.py`, đăng nhập `customer@fashion.local` qua Keycloak): trang chủ, `/search` chữ
+      (24 sp) + ảnh, trang chi tiết 1033853 (khối "Sản phẩm tương tự" + "Gợi ý phối cùng" 4 quần), thử đồ SHIRT (UI báo 2,5 s, bấm → có ảnh
+      4,2 s; game Reverse 1999 vẫn chiếm ~1 GB GPU), chatbot (8,0 s, 5 thẻ sp: 3 sơ mi < 800k + 2 quần), ô tìm nhanh ⌘K (gọi
+      `/ai/search/text`, 6 quần jean), chưa đăng nhập: bấm thử đồ → chuyển Keycloak, chat chỉ hiện nút đăng nhập. Chạy lại cả script:
+      9/9 bước OK, 0 lỗi console, 0 HTTP ≥ 400. Ảnh chụp + log: `results/web_e2e_2026-11-17/` (PNG/JPG bị gitignore, chỉ log.txt vào git).
+      CHƯA kiểm: ⌘K quay về tìm theo tên khi AI lỗi; thử đồ quần/chân váy qua giao diện (chỉ qua API 11-10); trang backoffice.
+    - Phát hiện khi xem ảnh: (a) ẢNH CHÍNH là ảnh cận chi tiết (cổ/tay/vải) — xem hết 79 sp biluxury.vn: **10 sp** bị (SHIRT 5, POLO 2,
+      PANTS 2, JACKET 1; vd 1050182974 `images.product = [7.jpg]`), thêm 2 ảnh nhiều món (bộ 4 quần, 3 short), 1 ảnh bộ áo+quần, 1 thắt lưng
+      (product_type null). torano 39 + 6 sp shop VN lẻ: 1 ảnh hộp đóng gói, 2 bộ đồ, 1 ảnh người mặc (nemshop); aristino xem mẫu 67/727: sạch;
+      Asia_shops (5.265, ảnh cặp đã lọc) sạch. Tổng < 0,5% catalog nhưng dồn vào "áo sơ mi trắng" → tìm "áo sơ mi trắng nam công sở" ra 4 ảnh
+      cận ở hàng đầu. **Thử đồ với ảnh cận 1050182974 → HỎNG** (giữ nguyên áo len, không mặc được áo trắng) — `anh_can_thu_do_hong.jpg`.
+      Vector tìm kiếm tính từ ảnh `cloth` của pairs_final_all (cũng là ảnh này) → sửa phải dựng lại seed + vector/index. Chưa sửa — chờ
+      người dùng chọn (ẩn các sp này / đổi ảnh chính sang ảnh người mẫu + tắt nút thử đồ / bỏ khỏi catalog).
+      (b) Thử đồ áo dài tay lên ảnh người mặc len dài tay: tay áo mới ngắn lại, lộ tay len cũ ở cổ tay → chọn ảnh demo hợp lý / ghi giới hạn.
+    - Upstream: main của Vinh có thêm 9 commit sau 11-11 (outbox, saga order, notification); chỉ chạm `docker-compose.yml` ở hunk khác
+      (prometheus), không có migration mới → `ai-integration` ghép không xung đột, seed catalog vẫn dùng được. Nhánh vẫn CHƯA commit.
+
+52. **(2026-11-18) SỬA NỐT CATALOG + KIỂM TRA CÁC CA CÒN THIẾU — PASS.**
+    - `merge_pairs.py` có override tái lập được cho 12 sản phẩm Biluxury: đổi 10 ảnh cận sang ảnh toàn sản phẩm và 2 ảnh nhiều món sang ảnh
+      đơn. 9 ảnh dùng file crawl gốc; 3 ảnh đơn dẫn xuất bằng AI từ ảnh nhiều màu nằm ở `assets/catalog_fixes/` (cần ghi rõ là ảnh dẫn xuất
+      nếu mô tả dữ liệu demo trong báo cáo). Sửa thêm loại của 1069335345 → SHIRT, 1071634655 → SWEATER, 1071636784 → PANTS; bộ áo+quần
+      1076930908 → `other` / `product_type=null`, không còn hiện thử đồ sai. Belt giữ `other` đúng.
+    - Tính lại đúng 17 dòng vector thuộc 12 sản phẩm bằng `scripts/update_catalog_vectors.py`; dựng lại index vẫn **6.116 sp / 6.537 ảnh**.
+      Cả 12 ảnh sửa tìm bằng ảnh đều trả chính id ở top-1; `check_search_api.py` 0 lỗi (20/20 chữ, 50/50 ảnh, gợi ý 0 vi phạm,
+      PUT/DELETE khôi phục đúng). Dựng lại `products.jsonl`, index search và dữ liệu chatbot rồi chép sang `fashion_store/ai-services`.
+    - Seed catalog nay upsert metadata + ảnh khi id đã tồn tại và dựng lại liên kết category `pc-ai-*` trong transaction; chạy lại trên DB
+      thật PASS: 6.116 sản phẩm được cập nhật, category 6.086 → 6.088. Upload 12 ảnh mới lên MinIO; 3 URL ảnh dẫn xuất trả 200.
+      Dựng lại `product_images.zip`: 16.738 ảnh, thiếu 0, CRC PASS. Đóng gói lại `siglip2-bilingual.zip` (file model ở gốc archive) và
+      `tryon-unet.zip` (thư mục `unet/` ở gốc), CRC PASS; giải nén thẳng vào đúng thư mục theo README, không còn phải `mv runs/...`.
+    - Kiểm service: smoke **13/13 PASS**; storefront `npm run typecheck` PASS. Playwright web thật qua :8083 **12/12 bước PASS**:
+      tìm chữ/ảnh, tương tự/phối cùng, ô tìm nhanh AI, fallback về catalog khi chủ động ngắt AI, guard đăng nhập, login, thử đồ SHIRT +
+      PANTS + SKIRT (mỗi kết quả ~2,1 s inference / ~3,3 s từ lúc bấm), chatbot. Không có lỗi console/HTTP ngoài lỗi mạng được chủ động tạo
+      cho ca fallback; ảnh + log: `results/web_e2e_2026-11-18/`.
+    - Backoffice smoke: Next :5173 trả 200; BFF :8084 trả 302 đúng sang OAuth2/Keycloak. Chưa đăng nhập sâu vì tài khoản admin bắt buộc
+      thiết lập OTP lần đầu; phần AI không sửa backoffice. Nhánh `fashion_store/ai-integration` vẫn **CHƯA commit** theo luật repo.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 
