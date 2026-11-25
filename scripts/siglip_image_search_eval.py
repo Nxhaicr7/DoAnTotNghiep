@@ -21,7 +21,7 @@ OUT = "results/siglip_vn/image_search"
 @torch.no_grad()
 def main():
     os.makedirs(OUT, exist_ok=True)
-    rows = [json.loads(l) for l in open("pairs_final_all.jsonl")]
+    rows = [json.loads(l) for l in open("data/pairs_final_all.jsonl")]
     idx = torch.load("train_data/siglip/search_index.pt")  # kho = index của service (đã bỏ ảnh trùng)
     pids = sorted(set(idx["ids"]))
     pos = {p: i for i, p in enumerate(pids)}

@@ -1,0 +1,49 @@
+# Chạy cả 3 service AI bằng Docker: docker compose up -d --build (trong thư mục này).
+# Model và dữ liệu lớn không nằm trong image mà mount từ máy; đường dẫn mặc định theo README từng service,
+# đổi được trong file .env cạnh file này (xem .env.example).
+# Cổng chỉ mở ở 127.0.0.1 và 172.17.0.1 (docker0 = host.docker.internal của container backend), không mở ra LAN:
+# Docker bỏ qua ufw, còn service AI không có xác thực.
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+services:
+  tryon-service:
+    build: ./tryon-service
+    <<: *gpu
+    ports: ["127.0.0.1:8001:8001", "172.17.0.1:8001:8001"]
+    volumes:
+      - ${TRYON_UNET_DIR:-./tryon-service/models/tryon-unet}:/app/models/tryon-unet:ro
+      - ${VTON_CKPT_DIR:-${HOME}/vton_bench/cat_ckpt}:/opt/vton_bench/cat_ckpt:ro
+      # lần chạy đầu tải VAE + scheduler từ Hugging Face, giữ lại cho lần sau
+      - ${HF_CACHE:-${HOME}/.cache/huggingface}:/root/.cache/huggingface
+
+  search-service:
+    build: ./search-service
+    <<: *gpu
+    ports: ["127.0.0.1:8002:8002", "172.17.0.1:8002:8002"]
+    environment:
+      SEARCH_VISION: ${SEARCH_VISION:-cuda}
+    volumes:
+      - ${SEARCH_MODEL_DIR:-./search-service/models/siglip2-bilingual}:/app/models/siglip2-bilingual:ro
+      # mount cả thư mục: PUT/DELETE /products ghi file .tmp rồi đổi tên đè search_index.pt
+      - ${SEARCH_DATA_DIR:-./search-service/data}:/app/data
+
+  chatbot-service:
+    build: ./chatbot-service
+    env_file: ./chatbot-service/.env  # OPENAI_API_KEY, CHAT_MODEL
+    environment:
+      SEARCH_URL: http://search-service:8002
+      CHAT_PRODUCTS: data/products.jsonl
+      CHAT_LOG: logs/chat_log.jsonl
+    ports: ["127.0.0.1:8003:8003", "172.17.0.1:8003:8003"]
+    volumes:
+      - ${CHAT_PRODUCTS_FILE:-./chatbot-service/data/products.jsonl}:/app/data/products.jsonl:ro
+      - ./chatbot-service/logs:/app/logs
+    depends_on: [search-service]

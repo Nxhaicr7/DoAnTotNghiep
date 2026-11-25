@@ -8,7 +8,7 @@ import gc, json, os, sys
 import torch
 from PIL import Image, ImageOps
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))  # tryon.py
 from tryon import DEFAULT_UNET, TryOn
 
 pairs = [json.loads(l) for l in open(sys.argv[1])]

@@ -1,13 +1,13 @@
-"""Chuẩn bị dữ liệu fine-tune DeCo-VTON 512×384 từ pairs_final_all.jsonl (cặp crawl) — CÙNG tiền xử lý với service (services/tryon):
+"""Chuẩn bị dữ liệu fine-tune DeCo-VTON 512×384 từ pairs_final_all.jsonl (cặp crawl) — CÙNG tiền xử lý với service (ai-services/tryon-service):
   ảnh người: cắt 3:4 quanh khung người (person_box) → 384×512;  ảnh đồ: thu + đệm trắng 384×512;
   AutoMasker (DensePose + SCHP) theo loại đồ → mask.png;  DensePose → dp.png (dùng cho tăng cường mask theo dáng đồ lúc train).
 Ghi <out>/<id>/{person.jpg, cloth.jpg, mask.png, dp.png} + <out>/index.jsonl (id, cat, gender, source). Chạy lại thì bỏ qua mẫu đã có.
 Bỏ norm_cat = other (bộ nhiều món, dây lưng).
-Chạy (gốc repo): ~/vton_bench/.venv_cat/bin/python scripts/train/prep_deco_data.py pairs_final_all.jsonl train_data/deco512
+Chạy (gốc repo): ~/vton_bench/.venv_cat/bin/python scripts/train/prep_deco_data.py data/pairs_final_all.jsonl train_data/deco512
 """
 import json, os, sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))
 import numpy as np
 from PIL import Image
 

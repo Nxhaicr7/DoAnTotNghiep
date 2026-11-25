@@ -24,7 +24,7 @@ _Cập nhật: 07/10/2026. Trạng thái và quyết định mới nhất xem `P
 
 ---
 
-## A. Baseline: chạy IDM-VTON và CatVTON gốc trên VITON-HD _(đã chạy 28/09 → `BAO_CAO_BASELINE_VTON.md`)_
+## A. Baseline: chạy IDM-VTON và CatVTON gốc trên VITON-HD _(đã chạy 28/09 → `docs/BAO_CAO_BASELINE_VTON.md`)_
 
 Mục đích: đo xem mô hình có sẵn (chưa tinh chỉnh) làm tốt tới đâu với áo, để có mốc so sánh và căn cứ chọn IDM-VTON.
 
@@ -93,7 +93,7 @@ Mục đích: VITON-HD chỉ có áo và người mẫu châu Âu chụp studio.
 | `data/crawl_canifa.py` | Crawl canifa.com qua sitemap (chậm, ít luồng), lấy ảnh gốc, **gom ảnh theo màu** để sau này ghép đúng ảnh đồ với ảnh người mặc cùng màu | `VN_shops/canifa_site/` (4.703 ảnh) |
 | `data/get_eval_sets.py` | Tải 2 bộ **chỉ để đánh giá**: Tstars-VTON (Taobao, ảnh đời thường; chỉ giữ mẫu thử một món) và VTONQA | `eval_sets/` |
 
-## F. So sánh 3 mô hình IDM-VTON / CatVTON / FastFit _(chạy 05–06/10 → `results/compare/`, `BAO_CAO_SO_SANH_3_MODEL.md`)_
+## F. So sánh 3 mô hình IDM-VTON / CatVTON / FastFit _(chạy 05–06/10 → `results/compare/`, `docs/BAO_CAO_SO_SANH_3_MODEL.md`)_
 
 Mục đích: IDM-VTON chưa từng học quần và váy. Cần biết mô hình nào hợp nhất trước khi chuẩn bị dữ liệu và huấn luyện.
 

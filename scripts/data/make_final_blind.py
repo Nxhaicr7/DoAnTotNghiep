@@ -39,7 +39,7 @@ gender = {i: "M" if metas[i]["mi"]["Gender"] == "Male" else "F" for i in persons
 # ảnh sản phẩm chân váy/short/áo (ảnh áo toàn thân thường mặc kèm váy/short; luật lộ ống chân vẫn áp); chỉ dùng khi hết Tstars.
 trained = {json.loads(l)["key"].rsplit("_", 2)[0] for l in open("train_data/deco512/index_train.jsonl")}
 reserved = {f"{json.loads(l)['source']}_{json.loads(l)['id']}" for l in open(f"{OUT}/reserved_products.jsonl")}
-for l in open("pairs_final_all.jsonl"):
+for l in open("data/pairs_final_all.jsonl"):
     r = json.loads(l); k = f"{r['source']}_{r['id']}"
     if (r.get("sub") in ("skirt", "shorts") or r["norm_cat"] == "upper") and r["gender"] in ("F", "M") and k not in trained | reserved and f"shop_{k}" not in persons:
         persons[f"shop_{k}"] = r["person"]; gender[f"shop_{k}"] = r["gender"]
@@ -66,7 +66,7 @@ todo = [i for i in persons if i not in legs]
 if todo:
     import sys
     import numpy as np
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))
     from tryon import BENCH
     from thirdparty.cloth_masker import AutoMasker
     masker = AutoMasker(densepose_ckpt=f"{BENCH}/cat_ckpt/DensePose", schp_ckpt=f"{BENCH}/cat_ckpt/SCHP", device="cuda")

@@ -1,24 +1,41 @@
 # 3 service AI
 
-Mỗi thư mục là một service độc lập (code, `requirements.txt`, `.env.example`, `README.md` riêng), chép sang repo backend thành
-`services/<tên>-service`:
+Mỗi thư mục là một service độc lập (code, `requirements.txt`, `.env.example`, `Dockerfile`, `README.md` riêng), cùng cấu trúc với
+`ai-services/` của repo backend nên chép qua lại nguyên thư mục:
 
-| Thư mục | Tên bên repo backend | Cổng | Python | GPU |
-|---|---|---|---|---|
-| `tryon/` | `services/tryon-service` | 8001 | 3.10 | ~4,2 GB |
-| `search/` | `services/search-service` | 8002 | 3.12 | ~2,4 GB |
-| `chatbot/` | `services/chatbot-service` | 8003 | 3.10+ | không (gọi OpenAI) |
+| Thư mục | Cổng | Python | GPU |
+|---|---|---|---|
+| `tryon-service/` | 8001 | 3.10 | ~4,2 GB |
+| `search-service/` | 8002 | 3.12 | ~2,4 GB |
+| `chatbot-service/` | 8003 | 3.10+ | không (gọi OpenAI) |
 
 Cách cài, file cần lấy thêm (model, index, dữ liệu sản phẩm) và API của từng service: xem `README.md` trong thư mục đó.
 Mỗi service đọc `.env` trong chính thư mục của nó; chạy bằng `uvicorn app:app` ngay trong thư mục service.
 
 Máy nhóm AI (repo này):
 ```bash
-cd services/tryon   && ~/vton_bench/.venv_cat/bin/uvicorn app:app --host 0.0.0.0 --port 8001
-cd services/search  && ~/miniconda3/envs/idvision/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8002
-cd services/chatbot && ~/miniconda3/envs/idvision/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8003
+cd ai-services/tryon-service   && ~/vton_bench/.venv_cat/bin/uvicorn app:app --host 0.0.0.0 --port 8001
+cd ai-services/search-service  && ~/miniconda3/envs/idvision/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8002
+cd ai-services/chatbot-service && ~/miniconda3/envs/idvision/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8003
 ```
 Kiểm tra nhanh cả 3: `python scripts/smoke_test_services.py` (chỉ cần `requests`; `--only search,chat` để chạy một phần).
+
+### Chạy bằng Docker
+
+Cần Docker Compose và NVIDIA Container Toolkit (tryon, search dùng GPU). Code nằm trong image, còn model/dữ liệu lớn mount từ máy:
+đặt đúng chỗ mặc định theo README từng service, hoặc ghi đường dẫn thật vào `.env` cạnh `docker-compose.yml` (mẫu `.env.example`).
+Chatbot lấy `OPENAI_API_KEY`, `CHAT_MODEL` từ `chatbot-service/.env`.
+
+```bash
+cd ai-services
+docker compose up -d --build                   # cả 3 service
+docker compose up -d --build chatbot-service   # một service (kéo theo search-service)
+```
+
+- Cổng chỉ mở ở `127.0.0.1` và `172.17.0.1` (docker0): máy này gọi `localhost:800x`, container backend gọi
+  `host.docker.internal:800x` như khi chạy trực tiếp. Không mở ra LAN vì Docker bỏ qua ufw mà service không có xác thực.
+- Dung lượng image: chatbot ~0,26 GB; tryon, search mỗi image vài GB (torch + thư viện CUDA). Build cần trống
+  khoảng 2–3 lần dung lượng image ở ổ chứa Docker (`/var/lib/docker`, và `/var/lib/containerd` nếu Docker dùng containerd snapshotter).
 Script đánh giá nằm ở `scripts/` (`tryon_eval/`, `chatbot_eval/`, `check_search_api.py`), không thuộc service.
 
 ## 1. Quy tắc tích hợp
@@ -33,7 +50,7 @@ Script đánh giá nằm ở `scripts/` (`tryon_eval/`, `chatbot_eval/`, `check_
 3. **Giá, tồn kho, trạng thái bán** không có trong service tìm kiếm → backend lọc trên danh sách trả về (lấy `k` lớn hơn số cần hiện).
 4. **Chatbot:** `cart` lấy từ phiên ĐÃ XÁC THỰC của người dùng (không lấy từ client/LLM). Trước khi dựng thẻ sản phẩm từ `product_ids`,
    backend PHẢI kiểm tra lại giá, tồn kho, trạng thái. Chatbot không sửa giỏ hàng, không đặt hàng/thanh toán. Nội dung chính sách, bảng
-   size, ghi chú xu hướng: `chatbot/data/*.json` (cập nhật xu hướng mỗi mùa). Bảng size của chatbot = 4 bảng `sc-ai-*` nạp
+   size, ghi chú xu hướng: `chatbot-service/data/*.json` (cập nhật xu hướng mỗi mùa). Bảng size của chatbot = 4 bảng `sc-ai-*` nạp
    vào catalog ở mục 2 → API gợi ý size của catalog và chatbot dùng cùng một bảng size (cách tra có thể khác nhau ở ranh giới).
 5. **Lỗi AI không được chặn luồng mua hàng:** gọi service với timeout (thử đồ 60 s, tìm kiếm 5 s, chatbot 30 s); lỗi/timeout → ẩn tính
    năng AI đó, không làm hỏng trang. Thử đồ xử lý lần lượt một yêu cầu (một GPU) → hàng đợi/trạng thái job, lưu ảnh kết quả và xoá ảnh

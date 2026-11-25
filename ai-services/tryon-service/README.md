@@ -10,7 +10,7 @@ Cổng mặc định 8001.
 |---|---|---|
 | UNet đã fine-tune (1,7 GB) | `models/tryon-unet/unet/` | Drive của nhóm |
 | code DeCo-VTON | `~/vton_bench/deco_src/` | `git clone https://github.com/Levinna/DeCo-VTON ~/vton_bench/deco_src && git -C ~/vton_bench/deco_src checkout d57a40e` |
-| code CatVTON (detectron2, densepose, AutoMasker) | `~/vton_bench/catvton_src/` | `git clone https://github.com/Zheng-Chong/CatVTON ~/vton_bench/catvton_src && git -C ~/vton_bench/catvton_src checkout 7818397` |
+| code CatVTON (detectron2, densepose) | `~/vton_bench/catvton_src/` | `git init ~/vton_bench/catvton_src && git -C ~/vton_bench/catvton_src fetch --depth 1 https://github.com/Zheng-Chong/CatVTON-Page 7818397f25613beedb3d861a34769f607cfcf3b1 && git -C ~/vton_bench/catvton_src checkout FETCH_HEAD` (repo CatVTON đã đổi tên thành CatVTON-Page, nhánh chính chỉ còn README nên phải lấy theo mã commit) |
 | checkpoint DensePose, SCHP (0,8 GB) | `~/vton_bench/cat_ckpt/{DensePose,SCHP}/` | thư mục cùng tên trong HuggingFace repo `zhengchong/CatVTON` |
 
 Gói bàn giao `tryon-unet.zip` chứa thư mục `unet/`, giải nén bằng:

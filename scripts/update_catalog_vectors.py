@@ -22,7 +22,7 @@ MODEL = "google/siglip2-so400m-patch14-384"
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("ids", nargs="+")
-    parser.add_argument("--pairs", default="pairs_final_all.jsonl")
+    parser.add_argument("--pairs", default="data/pairs_final_all.jsonl")
     parser.add_argument("--vectors", default="train_data/siglip/catalog_siglip2-so400m-patch14-384.pt")
     args = parser.parse_args()
 

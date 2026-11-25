@@ -11,7 +11,7 @@ from collections import Counter
 
 from PIL import Image
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))  # tryon.py
 from tryon import BENCH, AutoMasker, TryOn
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
@@ -19,7 +19,7 @@ N = 300
 
 
 def main():
-    rows = [json.loads(l) for l in open(f"{ROOT}/pairs_final_all.jsonl")]
+    rows = [json.loads(l) for l in open(f"{ROOT}/data/pairs_final_all.jsonl")]
     rng = random.Random(0)
     sample = rng.sample(rows, N)
     m = types.SimpleNamespace(masker=AutoMasker(densepose_ckpt=f"{BENCH}/cat_ckpt/DensePose", schp_ckpt=f"{BENCH}/cat_ckpt/SCHP",

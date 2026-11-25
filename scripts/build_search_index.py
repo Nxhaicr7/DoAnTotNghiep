@@ -1,7 +1,7 @@
 """Dựng file index cho search-service từ vector ảnh catalog đã tính sẵn.
 
 Chạy ở thư mục gốc repo:
-  python scripts/build_search_index.py [--out services/search/data/search_index.pt]
+  python scripts/build_search_index.py [--out ai-services/search-service/data/search_index.pt]
 Đầu vào: pairs_final_all.jsonl (ảnh sản phẩm của từng id), vector ảnh catalog (siglip2-so400m, cùng thứ tự dòng với pairs) và
 train_data/products.jsonl (loại, giới tính, tên, thương hiệu). Phần ảnh của model không đổi khi fine-tune nên dùng được vector này.
 """
@@ -11,10 +11,10 @@ import os
 
 import torch
 
-VERSION = "siglip2-so400m-bilingual-v1"  # phải trùng VERSION trong services/search/app.py
+VERSION = "siglip2-so400m-bilingual-v1"  # phải trùng VERSION trong ai-services/search-service/app.py
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--pairs", default="pairs_final_all.jsonl")
+ap.add_argument("--pairs", default="data/pairs_final_all.jsonl")
 ap.add_argument("--vecs", default="train_data/siglip/catalog_siglip2-so400m-patch14-384.pt")
 ap.add_argument("--products", default="train_data/products.jsonl")
 ap.add_argument("--out", default="train_data/siglip/search_index.pt")
