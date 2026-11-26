@@ -5,7 +5,7 @@ viết lại theo paper (arXiv 2511.18775, mục 4 + bảng 5) và pipeline suy 
   - DREAM (Eq. 9–10, λ = 10): sửa đầu vào/đích bằng dự đoán stop-gradient của chính model (--dream 0 để tắt);
   - CFG: bỏ điều kiện đồ 10% (đặt 0 cả z_t đồ lẫn z_0 đồ, Eq. 4);
   - AdamW lr 1e-5 hằng, wd 1e-2, clip 1.0, bf16 — như paper. Khởi tạo từ ckpt DressCode-512 đã phát hành.
-Thêm (của đồ án): tăng cường mask theo dáng đồ (services/tryon/shape_mask.py) — với quần/đầm, xác suất --aug_p cộng thêm vùng của
+Thêm (của đồ án): tăng cường mask theo dáng đồ (ai-services/tryon-service/shape_mask.py) — với quần/đầm, xác suất --aug_p cộng thêm vùng của
 một dáng ngẫu nhiên (quần/chân váy, mini→maxi). Lý do: dữ liệu cặp luôn có đồ cũ = đồ mới nên model chưa từng phải tô da/nền trong
 phần mask thừa — đúng lỗi "đổi dáng" của chấm mù v2.
 Chạy thử (8 GB, chỉ train attention):  python scripts/train/train_deco.py --data train_data/deco512 --out runs/smoke --steps 20 --bs 1 --trainable attn
@@ -13,7 +13,7 @@ Train thật (GPU ≥ 40 GB):              python scripts/train/train_deco.py --
 """
 import argparse, json, math, os, random, sys, time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # shape_mask.py
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))  # shape_mask.py
 sys.path.insert(0, os.path.join(os.environ.get("VTON_BENCH", os.path.expanduser("~/vton_bench")), "deco_src"))  # decovton (máy thuê: pip install -e DeCo-VTON)
 import numpy as np
 import torch

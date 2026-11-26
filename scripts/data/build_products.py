@@ -19,7 +19,7 @@ import json
 import os
 import re
 
-PAIRS = "pairs_final_all.jsonl"
+PAIRS = "data/pairs_final_all.jsonl"
 OUT = "train_data/products.jsonl"
 NAMES_VI = "train_data/product_names_vi.json"
 KRW_TO_VND = 18  # tỉ giá cố định để quy đổi giá shop Hàn (ghi rõ trong price_note)

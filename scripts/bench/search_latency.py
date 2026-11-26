@@ -4,7 +4,7 @@
   text_k20     POST /search/text k=20  (web gõ tìm kiếm)
   text_k10000  POST /search/text k=10000 (đường chatbot: xếp hạng cả catalog, ~6k kết quả JSON)
   image_k20    POST /search/image k=20 (ảnh sản phẩm trải phẳng khác nhau)
---tryon on: một luồng nền luôn giữ đúng 1 yêu cầu /tryon đang chạy (ảnh mẫu services/tryon/samples). Ghi kèm nhiệt độ GPU, xung SM,
+--tryon on: một luồng nền luôn giữ đúng 1 yêu cầu /tryon đang chạy (ảnh mẫu ai-services/tryon-service/samples). Ghi kèm nhiệt độ GPU, xung SM,
 VRAM mỗi giây và danh sách tiến trình GPU (tiến trình khác, vd game, làm số liệu kém sạch).
   python scripts/bench/search_latency.py --tryon off     (cần 8002)
   python scripts/bench/search_latency.py --tryon on      (cần 8001 + 8002)
@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-SAMPLES = os.path.join(ROOT, "services/tryon/samples")
+SAMPLES = os.path.join(ROOT, "ai-services/tryon-service/samples")
 
 
 def pct(xs, p):

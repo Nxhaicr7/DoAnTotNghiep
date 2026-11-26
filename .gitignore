@@ -10,7 +10,10 @@ Glance/
 ViViD/
 HM_caption/
 zalando-hd-resized/
-eval_sets/
+# bộ đánh giá (10 GB): chỉ đưa lên README + MANIFEST, dữ liệu tải lại bằng scripts/data/get_eval_sets.py
+eval_sets/*
+!eval_sets/README.md
+!eval_sets/MANIFEST.sha256
 compare_data/
 densepose_/
 articles.csv.zip
@@ -40,3 +43,10 @@ product_images.zip
 # Gói model bàn giao — lưu Drive, không đưa lên Git
 siglip2-bilingual.zip
 tryon-unet.zip
+# Báo cáo Word/PDF, đề cương, file thiết kế Figma, ghi chú cá nhân — giữ ở máy, không đưa lên Git
+*.docx
+*.pdf
+*.make
+Website bán quần áo (Community)/
+NguyenXuanHai-2026/
+knownledge.txt

@@ -19,7 +19,7 @@ sys.path.insert(0, "scripts")
 from siglip_catalog_check import CAT_Q, LOOK_Q  # noqa: E402
 
 API = "http://localhost:8002"
-rows = [json.loads(l) for l in open("pairs_final_all.jsonl")]
+rows = [json.loads(l) for l in open("data/pairs_final_all.jsonl")]
 meta = {r["id"]: r for r in reversed(rows)}  # dòng đầu tiên của mỗi sản phẩm
 prods = {p["id"]: p for p in map(json.loads, open("train_data/products.jsonl"))}  # product_type, giới tính của service
 fails = 0

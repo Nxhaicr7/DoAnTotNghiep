@@ -103,7 +103,7 @@ for root in ROOTS:
             r.update(detail(r, r["source"])); rows.append(r)
     except FileNotFoundError:
         pass
-with open("pairs_final_all.jsonl", "w") as o:
+with open("data/pairs_final_all.jsonl", "w") as o:
     for r in rows: o.write(json.dumps(r, ensure_ascii=False) + "\n")
 g = lambda r: {"M": "nam", "F": "nữ"}.get(r["gender"], "không rõ")
 print(len(rows)); print(sorted(collections.Counter((r["norm_cat"], g(r)) for r in rows).items(), key=lambda x: -x[1]))

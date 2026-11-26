@@ -34,7 +34,7 @@ def main():
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
-    rows = [json.loads(l) for l in open("pairs_final_all.jsonl")]
+    rows = [json.loads(l) for l in open("data/pairs_final_all.jsonl")]
     proc = AutoProcessor.from_pretrained(a.base)
     cache = f"train_data/siglip/catalog_{a.base.split('/')[-1]}.pt"
     if os.path.exists(cache):

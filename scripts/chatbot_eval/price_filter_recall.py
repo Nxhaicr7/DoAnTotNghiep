@@ -11,7 +11,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/chatbot"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/chatbot-service"))
 import tools  # noqa: E402
 
 QUERIES = [("áo sơ mi", "upper", None), ("áo thun", "upper", None), ("áo khoác", "upper", None), ("áo len", "upper", None),

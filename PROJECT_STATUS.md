@@ -1,6 +1,6 @@
 # TRẠNG THÁI DỰ ÁN — Phần AI (Virtual Try-On + Fashion Retrieval)
 
-_Cập nhật lần cuối: 2026-11-18 (sửa ảnh catalog lỗi + loại sản phẩm, dựng lại vector/seed, E2E mở rộng 12/12 PASS — mục 52)_
+_Cập nhật lần cuối: 2026-11-26 (sắp xếp lại repo theo ai-services/<tên>-service, Dockerfile, eval_sets chỉ còn manifest — mục 53)_
 
 **Đây là file DUY NHẤT và MỚI NHẤT về trạng thái/quyết định của phần AI trong đồ án này.**
 Nếu nội dung ở đây khác với `THIET_KE_AI_SERVICES_BAN_CUOI.md` hoặc file
@@ -1386,6 +1386,29 @@ sửa hai file đó; tạm thời THIET_KE có ghi chú ở đầu file trỏ v�
       cho ca fallback; ảnh + log: `results/web_e2e_2026-11-18/`.
     - Backoffice smoke: Next :5173 trả 200; BFF :8084 trả 302 đúng sang OAuth2/Keycloak. Chưa đăng nhập sâu vì tài khoản admin bắt buộc
       thiết lập OTP lần đầu; phần AI không sửa backoffice. Nhánh `fashion_store/ai-integration` vẫn **CHƯA commit** theo luật repo.
+
+53. **(2026-11-26) SẮP XẾP LẠI REPO + DOCKERFILE (nhánh `restructure-ai-services`, người dùng yêu cầu commit lên nhánh riêng).**
+    Người dùng phàn nàn repo đẩy file linh tinh lên gốc (do commit đầu `5519b78` của Claude). Đã chọn: cấu trúc giống `fashion_store`,
+    `.md` vào `docs/`, bỏ track file nhị phân, eval_sets chỉ đưa manifest.
+    - `services/{tryon,search,chatbot}` → `ai-services/{tryon,search,chatbot}-service` (chép 1:1 với repo backend); `services/README.md`
+      → `ai-services/README.md`; `services/envload.py` → `scripts/envload.py` (KHÔNG còn file nào import, giữ lại chờ người dùng quyết).
+      Báo cáo/hướng dẫn `.md` ở gốc → `docs/`; `pairs_final_all.jsonl` + CSV chấm mù → `data/`. Mọi đường dẫn trong `scripts/` đã sửa
+      theo (sys.path, SAMPLES, SIZE_GUIDE, `--pairs`, `vast/train_deco.sh`). README gốc mới mô tả cấu trúc.
+    - Bỏ track (máy vẫn giữ, thêm vào `.gitignore`): báo cáo tiến độ docx/pdf, **đề cương .docx** (từ giờ sửa đề cương không còn bản trong
+      git), Figma `.make` + thư mục `Website bán quần áo (Community)/`, PDF trong `NguyenXuanHai-2026/`, `knownledge.txt`. Lịch sử cũ vẫn chứa.
+    - `eval_sets/` (10 GB, 24.821 file): chỉ commit `README.md` (nguồn, giấy phép, cách tải lại) + `MANIFEST.sha256`; DressCode cấm phát tán lại.
+    - Dockerfile + `.dockerignore` mỗi service, `ai-services/docker-compose.yml` (model/dữ liệu mount từ máy, đường dẫn đổi qua
+      `ai-services/.env`, mẫu `.env.example`; máy này đã có `.env` trỏ tới `runs/`, `train_data/`). Cổng chỉ mở ở 127.0.0.1 + 172.17.0.1.
+      **Repo CatVTON trên GitHub đã đổi tên thành `Zheng-Chong/CatVTON-Page`, nhánh chính chỉ còn README** → `git clone` cũ trong README
+      tryon hỏng; commit 7818397 vẫn lấy được theo mã (`git fetch --depth 1 … <sha>`), detectron2/densepose giống hệt bản local. Có thể
+      bị GitHub dọn mất → giữ `~/vton_bench/catvton_src`.
+    - Kiểm: chạy 3 service native từ thư mục mới → smoke **13/13 PASS**; `check_search_api.py` 0 lỗi; `build_search_index.py` (đọc
+      `data/pairs_final_all.jsonl`) ra index giống hệt bản đang chạy (ids/meta/vecs); py_compile mọi script đã sửa. Docker: image chatbot
+      (256 MB) chạy thật → smoke chat 4/4 PASS, container mạng `fashion-store_fashion-network` gọi được `host.docker.internal:8003`, IP LAN
+      không vào được. **Image tryon/search CHƯA build xong:** Docker ở `/` (trống ~10 GB), dùng builder cũ (không có buildx) + containerd
+      snapshotter nên build tryon cần ~15 GB → bước pip đã cài xong hết nhưng hết chỗ lúc commit layer, đã dọn. Search (torch cu128) còn to
+      hơn, chưa thử. Image nằm ở `/var/lib/containerd` (dockerd dùng containerd hệ thống, snapshotter) → phải chuyển root của containerd
+      (`/etc/containerd/config.toml`: `root = "/home/containerd"`) và `data-root` của Docker sang /home (cần sudo), rồi build + chạy thử 2 image GPU.
 
 ## 6. Nguyên tắc làm việc (áp dụng cho mọi phiên, mọi AI đọc file này)
 

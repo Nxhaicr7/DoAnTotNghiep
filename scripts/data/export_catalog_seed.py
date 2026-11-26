@@ -5,10 +5,10 @@ Chạy:  python3 scripts/data/export_catalog_seed.py [--image-base http://localh
   → train_data/catalog_seed_ai.sql. Nạp SAU seed gốc 02-catalog-seed.sql của backend (dùng lại danh mục cat-* và size-* của nó):
   docker compose exec -T catalog-postgres psql -U root -d catalog_database < catalog_seed_ai.sql
 Ảnh: product_image.url = image-base + đường dẫn ảnh trong product_images.zip (scripts/data/export_product_images.py) → giải nén
-  rồi chép lên MinIO đúng tiền tố đó, cho phép đọc công khai (xem services/README.md).
+  rồi chép lên MinIO đúng tiền tố đó, cho phép đọc công khai (xem ai-services/README.md).
 
 Dữ liệu tự đặt (crawl không có — chỉ để web demo chạy được, ghi rõ trong báo cáo):
-  - size: mọi sản phẩm bán các size của bảng size chung (services/chatbot/data/size_guide.json, nam S–XXL, nữ S–XL); bảng size
+  - size: mọi sản phẩm bán các size của bảng size chung (ai-services/chatbot-service/data/size_guide.json, nam S–XXL, nữ S–XL); bảng size
     này được nạp thành 4 size_chart để API gợi ý size của backend và chatbot dùng CÙNG một bảng (đầm, bộ đồ → bảng áo).
   - tồn kho 30–120 mỗi size (cố định theo id), khối lượng/kích thước gói hàng theo loại đồ, trạng thái PUBLISHED.
 Chạy lại nhiều lần an toàn (ON CONFLICT DO NOTHING).
@@ -20,7 +20,7 @@ import re
 import unicodedata
 
 PRODUCTS = "train_data/products.jsonl"
-SIZE_GUIDE = "services/chatbot/data/size_guide.json"
+SIZE_GUIDE = "ai-services/chatbot-service/data/size_guide.json"
 OUT = "train_data/catalog_seed_ai.sql"
 GENDER = {"M": "MEN", "F": "WOMEN"}
 CATEGORY = {"T_SHIRT": "cat-thun", "SHIRT": "cat-so-mi", "POLO": "cat-polo", "HOODIE": "cat-hoodie", "SWEATER": "cat-hoodie",

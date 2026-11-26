@@ -33,7 +33,7 @@ for tag, unet in (("orig", None), ("ft", a.ft)):
         continue
     import torch
     from PIL import Image
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))  # tryon.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))  # tryon.py
     from tryon import TryOn
     tr = TryOn(unet_dir=unet)
     for it in items:

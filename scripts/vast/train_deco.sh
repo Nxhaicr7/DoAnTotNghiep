@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fine-tune DeCo-VTON trên máy Vast (GPU ≥ 40 GB, VD A6000/L40S/A100/H100; KHÔNG RTX 50xx nếu torch không hỗ trợ).
 # Ở máy local (gốc repo): python3 scripts/train/select_balanced.py train_data/deco512   (tạo index_train.jsonl), rồi đẩy code + dữ liệu đã chuẩn bị (prep_deco_data.py, ~1 GB):
-#   rsync -avz -e "ssh -p <PORT>" scripts/train services/tryon/shape_mask.py scripts/vast/train_deco.sh root@<IP>:/workspace/code/
+#   rsync -avz -e "ssh -p <PORT>" scripts/train ai-services/tryon-service/shape_mask.py scripts/vast/train_deco.sh root@<IP>:/workspace/code/
 #   rsync -avz -e "ssh -p <PORT>" train_data/deco512 root@<IP>:/workspace/data/
 # Trên máy Vast:  tmux new -s ft 'bash /workspace/code/train_deco.sh 2>&1 | tee /workspace/ft.log'
 # Biến: STEPS (mặc định 2000), BS (16), ACCUM (2), SMOKE=1 (20 bước thử trước), RUN (tên thư mục runs/, mặc định ft1),
@@ -17,9 +17,9 @@ if [ ! -d venv ]; then
   git clone -q https://github.com/Levinna/DeCo-VTON.git
   uv pip install --python venv/bin/python --no-deps -e DeCo-VTON
 fi
-# train_deco.py tìm shape_mask.py ở ../../services/tryon so với chính nó → dựng đúng cấu trúc thư mục
-mkdir -p repo/scripts repo/services/tryon
-cp -r code/train repo/scripts/ && cp code/shape_mask.py repo/services/tryon/
+# train_deco.py tìm shape_mask.py ở ../../ai-services/tryon-service so với chính nó → dựng đúng cấu trúc thư mục
+mkdir -p repo/scripts repo/ai-services/tryon-service
+cp -r code/train repo/scripts/ && cp code/shape_mask.py repo/ai-services/tryon-service/
 PY=venv/bin/python
 if [ "${SMOKE:-1}" = "1" ]; then
   $PY repo/scripts/train/train_deco.py --data ${DATA:-data/deco512} --out runs/smoke --steps 20 --bs $BS --accum 1 --save_every 100000

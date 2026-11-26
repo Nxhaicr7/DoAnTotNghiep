@@ -13,7 +13,7 @@ import time
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SAMPLES = os.path.join(HERE, "..", "services", "tryon", "samples")
+SAMPLES = os.path.join(HERE, "..", "ai-services", "tryon-service", "samples")
 URL = {"tryon": os.environ.get("TRYON_URL", "http://localhost:8001"),
        "search": os.environ.get("SEARCH_URL", "http://localhost:8002"),
        "chat": os.environ.get("CHAT_URL", "http://localhost:8003")}

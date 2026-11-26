@@ -23,7 +23,7 @@ ap.add_argument("--aristino", type=int, default=830, help="≈ 1/3 phần nam: (
 ap.add_argument("--max_mask", type=float, default=0.75)
 ap.add_argument("--max_female", type=int, default=3500)
 ap.add_argument("--max_skirt_short", type=int, default=450, help="chân váy + short nữ; giữ tỉ lệ ~20%% lower như ft1 (đích là chân trần)")
-ap.add_argument("--pairs", default="pairs_final_all.jsonl")
+ap.add_argument("--pairs", default="data/pairs_final_all.jsonl")
 a = ap.parse_args()
 rows = [json.loads(l) for l in open(f"{a.root}/index.jsonl")]
 pkey = lambda p: f"{p['source']}_{p['id']}_{os.path.basename(p['person'])[:-4]}_{os.path.basename(p['cloth'])[:-4]}"

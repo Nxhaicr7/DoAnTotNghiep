@@ -11,7 +11,7 @@ Chạy: ~/vton_bench/.venv_cat/bin/python scripts/data/body_coverage.py out.json
 """
 import glob, json, os, sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/tryon"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/tryon-service"))
 import numpy as np
 from PIL import Image
 

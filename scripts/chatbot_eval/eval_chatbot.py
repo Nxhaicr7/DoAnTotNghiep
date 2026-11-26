@@ -30,7 +30,7 @@ import re
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../services/chatbot"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/chatbot-service"))
 from fastapi.testclient import TestClient  # noqa: E402
 
 import app as A  # noqa: E402
