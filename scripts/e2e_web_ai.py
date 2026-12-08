@@ -60,15 +60,59 @@ with sync_playwright() as p:
         page.goto(BASE + "/", wait_until="networkidle"); shot(page, "01_home")
 
     def search_text():
-        page.goto(BASE + "/search?q=" + "áo sơ mi trắng nam công sở", wait_until="networkidle")
-        page.wait_for_selector("a[href^='/products/']", timeout=20000)
-        n = page.locator("main a[href^='/products/']").count(); note(f"       số link sp trên trang tìm chữ: {n}")
+        # Một ô tìm kiếm: /products gọi song song AI + tìm theo tên, catalog lọc danh sách id ứng viên
+        with page.expect_response(lambda r: "/ai/search/text" in r.url and r.status == 200, timeout=20000), \
+             page.expect_response(lambda r: "advance-search" in r.url and "ids=" in r.url and r.status == 200, timeout=20000):
+            page.goto(BASE + "/products?q=" + "áo len cổ lọ màu kem", wait_until="networkidle")
+        page.wait_for_selector("main a[href^='/products/']", timeout=20000)
+        note("       " + page.get_by_text("Kết quả cho", exact=False).first.inner_text()[:120])
         shot(page, "02_search_text")
 
+    def search_filter_sort():
+        page.goto(BASE + "/products?q=" + "áo len cổ lọ màu kem" + "&maxPrice=1000000&sort=basePrice,asc", wait_until="networkidle")
+        page.wait_for_selector("main a[href^='/products/']", timeout=20000)
+        ids = [h.split("/products/")[1] for h in page.locator("main a[href^='/products/']").evaluate_all("els => els.map(e => e.getAttribute('href'))")]
+        ids = list(dict.fromkeys(ids))
+        prices = []
+        for pid in ids:
+            d = page.request.get(BASE + f"/api/v1/products/{pid}").json()["data"]
+            prices.append(d["basePrice"])
+        assert all(x <= 1000000 for x in prices), prices
+        assert prices == sorted(prices), prices
+        note(f"       lọc giá ≤ 1tr + sắp tăng dần: {len(prices)} sp, giá {prices[:5]}…")
+        shot(page, "02b_search_filter_sort")
+
+    def search_exact_name():
+        name = page.request.get(BASE + f"/api/v1/products/{PID}").json()["data"]["name"]
+        page.goto(BASE + "/products", wait_until="networkidle")
+        page.get_by_placeholder("Tìm sản phẩm…").fill(name)
+        page.get_by_placeholder("Tìm sản phẩm…").press("Enter")
+        page.wait_for_selector("main a[href^='/products/']", timeout=20000); page.wait_for_load_state("networkidle")
+        first = page.locator("main a[href^='/products/']").first.get_attribute("href")
+        assert first.endswith("/" + PID), (name, first)
+        note(f"       gõ đúng tên «{name[:40]}» → sp đầu tiên đúng {PID}")
+        shot(page, "02c_search_exact_name")
+
     def search_image():
-        page.locator("label[title='Tìm bằng ảnh'] input[type=file]").set_input_files(str(SAMPLES / "cloth.jpg"))
-        page.wait_for_load_state("networkidle"); page.wait_for_timeout(1500)
+        page.goto(BASE + "/products", wait_until="networkidle")
+        with page.expect_response(lambda r: "/ai/search/image" in r.url and r.status == 200, timeout=20000):
+            page.locator("label[title='Tìm bằng ảnh'] input[type=file]").first.set_input_files(str(SAMPLES / "cloth.jpg"))
+        page.get_by_text("Sản phẩm giống ảnh của bạn", exact=False).first.wait_for(timeout=20000)
+        page.wait_for_selector("main a[href^='/products/']", timeout=20000); page.wait_for_timeout(1000)
+        assert "/products?image=" in page.url, page.url
         shot(page, "03_search_image")
+        # chọn ảnh thứ hai ngay trên trang kết quả: lưới phải đổi theo ảnh mới (không giữ kết quả ảnh cũ)
+        first_before = page.locator("main a[href^='/products/']").first.get_attribute("href")
+        with page.expect_response(lambda r: "/ai/search/image" in r.url and r.status == 200, timeout=20000):
+            page.locator("label[title='Tìm bằng ảnh'] input[type=file]").first.set_input_files(str(SAMPLES / "person.jpg"))
+        page.wait_for_load_state("networkidle"); page.wait_for_timeout(1000)
+        first_after = page.locator("main a[href^='/products/']").first.get_attribute("href")
+        assert first_after != first_before, (first_before, first_after)
+        note(f"       tìm ảnh lần 2: sp đầu đổi {first_before} → {first_after}")
+
+    def old_search_redirect():
+        page.goto(BASE + "/search?q=" + "quần âu nam", wait_until="networkidle")
+        assert "/products?q=" in page.url, page.url
 
     def detail_recs():
         page.goto(BASE + f"/products/{PID}", wait_until="networkidle"); shot(page, "04_product_detail")
@@ -157,7 +201,9 @@ with sync_playwright() as p:
         note(f"       chatbot trả lời sau {time.time()-t:.1f}s, thẻ sp: {panel.locator('a[href^=\"/products/\"]').count()}")
         shot(page, "14_chat")
 
-    for name, fn in [("home", home), ("search_text", search_text), ("search_image", search_image),
+    for name, fn in [("home", home), ("search_text", search_text), ("search_filter_sort", search_filter_sort),
+                     ("search_exact_name", search_exact_name), ("search_image", search_image),
+                     ("old_search_redirect", old_search_redirect),
                      ("detail_recs", detail_recs), ("quick_search", quick_search),
                      ("quick_search_fallback", quick_search_fallback), ("logged_out_guards", logged_out_guards),
                      ("login", login), ("tryon_upper", tryon_upper), ("tryon_pants", tryon_pants),

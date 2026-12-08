@@ -9,7 +9,7 @@ Chạy: python3 scripts/tryon_eval/gate_metrics.py results/gate_ft1 orig final
 import json, sys
 
 gate, tags = sys.argv[1], sys.argv[2:]
-items = [json.loads(l) for l in open("/home/nxhai/vton_bench/wild150.jsonl")]
+items = [json.loads(l) for l in open("scripts/bench/vton_bench/wild150.jsonl")]
 kind = json.load(open("results/tryon_shape_mask/labels_kind_hem.json"))
 sleeve = json.load(open("results/tryon_shape_mask/labels_sleeve_upper.json"))
 cov = json.load(open(f"{gate}/body_coverage.json"))
