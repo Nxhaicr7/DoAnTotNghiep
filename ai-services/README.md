@@ -58,7 +58,7 @@ Script đánh giá nằm ở `scripts/` (`tryon_eval/`, `chatbot_eval/`, `check_
 6. **Dữ liệu người dùng:** service thử đồ KHÔNG lưu ảnh (xử lý trong bộ nhớ). Chatbot ghi log từng lượt (gồm câu khách gõ) vào
    `logs/chat_log.jsonl` của chatbot (đổi bằng `CHAT_LOG`) để đánh giá/truy vết; lịch sử phiên chỉ nằm trong RAM.
 
-## 2. Nạp 6.116 sản phẩm vào catalog-service (đã chốt: catalog dùng dữ liệu sản phẩm của nhóm AI)
+## 2. Nạp 6.020 sản phẩm vào catalog-service (đã chốt: catalog dùng dữ liệu sản phẩm của nhóm AI)
 
 ```bash
 python3 scripts/data/export_catalog_seed.py          # → train_data/catalog_seed_ai.sql (12 MB)
@@ -73,8 +73,9 @@ mc mirror anh local/fashion-media/ai-products
 mc anonymous set download local/fashion-media/ai-products
 ```
 
-Seed gồm: 6.116 sp (PUBLISHED, `product_type`, `gender` MEN/WOMEN, giá VND, 839 thương hiệu, 16.738 ảnh — ảnh trải phẳng là ảnh
-chính, tiếp theo là ảnh người mẫu), 26.203 biến thể theo size + tồn kho, 4 bảng size chung. Size, tồn kho (30–120/size), khối lượng gói
+Seed gồm: 6.020 sp (PUBLISHED, `product_type`, `gender` MEN/WOMEN, giá VND, 821 thương hiệu, 16.504 ảnh — ảnh trải phẳng là ảnh
+chính, tiếp theo là ảnh người mẫu), 25.799 biến thể theo size + tồn kho, 4 bảng size chung; 96 sp có ảnh dataset lỗi
+(`data/catalog_hidden_2026-12-03.json`) không đưa lên web, nếu DB đã có thì chuyển ARCHIVED. Size, tồn kho (30–120/size), khối lượng gói
 hàng là số TỰ ĐẶT cho demo (dữ liệu crawl không có). Đã kiểm: nạp vào Postgres 16 sau migration V1–V40 + seed gốc → không lỗi ràng buộc.
 Đổi địa chỉ ảnh: `--image-base`.
 **CHƯA kiểm phía Java** (nhóm AI chưa chạy catalog-service trên DB này) — sau khi nạp, backend kiểm: `GET /api/v1/products` và trang chi
