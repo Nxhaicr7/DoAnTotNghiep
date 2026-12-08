@@ -8,8 +8,9 @@ nên LLM không thể bịa ra sản phẩm.
 
 ## Chuẩn bị
 
-- `data/products.jsonl`: dữ liệu 6.116 sản phẩm (cùng bộ đã nạp vào catalog-service, cùng id).
-- `.env`: chép từ `.env.example`, điền `OPENAI_API_KEY`.
+- `data/products.jsonl`: dữ liệu 6.020 sản phẩm (cùng bộ đã nạp vào catalog-service, cùng id).
+- `.env`: chép từ `.env.example`, điền `OPENAI_API_KEY`. Điền thêm `GEMINI_API_KEY` để khi OpenAI lỗi thì tự chuyển sang Gemini
+  (`CHAT_FALLBACK_MODEL`, mặc định `gemini-flash-latest`); trường `model` trong phản hồi cho biết model nào đã trả lời.
 - search-service phải đang chạy ở `SEARCH_URL`.
 
 ```bash
@@ -36,7 +37,7 @@ Trả về `{answer, product_ids, dropped_product_ids, tool_calls, model, second
 - `product_ids`: sản phẩm cần hiện dạng thẻ (tối đa 8). Backend kiểm lại giá, tồn kho, trạng thái trước khi hiển thị.
 - `dropped_product_ids`: id LLM đưa ra nhưng bị server loại (để theo dõi).
 
-Lỗi: 400 khi `message` rỗng; 503 khi OpenAI lỗi hoặc mất mạng (backend nên ẩn khung chat và báo thử lại sau).
+Lỗi: 400 khi `message` rỗng; 503 khi OpenAI lỗi hoặc mất mạng (và Gemini dự phòng, nếu có, cũng lỗi) (backend nên ẩn khung chat và báo thử lại sau).
 
 **`DELETE /chat/{session_id}`** xoá lịch sử phiên. Phiên không hoạt động 2 giờ tự xoá. **`GET /health`**.
 
