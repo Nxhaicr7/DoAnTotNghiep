@@ -1,4 +1,4 @@
-"""Phương án A (PROJECT_STATUS mục 48): xuất 6.116 sản phẩm của train_data/products.jsonl thành file SQL seed cho catalog-service
+"""Phương án A (PROJECT_STATUS mục 48): xuất 6.020 sản phẩm của train_data/products.jsonl thành file SQL seed cho catalog-service
 (Postgres catalog_database của backend), GIỮ NGUYÊN id sản phẩm = product_id của service AI → không cần bảng đối chiếu id.
 
 Chạy:  python3 scripts/data/export_catalog_seed.py [--image-base http://localhost:9000/fashion-media/ai-products/]
@@ -10,7 +10,8 @@ Chạy:  python3 scripts/data/export_catalog_seed.py [--image-base http://localh
 Dữ liệu tự đặt (crawl không có — chỉ để web demo chạy được, ghi rõ trong báo cáo):
   - size: mọi sản phẩm bán các size của bảng size chung (ai-services/chatbot-service/data/size_guide.json, nam S–XXL, nữ S–XL); bảng size
     này được nạp thành 4 size_chart để API gợi ý size của backend và chatbot dùng CÙNG một bảng (đầm, bộ đồ → bảng áo).
-  - tồn kho 30–120 mỗi size (cố định theo id), khối lượng/kích thước gói hàng theo loại đồ, trạng thái PUBLISHED.
+  - tồn kho 30–120 mỗi size (cố định theo id), khối lượng/kích thước gói hàng theo loại đồ, trạng thái PUBLISHED;
+    sp AI có trong DB mà không còn trong products.jsonl (bị ẩn) → ARCHIVED.
 Chạy lại nhiều lần an toàn (ON CONFLICT DO NOTHING).
 """
 import argparse
@@ -115,6 +116,9 @@ def main():
                               "base_price", "thumbnail_url", "size_chart_id", "weight", "length", "width", "height"], products,
                update_existing=True)
         f.write("UPDATE product SET published_at = now() WHERE brand_id LIKE 'brand-ai-%' AND published_at IS NULL;\n\n")
+        # Sp AI đã nạp từ trước nhưng nay bị ẩn (không còn trong products.jsonl, PROJECT_STATUS mục 61) → gỡ khỏi web.
+        f.write("UPDATE product SET status = 'ARCHIVED' WHERE brand_id LIKE 'brand-ai-%' AND NOT (id = ANY(ARRAY[\n"
+                + ",".join(sql(r[0]) for r in products) + "\n]));\n\n")
         insert(f, "product_image", ["id", "product_id", "url", "alt_text", "display_order", "sort_order", "is_primary"], images,
                update_existing=True)
         insert(f, "product_variant", ["id", "product_id", "size", "sku", "price", "active", "option_signature", "display_name",

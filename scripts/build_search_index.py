@@ -24,7 +24,7 @@ rows, vecs = [json.loads(l) for l in open(a.pairs)], torch.load(a.vecs)
 prods = {p["id"]: p for p in map(json.loads, open(a.products))}
 seen, keep = set(), []
 for i, r in enumerate(rows):  # một sản phẩm có nhiều dòng (khác ảnh người mẫu), mỗi ảnh sản phẩm chỉ giữ một lần
-    if (r["id"], r["cloth"]) not in seen:
+    if r["id"] in prods and (r["id"], r["cloth"]) not in seen:  # sp bị ẩn khỏi web không có trong products.jsonl
         seen.add((r["id"], r["cloth"]))
         keep.append(i)
 meta = {}

@@ -1,4 +1,5 @@
-"""Dựng file dữ liệu sản phẩm DUY NHẤT của web: train_data/products.jsonl (1 dòng = 1 sản phẩm, 6.116 sp).
+"""Dựng file dữ liệu sản phẩm DUY NHẤT của web: train_data/products.jsonl (1 dòng = 1 sản phẩm, 6.020 sp).
+Bỏ 96 sp có ảnh dataset lỗi trong data/catalog_hidden_2026-12-03.json (PROJECT_STATUS mục 61).
 
 Nguồn: pairs_final_all.jsonl (ảnh, loại, giới tính — đúng bộ sản phẩm của index tìm kiếm) + meta crawl gốc của từng shop
 (giá, màu, size, mô tả). Ghép theo (source, id) — id số của các shop khác nhau có thể trùng nhau.
@@ -20,6 +21,7 @@ import os
 import re
 
 PAIRS = "data/pairs_final_all.jsonl"
+HIDDEN = "data/catalog_hidden_2026-12-03.json"  # sp có ảnh dataset lỗi → không đưa lên web (PROJECT_STATUS mục 61)
 OUT = "train_data/products.jsonl"
 NAMES_VI = "train_data/product_names_vi.json"
 KRW_TO_VND = 18  # tỉ giá cố định để quy đổi giá shop Hàn (ghi rõ trong price_note)
@@ -89,8 +91,11 @@ def main():
     meta = load_meta()
     names_vi = json.load(open(NAMES_VI)) if os.path.exists(NAMES_VI) else {}
     rows = [json.loads(l) for l in open(PAIRS)]
+    hidden = {(h["source"], h["id"]) for h in json.load(open(HIDDEN))}
     prods = {}
     for r in rows:
+        if (r["source"], r["id"]) in hidden:
+            continue
         key = (r["source"], r["id"])
         p = prods.get(key)
         if p is None:

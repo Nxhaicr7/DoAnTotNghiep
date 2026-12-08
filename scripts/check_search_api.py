@@ -20,8 +20,10 @@ from siglip_catalog_check import CAT_Q, LOOK_Q  # noqa: E402
 
 API = "http://localhost:8002"
 rows = [json.loads(l) for l in open("data/pairs_final_all.jsonl")]
-meta = {r["id"]: r for r in reversed(rows)}  # dòng đầu tiên của mỗi sản phẩm
 prods = {p["id"]: p for p in map(json.loads, open("train_data/products.jsonl"))}  # product_type, giới tính của service
+KEEP = [i for i, r in enumerate(rows) if r["id"] in prods]  # bỏ sp bị ẩn khỏi web (không có trong index của service)
+rows = [rows[i] for i in KEEP]
+meta = {r["id"]: r for r in reversed(rows)}  # dòng đầu tiên của mỗi sản phẩm
 fails = 0
 
 
@@ -35,7 +37,7 @@ def check(ok, msg):
 M = "runs/siglip/so400m_all/merged"
 proc = AutoProcessor.from_pretrained(M)
 m = AutoModel.from_pretrained(M, dtype=torch.float16).cuda().eval()
-img = torch.load("train_data/siglip/catalog_siglip2-so400m-patch14-384.pt").cuda().float()
+img = torch.load("train_data/siglip/catalog_siglip2-so400m-patch14-384.pt")[KEEP].cuda().float()
 queries = [q for q, _, _ in CAT_Q] + LOOK_Q
 with torch.no_grad():
     ids = proc(text=[q.lower() for q in queries], padding="max_length", max_length=64, truncation=True,
