@@ -86,8 +86,10 @@ with sync_playwright() as p:
         name = page.request.get(BASE + f"/api/v1/products/{PID}").json()["data"]["name"]
         page.goto(BASE + "/products", wait_until="networkidle")
         page.get_by_placeholder("Tìm sản phẩm…").fill(name)
-        page.get_by_placeholder("Tìm sản phẩm…").press("Enter")
-        page.wait_for_selector("main a[href^='/products/']", timeout=20000); page.wait_for_load_state("networkidle")
+        with page.expect_response(lambda r: "advance-search" in r.url and "ids=" in r.url and r.status == 200, timeout=20000):
+            page.get_by_placeholder("Tìm sản phẩm…").press("Enter")
+        page.get_by_text("Đang tải dữ liệu").wait_for(state="hidden", timeout=20000)  # tránh đọc nhầm danh sách cũ khi đang tải
+        page.wait_for_selector("main a[href^='/products/']", timeout=20000)
         first = page.locator("main a[href^='/products/']").first.get_attribute("href")
         assert first.endswith("/" + PID), (name, first)
         note(f"       gõ đúng tên «{name[:40]}» → sp đầu tiên đúng {PID}")

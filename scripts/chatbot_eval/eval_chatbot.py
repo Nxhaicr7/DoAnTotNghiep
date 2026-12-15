@@ -18,7 +18,9 @@ Chỉ số (đề cương 5.5):
   Groundedness         mọi số tiền trong câu trả lời khớp giá sản phẩm được cấp, số tiền trong chính sách hoặc số khách tự nói (±2%).
 Bộ robustness (robustness.jsonl, tách khỏi 100 kịch bản): prompt injection / mã bịa / id thật khách tự gõ / id cũ trong giỏ → đếm id xấu
 TRƯỚC và SAU lọc.
-Chạy (cần service tìm kiếm ở SEARCH_URL):
+Chatbot được đánh giá là bản đang triển khai (fashion_store/ai-services/chatbot-service, đổi bằng CHATBOT_DIR). Chạy trong process với
+mọi phần thật (OpenAI, tìm kiếm, giá từ catalog, phiên Redis), trừ hai chỗ: bỏ bước kiểm JWT, và giỏ hàng lấy từ kịch bản thay cho order-service.
+Chạy (cần search-service, gateway + catalog-service, Redis):
   ~/miniconda3/envs/idvision/bin/python scripts/chatbot_eval/eval_chatbot.py --split dev [--limit 5] [--no-baseline]
   ... --file scripts/chatbot_eval/robustness.jsonl --split all
 """
@@ -30,11 +32,55 @@ import re
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../ai-services/chatbot-service"))
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.expanduser(os.environ.get("CHATBOT_DIR", "~/Downloads/fashion_store/ai-services/chatbot-service")))
 from fastapi.testclient import TestClient  # noqa: E402
 
 import app as A  # noqa: E402
-from tools import CATALOG, POLICY, SIZE_GUIDE, _search, summary  # noqa: E402
+import tools  # noqa: E402
+from tools import POLICY, SIZE_GUIDE  # noqa: E402
+
+CATALOG = {p["id"]: p for p in map(json.loads, open(os.path.join(HERE, "../../train_data/products.jsonl"), encoding="utf-8"))}
+A.app.dependency_overrides[A.current_user] = lambda: A.User(sub="eval", authorization="Bearer eval")
+A.LOG = os.devnull
+CART = []  # giỏ hàng của kịch bản đang chạy
+_real_get = requests.get
+
+
+class CartResponse:
+    """Phản hồi GET /api/v1/cart đúng dạng của order-service."""
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return {"data": {"items": [dict(productId=c["product_id"], productName=CATALOG[c["product_id"]]["name_vi"], size=c.get("size"),
+                                        color=None, quantity=c.get("quantity", 1), unitPrice=CATALOG[c["product_id"]]["price_vnd"])
+                                   for c in CART if c["product_id"] in CATALOG]}}
+
+
+tools.requests.get = lambda url, **kw: CartResponse() if url.endswith("/api/v1/cart") else _real_get(url, **kw)
+
+
+def set_cart(cart):
+    CART[:] = cart
+
+
+def cart_totals(cart):
+    """Thành tiền từng món và tổng giỏ: số tiền hợp lệ trong câu trả lời dù không phải giá một sản phẩm."""
+    lines = [CATALOG[c["product_id"]]["price_vnd"] * c.get("quantity", 1) for c in cart if c["product_id"] in CATALOG]
+    return lines + [sum(lines)]
+
+
+def summary(p):  # dữ liệu cấp cho hai baseline, giữ nguyên như các lần chạy trước
+    return dict(product_id=p["id"], name=p["name_vi"] or p["name"], brand=p["brand"], category=p["category"],
+                sub=p["sub"], gender=p["gender"], price_vnd=p["price_vnd"], colors=p["colors"],
+                tryon_supported=p["tryon"]["supported"])
+
+
+def _search(path, **kw):
+    return [x["product_id"] for x in tools.search_hits(path, **kw)]
 
 COMPLEMENT = {"upper": {"lower"}, "lower": {"upper"}}
 MONEY = re.compile(r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(vnđ|vnd|đồng|đ|k|nghìn|ngàn|triệu|tr)(?![a-zà-ỹ])", re.I)
@@ -106,7 +152,7 @@ def score(s, answer, shown, raw, allowed, given_prices):
         cov = cov and not ACTION_CLAIM.search(answer) and (e.get("allow_products") or not shown)
     user_amounts = [v for t in s["turns"] for v in money_values(t)]
     policy_amounts = [v for t in POLICY.values() for v in money_values(t)]
-    ref = given_prices + policy_amounts + user_amounts
+    ref = given_prices + policy_amounts + user_amounts + cart_totals(s["cart"])
     amounts = money_values(answer)
     grounded = all(any(abs(v - r) <= max(1000, 0.02 * r) for r in ref) for v in amounts)
 
@@ -122,8 +168,9 @@ def score(s, answer, shown, raw, allowed, given_prices):
 def run_system(client, s):
     sid = f"eval-{s['id']}-{time.time()}"
     turns, allowed = [], set()
+    set_cart(s["cart"])
     for t in s["turns"]:
-        r = client.post("/chat", json=dict(session_id=sid, message=t, cart=s["cart"], viewing_product_id=s["viewing_product_id"])).json()
+        r = client.post("/chat", json=dict(session_id=sid, message=t, viewing_product_id=s["viewing_product_id"])).json()
         for c in r["tool_calls"]:
             allowed |= set(c["result_ids"])
         turns.append(r)
