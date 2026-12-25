@@ -1,4 +1,4 @@
-                                
+ 
 
 # Đồ án tốt nghiệp — phần AI (thử đồ ảo, tìm kiếm thời trang, chatbot)
 
@@ -47,17 +47,24 @@ cd ~/Downloads/fashion_store/ai-services/tryon-service
 cd ~/Downloads/fashion_store/apps/storefront && npm run dev
 ```
 
+Chạy 1 câu lệnh
+cd ~/Downloads/DoAnTotNghiep
+./scripts/chay_web.sh                # bật hết: docker + 3 service AI + storefront
+./scripts/chay_web.sh --backoffice   # thêm giao diện quản trị :5173 (vào ở :8084)
+./scripts/tat_web.sh                 # tắt hết, kể cả docker (dùng stop, không xoá dữ liệu)
+./scripts/tat_web.sh --giu-docker    # chỉ tắt AI + frontend, docker vẫn chạy
+
 Mở **http://localhost:8083** (không mở :3000, đăng nhập đi qua BFF).
 `--host 0.0.0.0` là bắt buộc: gateway trong docker gọi ra máy qua `host.docker.internal`.
 
 ### Tài khoản đăng nhập (dev, khai báo trong `fashion_store/platform/keycloak/realm-fashion-store.json`)
 
-| Vai trò | Tài khoản | Mật khẩu | Vào ở đâu |
-|---|---|---|---|
-| Khách hàng | `customer@fashion.local` | `Customer@12345` | Storefront http://localhost:8083 |
-| Khách hàng khác | `nguyen.van.an@fashion.local`, `tran.thi.binh@fashion.local`, … | `User@12345` | Storefront :8083 |
-| Admin | `admin@fashion.local` | `Admin@12345` | Backoffice http://localhost:8084 (lần đầu bắt thiết lập OTP) |
-| Nhân viên | `nhanvien@fashion.local` | `Staff@12345` | Backoffice :8084 |
+| Vai trò           | Tài khoản                                                          | Mật khẩu         | Vào ở đâu                                                      |
+| ------------------ | -------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------ |
+| Khách hàng       | `customer@fashion.local`                                           | `Customer@12345` | Storefront http://localhost:8083                                   |
+| Khách hàng khác | `nguyen.van.an@fashion.local`, `tran.thi.binh@fashion.local`, … | `User@12345`     | Storefront :8083                                                   |
+| Admin              | `admin@fashion.local`                                              | `Admin@12345`    | Backoffice http://localhost:8084 (lần đầu bắt thiết lập OTP) |
+| Nhân viên        | `nhanvien@fashion.local`                                           | `Staff@12345`    | Backoffice :8084                                                   |
 
 Backoffice cần chạy thêm giao diện: `cd ~/Downloads/fashion_store/apps/backoffice && npm run dev` (:5173). Phần AI không có màn hình
 trong backoffice. Keycloak admin console: http://localhost:8180 (tài khoản lấy từ `KEYCLOAK_ADMIN_USERNAME` /
