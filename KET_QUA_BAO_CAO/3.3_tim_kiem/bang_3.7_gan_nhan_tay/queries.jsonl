@@ -1,0 +1,121 @@
+{"id": "m000", "query": "áo sơ mi nam", "group": "loai_gioi_tinh"}
+{"id": "m001", "query": "áo sơ mi nữ", "group": "loai_gioi_tinh"}
+{"id": "m002", "query": "áo thun nam", "group": "loai_gioi_tinh"}
+{"id": "m003", "query": "áo thun nữ", "group": "loai_gioi_tinh"}
+{"id": "m004", "query": "áo khoác nam", "group": "loai_gioi_tinh"}
+{"id": "m005", "query": "áo khoác nữ", "group": "loai_gioi_tinh"}
+{"id": "m006", "query": "quần jean nam", "group": "loai_gioi_tinh"}
+{"id": "m007", "query": "quần jean nữ", "group": "loai_gioi_tinh"}
+{"id": "m008", "query": "quần tây nam", "group": "loai_gioi_tinh"}
+{"id": "m009", "query": "quần short nữ", "group": "loai_gioi_tinh"}
+{"id": "m010", "query": "chân váy", "group": "loai_gioi_tinh"}
+{"id": "m011", "query": "đầm nữ", "group": "loai_gioi_tinh"}
+{"id": "m012", "query": "áo len nữ", "group": "loai_gioi_tinh"}
+{"id": "m013", "query": "áo polo nam", "group": "loai_gioi_tinh"}
+{"id": "m014", "query": "áo hoodie", "group": "loai_gioi_tinh"}
+{"id": "m015", "query": "quần ống rộng nữ", "group": "loai_gioi_tinh"}
+{"id": "m016", "query": "áo blazer nữ", "group": "loai_gioi_tinh"}
+{"id": "m017", "query": "quần kaki nam", "group": "loai_gioi_tinh"}
+{"id": "m018", "query": "áo sơ mi trắng nam", "group": "mau_sac"}
+{"id": "m019", "query": "áo thun đen trơn", "group": "mau_sac"}
+{"id": "m020", "query": "quần jean xanh nhạt", "group": "mau_sac"}
+{"id": "m021", "query": "chân váy đen", "group": "mau_sac"}
+{"id": "m022", "query": "đầm đỏ", "group": "mau_sac"}
+{"id": "m023", "query": "áo len màu be", "group": "mau_sac"}
+{"id": "m024", "query": "áo khoác màu nâu", "group": "mau_sac"}
+{"id": "m025", "query": "quần tây xám", "group": "mau_sac"}
+{"id": "m026", "query": "áo sơ mi xanh dương nhạt", "group": "mau_sac"}
+{"id": "m027", "query": "áo hồng nữ", "group": "mau_sac"}
+{"id": "m028", "query": "quần màu kem", "group": "mau_sac"}
+{"id": "m029", "query": "áo khoác xanh navy", "group": "mau_sac"}
+{"id": "m030", "query": "đầm trắng", "group": "mau_sac"}
+{"id": "m031", "query": "áo len xanh lá", "group": "mau_sac"}
+{"id": "m032", "query": "chân váy màu nâu", "group": "mau_sac"}
+{"id": "m033", "query": "áo thun màu vàng", "group": "mau_sac"}
+{"id": "m034", "query": "quần đen ống suông", "group": "mau_sac"}
+{"id": "m035", "query": "áo sơ mi kẻ sọc xanh trắng", "group": "mau_sac"}
+{"id": "m036", "query": "áo màu tím", "group": "mau_sac"}
+{"id": "m037", "query": "áo khoác màu olive", "group": "mau_sac"}
+{"id": "m038", "query": "đầm hoa nhí", "group": "mau_sac"}
+{"id": "m039", "query": "áo sơ mi caro", "group": "mau_sac"}
+{"id": "m040", "query": "chân váy kẻ caro", "group": "mau_sac"}
+{"id": "m041", "query": "áo len sọc ngang", "group": "mau_sac"}
+{"id": "m042", "query": "áo sơ mi linen", "group": "chat_lieu"}
+{"id": "m043", "query": "áo khoác da", "group": "chat_lieu"}
+{"id": "m044", "query": "áo len cashmere", "group": "chat_lieu"}
+{"id": "m045", "query": "quần jean denim đậm", "group": "chat_lieu"}
+{"id": "m046", "query": "áo khoác dạ dáng dài", "group": "chat_lieu"}
+{"id": "m047", "query": "chân váy da", "group": "chat_lieu"}
+{"id": "m048", "query": "áo khoác nỉ", "group": "chat_lieu"}
+{"id": "m049", "query": "áo sơ mi lụa nữ", "group": "chat_lieu"}
+{"id": "m050", "query": "quần nhung", "group": "chat_lieu"}
+{"id": "m051", "query": "áo khoác jean", "group": "chat_lieu"}
+{"id": "m052", "query": "áo thun cotton cổ tròn", "group": "chat_lieu"}
+{"id": "m053", "query": "áo khoác lông", "group": "chat_lieu"}
+{"id": "m054", "query": "đầm ren", "group": "chat_lieu"}
+{"id": "m055", "query": "chân váy len", "group": "chat_lieu"}
+{"id": "m056", "query": "áo khoác phao", "group": "chat_lieu"}
+{"id": "m057", "query": "quần vải dù", "group": "chat_lieu"}
+{"id": "m058", "query": "quần ống loe", "group": "kieu_dang"}
+{"id": "m059", "query": "quần ống suông nữ", "group": "kieu_dang"}
+{"id": "m060", "query": "áo croptop", "group": "kieu_dang"}
+{"id": "m061", "query": "áo sơ mi oversize", "group": "kieu_dang"}
+{"id": "m062", "query": "chân váy xếp ly", "group": "kieu_dang"}
+{"id": "m063", "query": "chân váy chữ A", "group": "kieu_dang"}
+{"id": "m064", "query": "chân váy bút chì", "group": "kieu_dang"}
+{"id": "m065", "query": "đầm suông", "group": "kieu_dang"}
+{"id": "m066", "query": "đầm maxi", "group": "kieu_dang"}
+{"id": "m067", "query": "áo cổ lọ", "group": "kieu_dang"}
+{"id": "m068", "query": "áo len cổ tim", "group": "kieu_dang"}
+{"id": "m069", "query": "áo cardigan", "group": "kieu_dang"}
+{"id": "m070", "query": "áo gile len", "group": "kieu_dang"}
+{"id": "m071", "query": "áo thun tay dài", "group": "kieu_dang"}
+{"id": "m072", "query": "áo sơ mi cộc tay nam", "group": "kieu_dang"}
+{"id": "m073", "query": "quần short jean", "group": "kieu_dang"}
+{"id": "m074", "query": "quần cargo túi hộp", "group": "kieu_dang"}
+{"id": "m075", "query": "quần jogger", "group": "kieu_dang"}
+{"id": "m076", "query": "áo hai dây", "group": "kieu_dang"}
+{"id": "m077", "query": "áo sát nách nữ", "group": "kieu_dang"}
+{"id": "m078", "query": "đầm babydoll", "group": "kieu_dang"}
+{"id": "m079", "query": "áo khoác bomber", "group": "kieu_dang"}
+{"id": "m080", "query": "áo blazer dáng rộng", "group": "kieu_dang"}
+{"id": "m081", "query": "quần cạp cao nữ", "group": "kieu_dang"}
+{"id": "m082", "query": "chân váy midi", "group": "kieu_dang"}
+{"id": "m083", "query": "quần baggy", "group": "kieu_dang"}
+{"id": "m084", "query": "đồ công sở nữ thanh lịch", "group": "dip_phong_cach"}
+{"id": "m085", "query": "áo sơ mi đi làm nam", "group": "dip_phong_cach"}
+{"id": "m086", "query": "đầm dự tiệc", "group": "dip_phong_cach"}
+{"id": "m087", "query": "đồ đi biển", "group": "dip_phong_cach"}
+{"id": "m088", "query": "trang phục mùa đông ấm áp", "group": "dip_phong_cach"}
+{"id": "m089", "query": "đồ thể thao nam", "group": "dip_phong_cach"}
+{"id": "m090", "query": "phong cách vintage", "group": "dip_phong_cach"}
+{"id": "m091", "query": "đồ basic tối giản", "group": "dip_phong_cach"}
+{"id": "m092", "query": "áo mặc ở nhà thoải mái", "group": "dip_phong_cach"}
+{"id": "m093", "query": "phong cách hàn quốc nữ", "group": "dip_phong_cach"}
+{"id": "m094", "query": "đồ đi chơi cuối tuần", "group": "dip_phong_cach"}
+{"id": "m095", "query": "áo khoác chống nắng", "group": "dip_phong_cach"}
+{"id": "m096", "query": "quần âu công sở nữ", "group": "dip_phong_cach"}
+{"id": "m097", "query": "áo phông in hình", "group": "dip_phong_cach"}
+{"id": "m098", "query": "đầm đi đám cưới", "group": "dip_phong_cach"}
+{"id": "m099", "query": "ao so mi trang", "group": "khong_dau_viet_tat"}
+{"id": "m100", "query": "quan jean nu", "group": "khong_dau_viet_tat"}
+{"id": "m101", "query": "dam du tiec", "group": "khong_dau_viet_tat"}
+{"id": "m102", "query": "ao khoac da nam", "group": "khong_dau_viet_tat"}
+{"id": "m103", "query": "chan vay xep ly", "group": "khong_dau_viet_tat"}
+{"id": "m104", "query": "ao thun basic", "group": "khong_dau_viet_tat"}
+{"id": "m105", "query": "quan ong rong", "group": "khong_dau_viet_tat"}
+{"id": "m106", "query": "ao len co lo", "group": "khong_dau_viet_tat"}
+{"id": "m107", "query": "sơ mi nam", "group": "khong_dau_viet_tat"}
+{"id": "m108", "query": "quần tây", "group": "khong_dau_viet_tat"}
+{"id": "m109", "query": "áo phông nam", "group": "khong_dau_viet_tat"}
+{"id": "m110", "query": "váy ngắn", "group": "khong_dau_viet_tat"}
+{"id": "m111", "query": "áo sơ mi trắng dài tay cổ bẻ dáng rộng cho nam", "group": "mo_ta_dai"}
+{"id": "m112", "query": "chân váy xếp ly dài qua gối màu xám", "group": "mo_ta_dai"}
+{"id": "m113", "query": "quần jean ống rộng lưng cao màu xanh nhạt", "group": "mo_ta_dai"}
+{"id": "m114", "query": "áo len cổ tròn màu kem dệt kim dày", "group": "mo_ta_dai"}
+{"id": "m115", "query": "đầm suông dài tay màu đen đi làm", "group": "mo_ta_dai"}
+{"id": "m116", "query": "áo khoác dạ dáng dài màu nâu lạc đà", "group": "mo_ta_dai"}
+{"id": "m117", "query": "áo thun trắng in chữ trước ngực", "group": "mo_ta_dai"}
+{"id": "m118", "query": "quần tây xếp ly ống suông màu be", "group": "mo_ta_dai"}
+{"id": "m119", "query": "áo sơ mi kẻ sọc xanh dáng oversize", "group": "mo_ta_dai"}
+{"id": "m120", "query": "chân váy jean ngắn có túi", "group": "mo_ta_dai"}

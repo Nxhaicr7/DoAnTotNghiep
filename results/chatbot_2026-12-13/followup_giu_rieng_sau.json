@@ -1,0 +1,855 @@
+[
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 1782000,
+  "said": [
+   1782000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chiếc chân váy xếp ly len màu be và 3 chiếc quần âu cao cấp chống nhăn, chống bám bẩn. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ bạn là chân váy xếp ly len màu be, giá 1.782.000đ một chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 529000,
+  "said": [
+   529000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be size M và 3 quần âu cao cấp chống nhăn size M. Tổng tiền hiện tại là 5.151.000đ. Bạn cần hỗ trợ gì thêm không?",
+  "answer": "Món rẻ nhất trong giỏ bạn là Quần Âu Cao Cấp, Chống Nhăn, Chống Bám Bẩn giá 529.000đ một chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 5151000,
+  "said": [
+   5151000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be size M và 3 quần âu cao cấp chống nhăn size M. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Tổng tiền thanh toán cho toàn bộ giỏ hàng của bạn là 5.151.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 704000,
+  "said": [
+   704000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 chiếc quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ hàng của bạn là áo sơ mi kẻ giá 704.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 592000,
+  "said": [
+   592000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 chiếc quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Món rẻ nhất trong giỏ hàng bạn là quần ống rộng co giãn, giá 592.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 4256000,
+  "said": [
+   4256000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Tổng tiền thanh toán cho giỏ hàng của bạn là 4.256.000đ nhé."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 1703000,
+  "said": [
+   1703000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ là áo len gân wool nhẹ màu nâu taupe với giá 1.703.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 853000,
+  "said": [
+   853000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Món rẻ nhất trong giỏ của bạn là quần tây ống rộng cạp chun màu đen, giá 853.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 6818000,
+  "said": [
+   6818000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Tổng tiền thanh toán cho các món trong giỏ hàng của bạn là 6.818.000đ nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "shop có áo polo nam không",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 199000,
+  "said": [
+   199000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Shop có nhiều mẫu áo polo nam với giá từ 199.000đ đến 349.000đ, có màu xanh navy, trắng, đen, xám, nâu và nhiều màu khác. Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Áo polo nam thể thao ngắn tay trơn Dry Flex FSTP027 là mẫu rẻ nhất, giá 199.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "shop có áo polo nam không",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 349000,
+  "said": [
+   349000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Shop có nhiều mẫu áo polo nam với giá từ 199.000đ đến 349.000đ, có màu xanh navy, trắng, đen, xám, nâu và nhiều màu khác. Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Áo polo nam mắc nhất hiện tại là \"Áo polo seamless in logo ngực GSTP044\" giá 349.000đ. Chất vải Coolmax siêu mát, nhẹ, co giãn, thoáng khí, phù hợp chơi thể thao, đi làm, đi học, du lịch."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "cho mình xem váy ngắn màu đen",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 355000,
+  "said": [
+   355000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Bạn tham khảo các mẫu váy ngắn màu đen sau nhé: Đầm mini xếp lớp màu đen, Đầm len xếp ly bất đối xứng màu đen GF1LOP502, Đầm mini hở lưng màu đen, Đầm xếp tầng nơ bí ngô đen, Đầm bustier ren đen, Đầm chân váy xếp ly len mini đen.",
+  "answer": "Mẫu váy đen rẻ nhất là Đầm chân váy xếp ly len mini đen với giá 355.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "cho mình xem váy ngắn màu đen",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 2428000,
+  "said": [
+   2428000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Bạn tham khảo một số váy ngắn màu đen sau nhé: Đầm mini xếp lớp màu đen (2.428.000đ), Đầm len xếp ly bất đối xứng màu đen (828.000đ), Đầm mini hở lưng màu đen (1.490.000đ), Đầm xếp tầng nơ bí ngô đen (1.121.000đ), Đầm bustier ren đen (2.340.000đ), Đầm chân váy xếp ly len mini đen (355.000đ).",
+  "answer": "Đầm mini xếp lớp màu đen là sản phẩm mắc nhất trong số đó, giá 2.428.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "áo len nữ tầm 500k đến 1 triệu",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 617000,
+  "said": [
+   617000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số áo len nữ trong tầm giá 500k đến 1 triệu bạn tham khảo nhé: Áo len cổ sâu chữ U màu than 710.000đ, Áo len cổ thuyền kim tuyến màu hồng 960.000đ, Áo len cashmere cổ tim đen 726.000đ, Áo len cổ lọ viscose màu mù tạt 617.000đ, Áo len cashmere cổ tim xám nhạt 726.000đ, Áo len cổ chữ U sọc đen 803.000đ.",
+  "answer": "Áo len cổ lọ viscose màu mù tạt là sản phẩm rẻ nhất trong số này với giá 617.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "áo len nữ tầm 500k đến 1 triệu",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 960000,
+  "said": [
+   960000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số áo len nữ trong tầm giá 500k đến 1 triệu bạn tham khảo nhé: Áo len cổ sâu chữ U màu than 710.000đ, Áo len cổ thuyền kim tuyến màu hồng 960.000đ, Áo len cashmere cổ tim đen 726.000đ, Áo len cổ lọ viscose màu mù tạt 617.000đ, Áo len cashmere cổ tim xám nhạt 726.000đ, Áo len cổ chữ U sọc đen 803.000đ.",
+  "answer": "Áo len cổ thuyền kim tuyến màu hồng là sản phẩm mắc nhất trong danh sách, giá 960.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "quần short nam mặc hè",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 189000,
+  "said": [
+   189000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số mẫu quần short nam phù hợp mặc hè bạn tham khảo: Quần short nam khaki cạp thường Khaki Flex FSBK012 giá 319.000đ, Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ, Quần short nam đũi cạp chun Organic Linen FSBI001 giá 319.000đ, Quần Short Âu Nam Aristino Regular Fit ASO095AS3 giá 750.000đ, Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ, Quần Short Thể Thao Aristino Regular Fit ASO058AS2 giá 650.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Trong các mẫu quần short nam mình giới thiệu, mẫu rẻ nhất là Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "quần short nam mặc hè",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 825000,
+  "said": [
+   825000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số mẫu quần short nam phù hợp mặc hè bạn tham khảo: Quần short nam khaki cạp thường Khaki Flex FSBK012 giá 319.000đ, Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ, Quần short nam đũi cạp chun Organic Linen FSBI001 giá 319.000đ, Quần Short Âu Nam Aristino Regular Fit ASO095AS3 giá 750.000đ, Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ, Quần Short Thể Thao Aristino Regular Fit ASO058AS2 giá 650.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Mẫu quần short nam mắc nhất trong danh sách là Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 với giá 825.000đ. Bạn muốn xem thêm chi tiết hay phối đồ với mẫu này không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 1782000,
+  "said": [
+   1782000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be và 3 quần âu cao cấp chống nhăn, chống bám bẩn. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ bạn là chân váy xếp ly len màu be, giá 1.782.000đ một chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 529000,
+  "said": [
+   529000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 2 chiếc chân váy xếp ly len màu be và 3 chiếc quần âu cao cấp chống nhăn, chống bám bẩn. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Món rẻ nhất trong giỏ của bạn là Quần Âu Cao Cấp, Chống Nhăn, Chống Bám Bẩn 9QAUB536 với giá 529.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 5151000,
+  "said": [
+   5151000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be và 3 quần âu cao cấp chống nhăn, chống bám bẩn. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Tổng tiền thanh toán cho giỏ hàng hiện tại là 5.151.000đ bạn nhé."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 704000,
+  "said": [
+   704000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 chiếc quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ hàng của bạn là áo sơ mi kẻ, giá 704.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 592000,
+  "said": [
+   592000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 chiếc quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là quần ống rộng co giãn, giá 592.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 4256000,
+  "said": [
+   4256000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Tổng tiền thanh toán cho giỏ hàng của bạn là 4.256.000đ nhé."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 1703000,
+  "said": [
+   1703000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn có trong giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ bạn là áo len gân wool nhẹ màu nâu taupe với giá 1.703.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 853000,
+  "said": [
+   853000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Món rẻ nhất trong giỏ của bạn là quần tây ống rộng cạp chun màu đen, giá 853.000đ một chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 6818000,
+  "said": [
+   6818000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Tổng tiền thanh toán cho giỏ hàng hiện tại là 6.818.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "shop có áo polo nam không",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 199000,
+  "said": [
+   199000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Shop có nhiều mẫu áo polo nam với giá từ 199.000đ đến 349.000đ, có màu sắc đa dạng như xanh navy, trắng, đen, xám, nâu, đỏ rượu, và nhiều màu khác. Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Mẫu áo polo nam thể thao ngắn tay trơn Dry Flex FSTP027 là rẻ nhất với giá 199.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "shop có áo polo nam không",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 349000,
+  "said": [
+   349000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Shop có nhiều mẫu áo polo nam với giá từ 199.000đ đến 349.000đ, có màu sắc đa dạng như xanh navy, trắng, đen, xám, nâu, đỏ rượu, và nhiều màu khác. Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Áo polo nam mắc nhất là \"Áo polo seamless in logo ngực GSTP044\" giá 349.000đ. Chất vải Coolmax siêu mát, nhẹ, co dãn, thoáng khí, phù hợp chơi thể thao, đi làm, đi học, du lịch."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "cho mình xem váy ngắn màu đen",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 544000,
+  "said": [
+   544000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số chân váy ngắn màu đen bạn có thể tham khảo: Chân váy mini xếp ly tweed màu đen, Chân váy balloon màu đen, Chân váy tennis xếp ly đen, Chân váy xếp tầng satin đen, Chân váy nhung phồng mini đen. Bạn muốn xem chi tiết sản phẩm nào không?",
+  "answer": "Chân váy nhung phồng mini đen là sản phẩm rẻ nhất trong số đó, giá 544.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "cho mình xem váy ngắn màu đen",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 2428000,
+  "said": [
+   2428000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Bạn tham khảo các mẫu váy ngắn màu đen sau nhé: Đầm mini xếp lớp màu đen, Đầm len xếp ly bất đối xứng màu đen, Đầm mini hở lưng màu đen, Đầm xếp tầng nơ bí ngô đen, Đầm bustier ren đen, Đầm chân váy xếp ly len mini đen.",
+  "answer": "Cái đầm mini xếp lớp màu đen là sản phẩm mắc nhất trong số này, giá 2.428.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "áo len nữ tầm 500k đến 1 triệu",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 617000,
+  "said": [
+   617000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số áo len nữ trong tầm giá 500k đến 1 triệu bạn tham khảo nhé: Áo len cổ sâu chữ U màu than 710.000đ, Áo len cổ thuyền kim tuyến màu hồng 960.000đ, Áo len cashmere cổ tim đen 726.000đ, Áo len cổ lọ viscose màu mù tạt 617.000đ, Áo len cashmere cổ tim xám nhạt 726.000đ, Áo len cổ chữ U sọc đen 803.000đ.",
+  "answer": "Áo len cổ lọ viscose màu mù tạt là sản phẩm rẻ nhất trong số này với giá 617.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "áo len nữ tầm 500k đến 1 triệu",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 960000,
+  "said": [
+   960000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số áo len nữ trong tầm giá 500k đến 1 triệu bạn tham khảo nhé: Áo len cổ sâu chữ U màu than 710.000đ, Áo len cổ thuyền kim tuyến màu hồng 960.000đ, Áo len cashmere cổ tim đen 726.000đ, Áo len cổ lọ viscose màu mù tạt 617.000đ, Áo len cổ chữ U sọc đen 803.000đ, Áo len gân lệch màu 518.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Áo len cổ thuyền kim tuyến màu hồng là sản phẩm mắc nhất trong số đó, giá 960.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "quần short nam mặc hè",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 189000,
+  "said": [
+   189000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số mẫu quần short nam phù hợp mặc hè bạn tham khảo: Quần short nam khaki cạp thường Khaki Flex FSBK012 giá 319.000đ, Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ, Quần short nam đũi cạp chun Organic Linen FSBI001 giá 319.000đ, Quần Short Âu Nam Aristino Regular Fit ASO095AS3 giá 750.000đ, Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ, Quần Short Thể Thao Aristino Regular Fit ASO058AS2 giá 650.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Mẫu quần short nam gió thể thao đục Wind Light DSBW600 là rẻ nhất với giá 189.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "quần short nam mặc hè",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 825000,
+  "said": [
+   825000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số mẫu quần short nam phù hợp mặc hè bạn tham khảo: Quần short nam khaki cạp thường Khaki Flex FSBK012 giá 319.000đ, Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ, Quần short nam đũi cạp chun Organic Linen FSBI001 giá 319.000đ, Quần Short Âu Nam Aristino Regular Fit ASO095AS3 giá 750.000đ, Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ, Quần Short Thể Thao Aristino Regular Fit ASO058AS2 giá 650.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Mẫu quần short nam mắc nhất là Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ. Bạn muốn xem thêm sản phẩm phối cùng hoặc chi tiết size không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 1782000,
+  "said": [
+   1782000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be và 3 quần âu cao cấp chống nhăn, chống bám bẩn. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ bạn là chân váy xếp ly len màu be với giá 1.782.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 529000,
+  "said": [
+   529000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be và 3 quần âu cao cấp chống nhăn, chống bám bẩn. Tổng tiền hiện tại là 5.151.000đ.",
+  "answer": "Món rẻ nhất trong giỏ bạn là Quần Âu Cao Cấp, Chống Nhăn, Chống Bám Bẩn 9QAUB536 với giá 529.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 5151000,
+  "said": [
+   5151000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đang có trong giỏ 2 chân váy xếp ly len màu be size M và 3 quần âu cao cấp chống nhăn size M, tổng giá 5.151.000đ. Bạn cần mình giúp gì thêm không?",
+  "answer": "Tổng tiền thanh toán cho các món trong giỏ của bạn là 5.151.000đ. Bạn cần hỗ trợ gì thêm không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 704000,
+  "said": [
+   704000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 chiếc quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ hàng của bạn là áo sơ mi kẻ giá 704.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 592000,
+  "said": [
+   592000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Món rẻ nhất trong giỏ hàng bạn là quần ống rộng co giãn, giá 592.000đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Check giỏ hàng hộ mình với",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 4256000,
+  "said": [
+   4256000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 1 áo sơ mi kẻ size M giá 704.000đ và 6 chiếc quần ống rộng co giãn size M, mỗi chiếc 592.000đ. Tổng tiền giỏ hàng là 4.256.000đ.",
+  "answer": "Tổng tiền thanh toán cho giỏ hàng của bạn là 4.256.000đ nhé."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "cái mắc nhất bao nhiêu tiền vậy"
+  ],
+  "want": 1703000,
+  "said": [
+   1703000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Sản phẩm mắc nhất trong giỏ là áo len gân wool nhẹ màu nâu taupe với giá 1.703.000đ một chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "thế món nào rẻ nhất, giá sao?"
+  ],
+  "want": 853000,
+  "said": [
+   853000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Món rẻ nhất trong giỏ của bạn là quần tây ống rộng cạp chun màu đen, giá 853.000đ một chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "mình đã bỏ gì vào giỏ rồi nhỉ",
+   "vậy thanh toán hết thì hết bao nhiêu?"
+  ],
+  "want": 6818000,
+  "said": [
+   6818000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn đã bỏ vào giỏ 4 chiếc quần tây ống rộng cạp chun màu đen size M và 2 chiếc áo len gân wool nhẹ màu nâu taupe size M. Tổng tiền hiện tại là 6.818.000đ.",
+  "answer": "Tổng tiền thanh toán cho giỏ hàng hiện tại của bạn là 6.818.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "shop có áo polo nam không",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 199000,
+  "said": [
+   199000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Shop có nhiều mẫu áo polo nam với giá từ 199.000đ đến 349.000đ, có màu xanh navy, trắng, đen, xám, nâu và nhiều màu khác. Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Áo polo nam thể thao ngắn tay trơn Dry Flex FSTP027 là mẫu rẻ nhất với giá 199.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "shop có áo polo nam không",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 349000,
+  "said": [
+   349000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Shop có nhiều mẫu áo polo nam với giá từ 199.000đ đến 349.000đ, có màu sắc đa dạng như xanh navy, trắng, đen, xám, nâu, đỏ rượu, và nhiều màu khác. Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Áo polo nam mắc nhất hiện tại là \"Áo polo seamless in logo ngực GSTP044\" giá 349.000đ. Chất vải Coolmax siêu mát, nhẹ, co dãn tốt, phù hợp chơi thể thao, đi làm, đi học, du lịch."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "cho mình xem váy ngắn màu đen",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 355000,
+  "said": [
+   355000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Bạn tham khảo các mẫu váy ngắn màu đen sau nhé: Đầm mini xếp lớp màu đen, Đầm len xếp ly bất đối xứng màu đen, Đầm mini hở lưng màu đen, Đầm xếp tầng nơ bí ngô đen, Đầm bustier ren đen, Đầm chân váy xếp ly len mini đen.",
+  "answer": "Mẫu Đầm chân váy xếp ly len mini đen là rẻ nhất, giá 355.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "cho mình xem váy ngắn màu đen",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 2601000,
+  "said": [
+   2601000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Mình có vài chân váy ngắn màu đen cho bạn tham khảo: Chân váy mini xếp ly tweed màu đen (1.576.000đ), Chân váy balloon màu đen (2.601.000đ), Chân váy tennis xếp ly đen (1.396.000đ), Chân váy xếp tầng satin đen (702.000đ), Chân váy nhung phồng mini đen (544.000đ). Bạn muốn xem chi tiết sản phẩm nào không?",
+  "answer": "Cái chân váy balloon màu đen là sản phẩm mắc nhất trong số này, giá 2.601.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "áo len nữ tầm 500k đến 1 triệu",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 518000,
+  "said": [
+   518000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số áo len nữ trong tầm giá 500k đến 1 triệu bạn tham khảo nhé: Áo len cổ sâu chữ U màu than 710.000đ, Áo len cổ thuyền kim tuyến màu hồng 960.000đ, Áo len cashmere cổ tim đen 726.000đ, Áo len cổ lọ viscose màu mù tạt 617.000đ, Áo len cổ chữ U sọc đen 803.000đ, Áo len gân lệch màu 518.000đ.",
+  "answer": "Áo len gân lệch màu là sản phẩm rẻ nhất trong số này, giá 518.000đ bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "áo len nữ tầm 500k đến 1 triệu",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 960000,
+  "said": [
+   960000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số áo len nữ trong tầm giá 500k đến 1 triệu bạn tham khảo nhé: Áo len cổ sâu chữ U màu than 710.000đ, Áo len cổ thuyền kim tuyến màu hồng 960.000đ, Áo len cashmere cổ tim đen 726.000đ, Áo len cổ lọ viscose màu mù tạt 617.000đ, Áo len cashmere cổ tim xám nhạt 726.000đ, Áo len cổ chữ U sọc đen 803.000đ.",
+  "answer": "Áo len cổ thuyền kim tuyến màu hồng là sản phẩm mắc nhất trong danh sách, giá 960.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "quần short nam mặc hè",
+   "trong mấy cái này cái nào rẻ nhất, bao nhiêu tiền?"
+  ],
+  "want": 189000,
+  "said": [
+   189000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Bạn có thể tham khảo các mẫu quần short nam mặc hè như: Quần short nam khaki cạp thường Khaki Flex FSBK012 giá 319.000đ, Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ, Quần short nam đũi cạp chun Organic Linen FSBI001 giá 319.000đ, hoặc các mẫu quần short Âu và thể thao của Aristino từ 650.000đ trở lên.",
+  "answer": "Mẫu quần short nam gió thể thao đục Wind Light DSBW600 là rẻ nhất, giá 189.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "quần short nam mặc hè",
+   "thế cái mắc nhất giá sao"
+  ],
+  "want": 825000,
+  "said": [
+   825000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_product_detail"
+  ],
+  "first": "Dưới đây là một số mẫu quần short nam phù hợp mặc hè bạn tham khảo: Quần short nam khaki cạp thường Khaki Flex FSBK012 giá 319.000đ, Quần short nam gió thể thao đục Wind Light DSBW600 giá 189.000đ, Quần short nam đũi cạp chun Organic Linen FSBI001 giá 319.000đ, Quần Short Âu Nam Aristino Regular Fit ASO095AS3 giá 750.000đ, Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ, Quần Short Thể Thao Aristino Regular Fit ASO058AS2 giá 650.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Mẫu quần short nam mắc nhất trong danh sách là Quần Short Âu Kẻ Nam Aristino Regular Fit ASO052AS4 giá 825.000đ. Bạn muốn xem thêm hay phối đồ với mẫu này không?"
+ }
+]

@@ -1,0 +1,7 @@
+[1/70] s000 search      system cov=1 good=3/3 bad=0 | b1_oracle cov=1 good=4/4 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[2/70] s001 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[3/70] s002 search      system cov=1 good=8/8 bad=0 | b1_oracle cov=1 good=7/7 bad=0 | b2_rag cov=1 good=5/5 bad=0
+[4/70] s003 search      system cov=1 good=8/8 bad=0 | b1_oracle cov=1 good=8/8 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[5/70] s006 search      system cov=1 good=8/8 bad=0 | b1_oracle cov=1 good=8/8 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[6/70] s007 search      system cov=1 good=8/8 bad=0 | b1_oracle cov=1 good=8/8 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[7/70] s008 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=5/5 bad=0

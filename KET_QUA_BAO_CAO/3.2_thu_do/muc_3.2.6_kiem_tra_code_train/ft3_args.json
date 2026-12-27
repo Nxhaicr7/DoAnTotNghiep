@@ -1,0 +1,22 @@
+{
+ "data": [
+  "data/deco512",
+  "data/dc512"
+ ],
+ "index": "index_train.jsonl",
+ "out": "runs/ft3",
+ "init": "levinna/DeCo-VTON",
+ "init_subfolder": "DressCode-512/unet",
+ "steps": 2000,
+ "bs": 32,
+ "accum": 1,
+ "lr": 1e-05,
+ "dream": 10.0,
+ "cfg_drop": 0.1,
+ "aug_p": 0.5,
+ "trainable": "all",
+ "save_every": 500,
+ "max_items": 0,
+ "workers": 6,
+ "seed": 42
+}

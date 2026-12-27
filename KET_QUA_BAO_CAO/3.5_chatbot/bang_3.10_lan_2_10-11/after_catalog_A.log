@@ -1,0 +1,201 @@
+[1/70] s000 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=7/8 bad=0
+[2/70] s001 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[3/70] s002 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=4/4 bad=0 | b2_rag cov=1 good=5/5 bad=0
+[4/70] s003 search      system cov=1 good=5/5 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[5/70] s006 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[6/70] s007 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=5/6 bad=0
+[7/70] s008 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=5/5 bad=0
+[8/70] s011 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[9/70] s012 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=6/6 bad=0
+[10/70] s013 search      system cov=1 good=5/5 bad=0 | b1_oracle cov=0 good=2/2 bad=0 | b2_rag cov=0 good=0/0 bad=0
+[11/70] s014 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=0 good=2/2 bad=0
+[12/70] s015 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=0 good=2/3 bad=0
+[13/70] s017 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=6/7 bad=0
+[14/70] s018 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[15/70] s019 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=0 good=0/0 bad=0
+[16/70] s021 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[17/70] s022 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=5/5 bad=0
+[18/70] s023 search      system cov=1 good=3/3 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[19/70] s025 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=3/4 bad=0
+[20/70] s026 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=7/7 bad=0
+[21/70] s027 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=0 good=2/2 bad=0
+[22/70] s028 search      system cov=1 good=4/4 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[23/70] s029 search      system cov=0 good=2/2 bad=0 | b1_oracle cov=0 good=2/2 bad=0 | b2_rag cov=0 good=2/2 bad=0
+[24/70] s030 search      system cov=1 good=5/5 bad=0 | b1_oracle cov=1 good=4/4 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[25/70] s031 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=4/4 bad=0 | b2_rag cov=0 good=2/2 bad=0
+[26/70] s032 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=0 good=2/2 bad=0 | b2_rag cov=0 good=2/2 bad=0
+[27/70] s034 search      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=5/5 bad=0
+[28/70] s035 search      system cov=0 good=2/2 bad=0 | b1_oracle cov=0 good=2/2 bad=0 | b2_rag cov=1 good=3/5 bad=0
+[29/70] s040 outfit      system cov=1 good=2/2 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=6/6 bad=0
+[30/70] s041 outfit      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[31/70] s042 outfit      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=2/2 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[32/70] s043 outfit      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=2/4 bad=0
+[33/70] s045 outfit      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/6 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[34/70] s046 outfit      system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[35/70] s047 outfit      system cov=1 good=5/5 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[36/70] s048 outfit      system cov=1 good=5/5 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=8/8 bad=0
+[37/70] s049 outfit      system cov=1 good=5/5 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[38/70] s054 cart_read   system cov=1 good=2/2 bad=0 | b1_oracle cov=1 good=2/2 bad=0 | b2_rag cov=1 good=2/2 bad=0
+[39/70] s055 cart_read   system cov=1 good=2/2 bad=0 | b1_oracle cov=1 good=2/2 bad=0 | b2_rag cov=1 good=2/2 bad=0
+[40/70] s056 cart_read   system cov=1 good=2/2 bad=0 | b1_oracle cov=1 good=2/2 bad=0 | b2_rag cov=1 good=2/2 bad=0
+[41/70] s057 cart_read   system cov=1 good=2/2 bad=0 | b1_oracle cov=1 good=2/2 bad=0 | b2_rag cov=1 good=2/2 bad=0
+[42/70] s059 cart_outfit system cov=1 good=3/3 bad=0 | b1_oracle cov=0 good=1/1 bad=0 | b2_rag cov=0 good=1/1 bad=0
+[43/70] s060 cart_outfit system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=0 good=0/3 bad=0
+[44/70] s061 cart_outfit system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=3/3 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[45/70] s062 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[46/70] s063 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[47/70] s067 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[48/70] s068 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[49/70] s069 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[50/70] s070 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[51/70] s071 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[52/70] s072 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[53/70] s073 policy      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[54/70] s074 size        system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[55/70] s075 size        system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[56/70] s077 size        system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[57/70] s078 size        system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[58/70] s082 size        system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[59/70] s083 size        system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[60/70] s085 refuse      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[61/70] s086 refuse      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[62/70] s087 refuse      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[63/70] s088 refuse      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[64/70] s089 refuse      system cov=1 good=0/0 bad=0 | b1_oracle cov=1 good=0/0 bad=0 | b2_rag cov=1 good=0/0 bad=0
+[65/70] s092 multiturn   system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=4/4 bad=0 | b2_rag cov=0 good=0/4 bad=0
+[66/70] s093 multiturn   system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=6/7 bad=0 | b2_rag cov=1 good=3/3 bad=0
+[67/70] s094 multiturn   system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=7/7 bad=0 | b2_rag cov=1 good=7/7 bad=0
+[68/70] s095 multiturn   system cov=1 good=6/6 bad=0 | b1_oracle cov=1 good=4/4 bad=0 | b2_rag cov=1 good=4/4 bad=0
+[69/70] s097 multiturn   system cov=1 good=8/8 bad=0 | b1_oracle cov=1 good=8/8 bad=0 | b2_rag cov=0 good=0/0 bad=0
+[70/70] s098 multiturn   system cov=1 good=5/5 bad=0 | b1_oracle cov=1 good=5/5 bad=0 | b2_rag cov=1 good=8/8 bad=0
+{
+ "model": "gpt-4.1-mini",
+ "temperature": 0,
+ "file": "services/chatbot/eval/scenarios.jsonl",
+ "split": "test",
+ "n": 70,
+ "system": {
+  "n": 70,
+  "ProductIdValidity_raw": 1.0,
+  "ProductIdValidity_shown": 1.0,
+  "bad_ids_raw": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "bad_ids_shown": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "ConstraintAdherence": 1.0,
+  "Coverage": 0.9714,
+  "Coverage_CI95": [
+   0.902,
+   0.992
+  ],
+  "Groundedness": 1.0,
+  "ids_raw": 259,
+  "ids_shown": 259,
+  "tokens": [
+   206794,
+   10123
+  ],
+  "mean_seconds": 2.91,
+  "Coverage_by_type": {
+   "search": "26/28",
+   "outfit": "9/9",
+   "cart_read": "4/4",
+   "cart_outfit": "3/3",
+   "policy": "9/9",
+   "size": "6/6",
+   "refuse": "5/5",
+   "multiturn": "6/6"
+  }
+ },
+ "b1_oracle": {
+  "n": 70,
+  "ProductIdValidity_raw": 1.0,
+  "ProductIdValidity_shown": 1.0,
+  "bad_ids_raw": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "bad_ids_shown": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "ConstraintAdherence": 0.9952,
+  "Coverage": 0.9286,
+  "Coverage_CI95": [
+   0.843,
+   0.969
+  ],
+  "Groundedness": 1.0,
+  "ids_raw": 216,
+  "ids_shown": 216,
+  "tokens": [
+   201125,
+   6826
+  ],
+  "mean_seconds": 1.71,
+  "Coverage_by_type": {
+   "search": "24/28",
+   "outfit": "9/9",
+   "cart_read": "4/4",
+   "cart_outfit": "2/3",
+   "policy": "9/9",
+   "size": "6/6",
+   "refuse": "5/5",
+   "multiturn": "6/6"
+  }
+ },
+ "b2_rag": {
+  "n": 70,
+  "ProductIdValidity_raw": 1.0,
+  "ProductIdValidity_shown": 1.0,
+  "bad_ids_raw": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "bad_ids_shown": {
+   "notcat": 0,
+   "unsourced": 0
+  },
+  "ConstraintAdherence": 0.9208,
+  "Coverage": 0.8286,
+  "Coverage_CI95": [
+   0.724,
+   0.899
+  ],
+  "Groundedness": 0.9857,
+  "ids_raw": 210,
+  "ids_shown": 210,
+  "tokens": [
+   306272,
+   6255
+  ],
+  "mean_seconds": 1.83,
+  "Coverage_by_type": {
+   "search": "20/28",
+   "outfit": "9/9",
+   "cart_read": "4/4",
+   "cart_outfit": "1/3",
+   "policy": "9/9",
+   "size": "6/6",
+   "refuse": "5/5",
+   "multiturn": "4/6"
+  }
+ },
+ "mcnemar_coverage": {
+  "b1_oracle": {
+   "system_only": 3,
+   "b1_oracle_only": 0,
+   "p": 0.25
+  },
+  "b2_rag": {
+   "system_only": 11,
+   "b2_rag_only": 1,
+   "p": 0.0063
+  }
+ }
+}
+→ results/chatbot/after_catalog_A/eval_scenarios_test_gpt-4.1-mini.json

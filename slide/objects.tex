@@ -1,0 +1,86 @@
+% =====================================================================
+% objects.tex -- THƯ VIỆN MẪU (không được \input vào main.tex)
+% Copy các khung dưới đây sang main.tex khi cần.
+% Gốc: mẫu của Hamza Ba-mohammed (ENSIAS UM5 Rabat), đã sửa 2 lỗi:
+%   - "\itel" -> "\item"
+%   - bảng thiếu "\\" trước \hline cuối
+% =====================================================================
+
+% Slide có một ảnh ở giữa
+\begin{frame}{Tiêu đề slide}
+    \centering
+    \includegraphics[width=10cm]{images/ten-anh.png}
+\end{frame}
+
+% Slide có khối chữ và hình
+\begin{frame}{Tiêu đề slide}
+    \begin{block}{Tiêu đề khối}
+    % nội dung
+    \end{block}
+    \begin{figure}
+        \centering
+        \includegraphics[width=7cm]{images/ten-anh.png}
+        \caption{Chú thích hình}
+    \end{figure}
+\end{frame}
+
+% Ảnh chưa có? Dùng \hinh{rộng}{cao}{images/ten-anh.png}{Mô tả}
+% (định nghĩa trong main.tex): có tệp thì chèn ảnh, chưa có thì vẽ khung chờ.
+
+% Slide có bảng 2 cột
+\begin{frame}{Tiêu đề slide}
+    \begin{table}[!h]
+        \small
+        \centering
+        \begin{tabular}{|l|l|}
+            \hline
+            \textbf{Thành phần} & \textbf{Công nghệ} \\
+            \hline
+            Cơ sở dữ liệu & PostgreSQL \\
+            Back-end & Spring Boot \\
+            Front-end & React \\
+            \hline
+        \end{tabular}
+        \caption{Chú thích bảng}
+    \end{table}
+\end{frame}
+
+% Danh sách đánh số
+\begin{frame}{Tiêu đề slide}
+\begin{enumerate}
+    \item Ý thứ nhất
+    \item Ý thứ hai
+\end{enumerate}
+\end{frame}
+
+% Danh sách lồng nhau
+\begin{frame}{Tiêu đề slide}
+\begin{itemize}
+    \item Ý thứ nhất
+    \item Ý thứ hai
+    \begin{itemize}
+        \item Ý con 1
+        \item Ý con 2
+    \end{itemize}
+    \item Ý thứ tư
+\end{itemize}
+\end{frame}
+
+% Hai ảnh cạnh nhau
+\begin{frame}{Tiêu đề slide}
+    \centering
+    \begin{tabular}{c|c}
+        \includegraphics[width=5.5cm]{images/anh1.png} &
+        \includegraphics[width=5.5cm]{images/anh2.png}
+    \end{tabular}
+\end{frame}
+
+% Hai cột
+\begin{frame}{Tiêu đề slide}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth} % cột 1
+        \end{column}
+        \begin{column}{0.48\textwidth} % cột 2
+        \end{column}
+    \end{columns}
+\end{frame}

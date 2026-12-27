@@ -1,0 +1,127 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "driver": "620.70.06",
+  "total_mib": 8188,
+  "idle_used_before_mib": 26,
+  "other_gpu_apps_mib": {
+    "2871": 7
+  },
+  "method": "nvidia-smi --query-compute-apps (MiB/tiến trình, gồm CUDA context), lấy mẫu 0,2 s",
+  "runs": {
+    "tryon": {
+      "boot_s": {
+        "tryon": 8.0
+      },
+      "load": [
+        [
+          "SHIRT",
+          2.86
+        ],
+        [
+          "SHIRT",
+          2.56
+        ],
+        [
+          "SHIRT",
+          2.53
+        ],
+        [
+          "PANTS",
+          2.52
+        ],
+        [
+          "PANTS",
+          2.43
+        ],
+        [
+          "PANTS",
+          2.55
+        ]
+      ],
+      "peak_total_mib": 4238,
+      "services": {
+        "tryon": {
+          "pid": 98197,
+          "idle_mib": 2726,
+          "peak_mib": 4206
+        }
+      }
+    },
+    "search": {
+      "boot_s": {
+        "search": 10.0
+      },
+      "load": 40,
+      "peak_total_mib": 2454,
+      "services": {
+        "search": {
+          "pid": 99211,
+          "idle_mib": 2380,
+          "peak_mib": 2422
+        }
+      }
+    },
+    "search_cpu": {
+      "boot_s": {
+        "search": 6.0
+      },
+      "load": 40,
+      "peak_total_mib": 1592,
+      "services": {
+        "search": {
+          "pid": 99671,
+          "idle_mib": 1540,
+          "peak_mib": 1560
+        }
+      }
+    },
+    "both": {
+      "boot_s": {
+        "tryon": 6.0,
+        "search": 6.0
+      },
+      "load": {
+        "tryon": [
+          [
+            "SHIRT",
+            3.36
+          ],
+          [
+            "SHIRT",
+            2.35
+          ],
+          [
+            "SHIRT",
+            2.42
+          ],
+          [
+            "PANTS",
+            2.39
+          ],
+          [
+            "PANTS",
+            2.34
+          ],
+          [
+            "PANTS",
+            2.34
+          ]
+        ],
+        "search_requests": 40
+      },
+      "peak_total_mib": 6685,
+      "services": {
+        "tryon": {
+          "pid": 100958,
+          "idle_mib": 2730,
+          "peak_mib": 4228
+        },
+        "search": {
+          "pid": 101107,
+          "idle_mib": 2380,
+          "peak_mib": 2422
+        }
+      }
+    }
+  }
+}

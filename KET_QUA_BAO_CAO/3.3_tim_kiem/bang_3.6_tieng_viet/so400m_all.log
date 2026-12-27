@@ -1,0 +1,15 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/888 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 428/888 [00:00<00:00, 4238.42it/s]Loading weights:  96%|█████████▌| 852/888 [00:00<00:00, 4203.68it/s]Loading weights: 100%|██████████| 888/888 [00:00<00:00, 4246.43it/s]
+train 32152 dòng {'vn_val.jsonl': 150, 'hm_val.jsonl': 860}
+tham số train: 8695296
+epoch 0 {'vn_val.jsonl': {'q_short': {'R@1': 43.3, 'R@5': 83.3, 'R@10': 92.0}, 'q_long': {'R@1': 38.0, 'R@5': 76.7, 'R@10': 88.7}}, 'hm_val.jsonl': {'q_short': {'R@1': 44.9, 'R@5': 74.0, 'R@10': 86.3}, 'q_long': {'R@1': 82.9, 'R@5': 97.4, 'R@10': 99.1}}}
+epoch 1 loss 1.065 {'vn_val.jsonl': {'q_short': {'R@1': 56.0, 'R@5': 88.7, 'R@10': 95.3}, 'q_long': {'R@1': 54.7, 'R@5': 84.0, 'R@10': 95.3}}, 'hm_val.jsonl': {'q_short': {'R@1': 53.8, 'R@5': 84.3, 'R@10': 94.0}, 'q_long': {'R@1': 90.9, 'R@5': 99.3, 'R@10': 99.9}}}
+epoch 2 loss 0.827 {'vn_val.jsonl': {'q_short': {'R@1': 56.7, 'R@5': 89.3, 'R@10': 96.7}, 'q_long': {'R@1': 57.3, 'R@5': 88.7, 'R@10': 95.3}}, 'hm_val.jsonl': {'q_short': {'R@1': 56.2, 'R@5': 85.8, 'R@10': 94.4}, 'q_long': {'R@1': 91.9, 'R@5': 99.4, 'R@10': 99.8}}}
+epoch 3 loss 0.773 {'vn_val.jsonl': {'q_short': {'R@1': 54.7, 'R@5': 88.7, 'R@10': 96.0}, 'q_long': {'R@1': 54.7, 'R@5': 88.0, 'R@10': 97.3}}, 'hm_val.jsonl': {'q_short': {'R@1': 56.4, 'R@5': 86.9, 'R@10': 94.8}, 'q_long': {'R@1': 92.6, 'R@5': 99.5, 'R@10': 99.8}}}
+epoch 4 loss 0.547 {'vn_val.jsonl': {'q_short': {'R@1': 53.3, 'R@5': 89.3, 'R@10': 96.0}, 'q_long': {'R@1': 52.7, 'R@5': 88.0, 'R@10': 97.3}}, 'hm_val.jsonl': {'q_short': {'R@1': 57.9, 'R@5': 87.8, 'R@10': 95.3}, 'q_long': {'R@1': 92.4, 'R@5': 99.7, 'R@10': 99.8}}}
+epoch 5 loss 0.605 {'vn_val.jsonl': {'q_short': {'R@1': 51.3, 'R@5': 89.3, 'R@10': 95.3}, 'q_long': {'R@1': 52.7, 'R@5': 87.3, 'R@10': 97.3}}, 'hm_val.jsonl': {'q_short': {'R@1': 57.3, 'R@5': 87.6, 'R@10': 95.5}, 'q_long': {'R@1': 92.2, 'R@5': 99.7, 'R@10': 99.8}}}
+Loading weights:   0%|          | 0/888 [00:00<?, ?it/s]Loading weights: 100%|██████████| 888/888 [00:00<00:00, 19246.09it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.14s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.14s/it]
+lưu runs/siglip/so400m_all/merged best 96.7

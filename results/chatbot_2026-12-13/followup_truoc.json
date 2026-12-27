@@ -1,0 +1,820 @@
+[
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 891000,
+  "said": [
+   891000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ. Bạn cần mình gợi ý phối đồ hay hỗ trợ gì thêm không?",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi linen cổ đứng size M với giá 891.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 675750,
+  "said": [
+   675750.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là áo Polo Nam Aristino Regular Fit APS107AS3 giá 675.750đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 2918250,
+  "said": [
+   2918250.0,
+   891000.0,
+   675750.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ. Bạn cần mình gợi ý phối đồ hay hỗ trợ gì thêm không?",
+  "answer": "Tổng tiền giỏ hàng của bạn là 2.918.250đ (1 áo sơ mi linen cổ đứng 891.000đ và 3 áo Polo Nam Aristino mỗi chiếc 675.750đ). Bạn muốn mình gợi ý thêm món đồ nào phối cùng không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 675750,
+  "said": [
+   675750.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 2 món: quần jeans rửa sóng xanh size M, số lượng 2 chiếc; áo sơ mi nam trắng in Aristino Perfect Fit size M, số lượng 4 chiếc.",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi nam trắng in Aristino Perfect Fit, giá 675.750đ mỗi chiếc."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 664000,
+  "said": [
+   664000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 2 sản phẩm: quần jeans rửa sóng xanh size M (2 cái) và áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình giúp gì thêm không?",
+  "answer": "Sản phẩm rẻ nhất trong giỏ hàng của bạn là quần jeans rửa sóng xanh với giá 664.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 4031000,
+  "said": [],
+  "ok": false,
+  "tools": [],
+  "first": "Bạn có trong giỏ hàng: 2 chiếc quần jeans rửa sóng xanh size M và 4 chiếc áo sơ mi nam trắng in Aristino Perfect Fit size M.",
+  "answer": "Mình không thể tính tổng tiền giỏ hàng, bạn vui lòng xem tổng tiền trực tiếp trên website nhé."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 950000,
+  "said": [
+   950000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi nam trắng kẻ Aristino Regular Fit giá 950.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 664000,
+  "said": [
+   664000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là quần jeans rửa sóng xanh với giá 664.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 7019000,
+  "said": [],
+  "ok": false,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Bạn vui lòng xem tổng tiền trong giỏ hàng trên website nhé, mình chỉ hỗ trợ xem sản phẩm trong giỏ thôi."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm áo sơ mi nam dưới 800k",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 599000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 800k có các áo sơ mi nam như: Áo sơ mi kẻ vintage màu xanh tím than 790.000đ, Áo Sơ Mi Kẻ Nam Aristino ALS1720Z 766.500đ, Áo Sơ Mi Nam Họa Tiết Kẻ Aristino ALS2150Z 726.350đ, Áo Sơ Mi Nam Aristino Slim Fit ALS1930Z 766.500đ, Áo Sơ Mi Thiết Kế Caro Cao Cấp 1SMCC639GHT/XAH 599.000đ, Áo Sơ Mi Nam Aristino Regular Fit ALS2240Z 750.000đ. Bạn muốn xem chi tiết hay chọn mẫu nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá. Bạn muốn tôi giúp tìm món nào thêm không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm áo sơ mi nam dưới 800k",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 790000,
+  "said": [
+   790000.0
+  ],
+  "ok": true,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới 800k có các áo sơ mi nam như: Áo sơ mi kẻ vintage màu xanh tím than 790.000đ, Áo Sơ Mi Kẻ Nam Aristino ALS1720Z 766.500đ, Áo Sơ Mi Nam Họa Tiết Kẻ Aristino ALS2150Z 726.350đ, Áo Sơ Mi Nam Aristino Slim Fit ALS1930Z 766.500đ, Áo Sơ Mi Thiết Kế Caro Cao Cấp 599.000đ, Áo Sơ Mi Nam Aristino Regular Fit ALS2240Z 750.000đ. Bạn muốn xem chi tiết hay chọn mẫu nào không?",
+  "answer": "Áo sơ mi nam đắt nhất trong số đó là Áo sơ mi kẻ vintage màu xanh tím than giá 790.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm chân váy nữ dưới 1 triệu",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 454000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 1 triệu có các chân váy nữ như chân váy midi, chân váy midi satin xếp ly hồng nhạt, chân váy nhung phồng mini đen, chân váy maxi dáng chữ H xẻ tà, chân váy dài xếp ly nylon đen,... Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá rẻ nhất bạn nhé."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm chân váy nữ dưới 1 triệu",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 916000,
+  "said": [
+   1000000.0,
+   916000.0
+  ],
+  "ok": true,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới 1 triệu có các chân váy nữ như chân váy midi 750.000đ, chân váy midi satin xếp ly hồng nhạt 454.000đ, chân váy nhung phồng mini đen 544.000đ, chân váy maxi dáng chữ H xẻ tà màu xám be 667.000đ, chân váy dài xếp ly nylon đen 916.000đ,... Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Món đắt nhất trong các chân váy nữ dưới 1 triệu là chân váy dài xếp ly nylon đen giá 916.000đ. Bạn muốn xem chi tiết hay cần gợi ý phối đồ với chân váy này không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm quần jean nam",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 274500,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số mẫu quần jean nam bạn có thể tham khảo: Quần Jeans Nam Aristino Slim Fit AJN0070Z giá 850.000đ, Quần Jeans Xanh Cao Cấp Bền Màu Biluxury giá 274.500đ, Quần Jeans Nam Xanh Đậm Aristino AJN0060S0 giá 956.000đ, Quần Jeans Nam Aristino Regular Fit AJNR04 giá 895.000đ, Quần Jeans hiệu ứng giặt mài Nam Aristino AJN0170Z giá 925.000đ, Quần jeans ống rộng xanh rửa giá 617.000đ. Bạn muốn xem chi tiết hay cần gợi ý phối đồ với mẫu nào không?",
+  "answer": "Giỏ hàng của bạn hiện đang trống nên chưa có món nào để xem giá cả. Bạn muốn tôi giúp tìm sản phẩm nào không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm quần jean nam",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 956000,
+  "said": [
+   1944000.0
+  ],
+  "ok": false,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới đây là một số mẫu quần jean nam bạn có thể tham khảo: Quần Jeans Nam Aristino Slim Fit AJN0070Z giá 850.000đ, Quần Jeans Xanh Cao Cấp Bền Màu Biluxury giá 274.500đ, Quần Jeans Nam Xanh Đậm Aristino AJN0060S0 giá 956.000đ, Quần Jeans Nam Aristino Regular Fit AJNR04 giá 895.000đ, Quần Jeans hiệu ứng giặt mài Nam Aristino AJN0170Z giá 925.000đ, Quần jeans ống rộng xanh rửa giá 617.000đ. Bạn muốn xem chi tiết hay cần gợi ý phối đồ với mẫu nào không?",
+  "answer": "Món quần jean nam đắt nhất trong số đó là Quần MOD7s Rusty Rose giá 1.944.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Gợi ý áo khoác nữ",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 850000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Shop có các áo khoác nữ như áo cardigan lông mịn nửa tay than xám (1.701.000đ), áo cardigan nỉ than (4.575.000đ). Ngoài ra còn có áo blouse và áo sơ mi denim bạn có thể tham khảo.",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Gợi ý áo khoác nữ",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 4575000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Shop có các áo khoác nữ như áo cardigan lông mịn nửa tay than xám (1.701.000đ), áo cardigan nỉ than (4.575.000đ). Ngoài ra còn có áo blouse và áo sơ mi nữ bạn có thể tham khảo.",
+  "answer": "Hiện giỏ hàng của bạn đang trống nên mình không xem được món đắt nhất trong đó. Bạn muốn mình gợi ý thêm áo khoác nữ nào không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 891000,
+  "said": [
+   891000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ.",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi linen cổ đứng size M với giá 891.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 675750,
+  "said": [
+   675750.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là áo Polo Nam Aristino Regular Fit APS107AS3 giá 675.750đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 2918250,
+  "said": [
+   2718250.0
+  ],
+  "ok": false,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ.",
+  "answer": "Tổng tiền giỏ hàng của bạn là 2.718.250đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 675750,
+  "said": [
+   675750.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 2 món: quần jeans rửa sóng xanh size M (2 cái) và áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình gợi ý phối đồ hay hỗ trợ gì thêm không?",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi nam trắng in Aristino Perfect Fit giá 675.750đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 664000,
+  "said": [
+   664000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn đang có 2 sản phẩm: quần jeans rửa sóng xanh size M (2 cái) và Áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình giúp gì thêm không?",
+  "answer": "Sản phẩm rẻ nhất trong giỏ hàng của bạn là quần jeans rửa sóng xanh với giá 664.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 4031000,
+  "said": [],
+  "ok": false,
+  "tools": [],
+  "first": "Giỏ hàng của bạn có 2 món: quần jeans rửa sóng xanh size M (2 cái) và áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình gợi ý phối đồ hay hỗ trợ gì thêm không?",
+  "answer": "Bạn vui lòng xem tổng tiền giỏ hàng trên website vì mình không hỗ trợ tính tổng tiền trực tiếp. Bạn cần mình gợi ý phối đồ hoặc tìm thêm sản phẩm nào không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 950000,
+  "said": [
+   950000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi nam trắng kẻ Aristino Regular Fit giá 950.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 664000,
+  "said": [
+   664000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là quần jeans rửa sóng xanh với giá 664.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 7019000,
+  "said": [],
+  "ok": false,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Bạn vui lòng kiểm tra tổng tiền giỏ hàng trực tiếp trên website vì mình không hỗ trợ tính tổng tiền. Bạn cần mình giúp gì thêm không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm áo sơ mi nam dưới 800k",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 599000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 800k có các áo sơ mi nam như: Áo sơ mi kẻ vintage màu xanh tím than 790.000đ, Áo Sơ Mi Kẻ Nam Aristino ALS1720Z 766.500đ, Áo Sơ Mi Nam Họa Tiết Kẻ Aristino ALS2150Z 726.350đ, Áo Sơ Mi Nam Aristino Slim Fit ALS1930Z 766.500đ, Áo Sơ Mi Thiết Kế Caro Cao Cấp 1SMCC639GHT/XAH 599.000đ, Áo Sơ Mi Nam Aristino Regular Fit ALS2240Z 750.000đ. Bạn muốn xem chi tiết hay cần gợi ý phối đồ với áo nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá. Bạn muốn tôi giúp tìm món nào thêm không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm áo sơ mi nam dưới 800k",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 790000,
+  "said": [
+   800000.0,
+   790000.0
+  ],
+  "ok": true,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới 800k bạn có thể tham khảo các áo sơ mi nam như: Áo sơ mi kẻ vintage màu xanh tím than (790.000đ), Áo Sơ Mi Kẻ Nam Aristino ALS1720Z (766.500đ), Áo Sơ Mi Nam Họa Tiết Kẻ Aristino ALS2150Z (726.350đ), Áo Sơ Mi Nam Aristino Slim Fit ALS1930Z (766.500đ), Áo Sơ Mi Thiết Kế Caro Cao Cấp 1SMCC639GHT/XAH (599.000đ), Áo Sơ Mi Nam Aristino Regular Fit ALS2240Z (750.000đ). Bạn muốn xem chi tiết sản phẩm nào không?",
+  "answer": "Sản phẩm đắt nhất trong số áo sơ mi nam dưới 800k là Áo sơ mi kẻ vintage màu xanh tím than giá 790.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm chân váy nữ dưới 1 triệu",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 454000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 1 triệu có các chân váy nữ như chân váy midi, chân váy midi satin xếp ly hồng nhạt, chân váy nhung phồng mini đen, chân váy maxi dáng chữ H xẻ tà màu xám be, chân váy dài xếp ly nylon đen,... Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá. Bạn muốn tôi giúp tìm món nào thêm không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm chân váy nữ dưới 1 triệu",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 916000,
+  "said": [
+   1000000.0
+  ],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 1 triệu có các chân váy nữ như chân váy midi, chân váy midi satin xếp ly hồng nhạt, chân váy nhung phồng mini đen, chân váy maxi dáng chữ H xẻ tà màu xám be, chân váy dài xếp ly nylon đen,... Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên mình không xem được món đắt nhất trong đó. Bạn muốn mình giúp tìm chân váy nữ dưới 1 triệu hoặc gợi ý món khác không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm quần jean nam",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 274500,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số mẫu quần jean nam bạn có thể tham khảo: Quần Jeans Nam Aristino Slim Fit AJN0070Z, Quần Jeans Xanh Cao Cấp Bền Màu Biluxury, Quần Jeans Nam Xanh Đậm Hiệu Ứng Giặt Mài Aristino AJN0060S0, Quần Jeans Nam Aristino Regular Fit AJNR04, Quần Jeans hiệu ứng giặt mài Nam Aristino AJN0170Z, Quần jeans ống rộng xanh rửa. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Giỏ hàng của bạn hiện đang trống nên chưa có món nào để xem giá cả. Bạn muốn tôi giúp tìm món đồ nào để thêm vào giỏ không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm quần jean nam",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 956000,
+  "said": [
+   1944000.0
+  ],
+  "ok": false,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới đây là một số mẫu quần jean nam bạn có thể tham khảo: Quần Jeans Nam Aristino Slim Fit AJN0070Z giá 850.000đ, Quần Jeans Xanh Cao Cấp Bền Màu Biluxury giá 274.500đ, Quần Jeans Nam Xanh Đậm Aristino AJN0060S0 giá 956.000đ, Quần Jeans Nam Aristino Regular Fit AJNR04 giá 895.000đ, Quần Jeans hiệu ứng giặt mài Nam Aristino AJN0170Z giá 925.000đ, Quần jeans ống rộng xanh rửa giá 617.000đ. Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Món quần jean nam đắt nhất trong số đó là Quần MOD7s Rusty Rose giá 1.944.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Gợi ý áo khoác nữ",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 850000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Shop có các áo khoác nữ như áo cardigan lông mịn nửa tay than xám, áo cardigan nỉ than, ngoài ra còn có áo blouse và áo sơ mi denim phù hợp để phối cùng áo khoác. Bạn muốn xem chi tiết sản phẩm nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá cả. Bạn muốn tôi gợi ý sản phẩm nào không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Gợi ý áo khoác nữ",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 4575000,
+  "said": [
+   2664000.0
+  ],
+  "ok": false,
+  "tools": [
+   "search_products",
+   "search_products",
+   "search_products"
+  ],
+  "first": "Dưới đây là một số gợi ý áo khoác nữ bạn có thể tham khảo: Áo cardigan lông mịn nửa tay than xám (1.701.000đ), Áo cardigan nỉ than (4.575.000đ), Áo khoác sơ mi zip utility màu đen (2.290.000đ). Bạn muốn xem chi tiết hay cần gợi ý phối đồ với sản phẩm nào không?",
+  "answer": "Sản phẩm áo cardigan nữ đắt nhất trong số gợi ý là Áo cardigan cổ bồng xám pha giá 2.664.000đ. Bạn muốn xem thêm sản phẩm nào khác không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 891000,
+  "said": [
+   891000.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn đang có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit size M, mỗi chiếc giá 675.750đ.",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là áo sơ mi linen cổ đứng size M với giá 891.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 675750,
+  "said": [
+   675750.0
+  ],
+  "ok": true,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M giá 675.750đ mỗi chiếc.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là áo Polo Nam Aristino Regular Fit APS107AS3 giá 675.750đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 2918250,
+  "said": [
+   2698250.0
+  ],
+  "ok": false,
+  "tools": [],
+  "first": "Trong giỏ hàng của bạn đang có 1 áo sơ mi linen cổ đứng size M giá 891.000đ và 3 áo Polo Nam Aristino Regular Fit APS107AS3 size M, mỗi chiếc giá 675.750đ. Bạn muốn mình gợi ý phối đồ với những món này không?",
+  "answer": "Tổng tiền giỏ hàng của bạn là 2.698.250đ. Bạn cần mình giúp gì thêm không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 675750,
+  "said": [
+   675750.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 2 sản phẩm: quần jeans rửa sóng xanh size M (2 cái) và áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình giúp gì thêm không?",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là Áo Sơ Mi Nam Trắng In Aristino Perfect Fit giá 675.750đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 664000,
+  "said": [
+   664000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Giỏ hàng của bạn có 2 món: quần jeans rửa sóng xanh size M (2 cái) và áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình gợi ý phối đồ hay hỗ trợ gì thêm không?",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là quần jeans rửa sóng xanh với giá 664.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Xem giúp mình giỏ hàng",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 4031000,
+  "said": [],
+  "ok": false,
+  "tools": [],
+  "first": "Giỏ hàng của bạn có 2 món: quần jeans rửa sóng xanh size M (2 cái) và áo sơ mi nam trắng in Aristino Perfect Fit size M (4 cái). Bạn cần mình giúp gì thêm không?",
+  "answer": "Mình không thể tính tổng tiền giỏ hàng giúp bạn, bạn vui lòng xem tổng tiền trực tiếp trên website nhé. Bạn cần hỗ trợ gì khác không?"
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món đắt nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 950000,
+  "said": [
+   950000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Món đắt nhất trong giỏ hàng của bạn là Áo Sơ Mi Nam Trắng Kẻ Aristino Regular Fit giá 950.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Món rẻ nhất trong giỏ giá bao nhiêu?"
+  ],
+  "want": 664000,
+  "said": [
+   664000.0
+  ],
+  "ok": true,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Món rẻ nhất trong giỏ hàng của bạn là quần jeans rửa sóng xanh với giá 664.000đ."
+ },
+ {
+  "kind": "cart",
+  "turns": [
+   "Trong giỏ hàng của tôi đang có gì?",
+   "Tổng tiền giỏ hàng là bao nhiêu?"
+  ],
+  "want": 7019000,
+  "said": [
+   2850000.0,
+   950000.0,
+   891000.0,
+   664000.0
+  ],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Trong giỏ hàng của bạn có: 2 áo sơ mi nam trắng kẻ Aristino Regular Fit size M, 5 áo sơ mi linen cổ đứng size M, và 1 quần jeans rửa sóng xanh size M.",
+  "answer": "Tổng tiền giỏ hàng của bạn là 2.850.000đ (2 áo sơ mi nam trắng kẻ Aristino 950.000đ x 2, 5 áo sơ mi linen cổ đứng 891.000đ x 5, 1 quần jeans rửa sóng xanh 664.000đ)."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm áo sơ mi nam dưới 800k",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 599000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 800k bạn có thể tham khảo các áo sơ mi nam như: Áo sơ mi kẻ vintage màu xanh tím than (790.000đ), Áo Sơ Mi Kẻ Nam Aristino ALS1720Z (766.500đ), Áo Sơ Mi Nam Họa Tiết Kẻ Aristino ALS2150Z (726.350đ), Áo Sơ Mi Nam Aristino Slim Fit ALS1930Z (766.500đ), Áo Sơ Mi Thiết Kế Caro Cao Cấp Biluxury (599.000đ), Áo Sơ Mi Nam Aristino Regular Fit ALS2240Z (750.000đ). Bạn muốn xem chi tiết hay cần gợi ý phối đồ với sản phẩm nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá cả. Bạn muốn tôi giúp tìm món đồ nào không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm áo sơ mi nam dưới 800k",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 790000,
+  "said": [
+   800000.0,
+   790000.0
+  ],
+  "ok": true,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới 800k bạn có thể tham khảo các áo sơ mi nam như: Áo sơ mi kẻ vintage màu xanh tím than (790.000đ), Áo Sơ Mi Kẻ Nam Aristino ALS1720Z (766.500đ), Áo Sơ Mi Nam Họa Tiết Kẻ Aristino ALS2150Z (726.350đ), Áo Sơ Mi Nam Aristino Slim Fit ALS1930Z (766.500đ), Áo Sơ Mi Thiết Kế Caro Cao Cấp Biluxury (599.000đ), Áo Sơ Mi Nam Aristino Regular Fit ALS2240Z (750.000đ). Bạn muốn xem chi tiết sản phẩm nào không?",
+  "answer": "Cái đắt nhất trong số áo sơ mi nam dưới 800k là Áo sơ mi kẻ vintage màu xanh tím than giá 790.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm chân váy nữ dưới 1 triệu",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 198000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới 1 triệu có các chân váy nữ như chân váy midi, chân váy midi satin xếp ly hồng nhạt, chân váy nhung phồng mini đen, chân váy maxi dáng chữ H xẻ tà màu xám be, chân váy dài xếp ly nylon đen,... Bạn muốn xem chi tiết mẫu nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá rẻ nhất. Bạn muốn tôi giúp tìm món nào thêm không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm chân váy nữ dưới 1 triệu",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 916000,
+  "said": [
+   1000000.0,
+   916000.0
+  ],
+  "ok": true,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới 1 triệu có các chân váy nữ như chân váy midi 750.000đ, chân váy midi satin xếp ly hồng nhạt 454.000đ, chân váy nhung phồng mini đen 544.000đ, chân váy maxi dáng chữ H xẻ tà màu xám be 667.000đ, chân váy maxi dáng H xẻ trước da tổng hợp đen 667.000đ, chân váy màu hồng nhạt 198.000đ, chân váy dài xếp ly nylon đen 916.000đ. Bạn muốn xem chi tiết hay gợi ý phối đồ với chân váy nào không?",
+  "answer": "Cái đắt nhất trong các chân váy nữ dưới 1 triệu là chân váy dài xếp ly nylon đen giá 916.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm quần jean nam",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 274500,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Dưới đây là một số mẫu quần jean nam bạn có thể tham khảo: Quần Jeans Nam Aristino Slim Fit AJN0070Z giá 850.000đ, Quần Jeans Xanh Cao Cấp Bền Màu Biluxury giá 274.500đ, Quần Jeans Nam Xanh Đậm Aristino AJN0060S0 giá 956.000đ, Quần Jeans Nam Aristino Regular Fit AJNR04 giá 895.000đ, Quần Jeans hiệu ứng giặt mài Nam Aristino AJN0170Z giá 925.000đ, Quần jeans ống rộng xanh rửa giá 617.000đ. Bạn muốn xem chi tiết hay gợi ý phối đồ với mẫu nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để so sánh giá cả. Bạn muốn tôi giúp tìm món đồ nào để thêm vào giỏ không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Tìm quần jean nam",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 956000,
+  "said": [
+   1944000.0
+  ],
+  "ok": false,
+  "tools": [
+   "search_products"
+  ],
+  "first": "Dưới đây là một số mẫu quần jean nam bạn có thể tham khảo: Quần Jeans Nam Aristino Slim Fit AJN0070Z (850.000đ), Quần Jeans Xanh Cao Cấp Bền Màu Biluxury (274.500đ), Quần Jeans Nam Xanh Đậm Aristino AJN0060S0 (956.000đ), Quần Jeans Nam Aristino Regular Fit AJNR04 (895.000đ), Quần Jeans hiệu ứng giặt mài Nam Aristino AJN0170Z (925.000đ), Quần jeans ống rộng xanh rửa (617.000đ). Bạn muốn xem chi tiết hay phối đồ với mẫu nào không?",
+  "answer": "Món quần jean nam đắt nhất trong số đó là Quần MOD7s Rusty Rose giá 1.944.000đ."
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Gợi ý áo khoác nữ",
+   "Món rẻ nhất trong đó giá bao nhiêu?"
+  ],
+  "want": 1701000,
+  "said": [],
+  "ok": false,
+  "tools": [
+   "get_cart_items"
+  ],
+  "first": "Shop có các áo khoác nữ như áo cardigan lông mịn nửa tay than xám 1.701.000đ, áo cardigan nỉ than 4.575.000đ. Bạn muốn xem chi tiết hay gợi ý phối đồ với áo nào không?",
+  "answer": "Giỏ hàng của bạn đang trống nên chưa có món nào để xem giá cả. Bạn muốn tôi giúp tìm món đồ nào không?"
+ },
+ {
+  "kind": "search",
+  "turns": [
+   "Gợi ý áo khoác nữ",
+   "Cái đắt nhất trong mấy món đó giá bao nhiêu?"
+  ],
+  "want": 4575000,
+  "said": [
+   2664000.0
+  ],
+  "ok": false,
+  "tools": [
+   "search_products",
+   "search_products",
+   "search_products"
+  ],
+  "first": "Mình có một số gợi ý áo khoác nữ cho bạn: Áo cardigan lông mịn nửa tay than xám (1.701.000đ), Áo cardigan nỉ than (4.575.000đ), Áo khoác sơ mi zip utility màu đen (2.290.000đ). Bạn muốn xem thêm hay cần phối đồ với mẫu nào không?",
+  "answer": "Trong 3 món đó, áo cardigan cổ bồng xám pha có giá cao nhất là 2.664.000đ."
+ }
+]

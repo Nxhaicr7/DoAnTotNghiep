@@ -1,0 +1,61 @@
+nhom,product_id,product_type,gioi_tinh,ten,link,anh_nguoi,anh_do_trung_anh_chinh_web
+quan_short,1056321164,SHORTS,M,Quần Short âu Nam Aristino Regular Fit ASO020S3,http://localhost:8083/products/1056321164,quan_short/1056321164_nguoi.jpg,True
+quan_short,1063811615,SHORTS,M,Quần Short Âu Nam Aristino Regular Fit ASO101AS3,http://localhost:8083/products/1063811615,quan_short/1063811615_nguoi.jpg,True
+quan_short,3124573,SHORTS,F,quần shorts họa tiết kẻ đen,http://localhost:8083/products/3124573,quan_short/3124573_nguoi.jpg,True
+quan_short,3776079,SHORTS,F,quần shorts sọc màu nâu,http://localhost:8083/products/3776079,quan_short/3776079_nguoi.jpg,True
+quan_short,3927252,SHORTS,F,quần short phồng nhiều màu,http://localhost:8083/products/3927252,quan_short/3927252_nguoi.jpg,True
+quan_short,4113152,SHORTS,F,quần shorts Bermuda unisex đen TA6725U025,http://localhost:8083/products/4113152,quan_short/4113152_nguoi.jpg,True
+quan_short,4124209,SHORTS,F,quần shorts micro buộc dây xám,http://localhost:8083/products/4124209,quan_short/4124209_nguoi.jpg,True
+quan_short,4127636,SHORTS,F,quần shorts dây kéo waffle xám melange,http://localhost:8083/products/4127636,quan_short/4127636_nguoi.jpg,True
+quan_short,4197441,SHORTS,F,quần shorts rib mềm,http://localhost:8083/products/4197441,quan_short/4197441_nguoi.jpg,True
+chan_vay,3179623,SKIRT,F,chân váy quấn màu xanh dương DCSK005L,http://localhost:8083/products/3179623,chan_vay/3179623_nguoi.jpg,True
+chan_vay,3440403,SKIRT,F,chân váy mini denim nhung màu xám xanh,http://localhost:8083/products/3440403,chan_vay/3440403_nguoi.jpg,True
+chan_vay,3441138,SKIRT,F,chân váy xếp ly midi khóa cổ điển đen F25ZD970,http://localhost:8083/products/3441138,chan_vay/3441138_nguoi.jpg,True
+chan_vay,3447778,SKIRT,F,chân váy midi màu xanh nhạt,http://localhost:8083/products/3447778,chan_vay/3447778_nguoi.jpg,True
+chan_vay,3448656,SKIRT,F,chân váy midi xếp ly màu be,http://localhost:8083/products/3448656,chan_vay/3448656_nguoi.jpg,True
+chan_vay,3499285,SKIRT,F,chân váy xếp lớp bất đối xứng họa tiết caro,http://localhost:8083/products/3499285,chan_vay/3499285_nguoi.jpg,True
+chan_vay,3942908,SKIRT,F,chân váy dệt khóa kéo DARE TO Zip-Off,http://localhost:8083/products/3942908,chan_vay/3942908_nguoi.jpg,True
+chan_vay,3954765,SKIRT,F,chân váy midi họa tiết kẻ màu cam,http://localhost:8083/products/3954765,chan_vay/3954765_nguoi.jpg,True
+chan_vay,4112653,SKIRT,F,chân váy jersey bất đối xứng xám,http://localhost:8083/products/4112653,chan_vay/4112653_nguoi.jpg,True
+quan_dai,1056317913,PANTS,M,Quần kaki Nam Aristino AKKR08,http://localhost:8083/products/1056317913,quan_dai/1056317913_nguoi.jpg,True
+quan_dai,1062374598,PANTS,M,Quần Âu Nam Aristino Slim Fit ATR0120S2,http://localhost:8083/products/1062374598,quan_dai/1062374598_nguoi.jpg,True
+quan_dai,1063811403,PANTS,M,Quần Âu Nam Aristino Regular Fit ATR0390S2,http://localhost:8083/products/1063811403,quan_dai/1063811403_nguoi.jpg,True
+quan_dai,1064705891,PANTS,M,Quần Âu Nam Đen Aristino Cropped ATR0230S2,http://localhost:8083/products/1064705891,quan_dai/1064705891_nguoi.jpg,True
+quan_dai,1066296260,PANTS,M,Quần Âu Đen Nam Aristino Business Wool lông cừu Fiero 1TR0090S1,http://localhost:8083/products/1066296260,quan_dai/1066296260_nguoi.jpg,True
+quan_dai,1067291343,PANTS,M,Quần Âu Nam Đen Slim Fit Aristino ATR0350S2,http://localhost:8083/products/1067291343,quan_dai/1067291343_nguoi.jpg,True
+quan_dai,1068153885,PANTS,M,Quần Kaki Nam Aristino Slim Fit AKK0030S0,http://localhost:8083/products/1068153885,quan_dai/1068153885_nguoi.jpg,True
+quan_dai,1074795226,PANTS,M,Quần Kaki Nam Aristino Fiero AKK809A0H0,http://localhost:8083/products/1074795226,quan_dai/1074795226_nguoi.jpg,True
+quan_dai,1076590355,PANTS,M,Quần Âu Nam Aristino Slim Fit ATR210S0H2,http://localhost:8083/products/1076590355,quan_dai/1076590355_nguoi.jpg,True
+quan_dai,1076609358,PANTS,M,Quần Kaki Nam Aristino Fiero AKK0150S0,http://localhost:8083/products/1076609358,quan_dai/1076609358_nguoi.jpg,True
+quan_dai,2042500,JEANS,F,quần jean màu xanh nhạt,http://localhost:8083/products/2042500,quan_dai/2042500_nguoi.jpg,True
+quan_dai,3485814,PANTS,F,quần cargo nylon chạm cotton xanh tím than UQ323CPT95,http://localhost:8083/products/3485814,quan_dai/3485814_nguoi.jpg,True
+quan_dai,3649161,PANTS,F,quần ống loe nữ semi flare,http://localhost:8083/products/3649161,quan_dai/3649161_nguoi.jpg,True
+quan_dai,3738666,JEANS,F,quần jeans ống loe cạp thấp dáng signature đen DCWPT006,http://localhost:8083/products/3738666,quan_dai/3738666_nguoi.jpg,True
+quan_dai,3800861,PANTS,F,quần tây xếp ly màu than Maho,http://localhost:8083/products/3800861,quan_dai/3800861_nguoi.jpg,True
+quan_dai,3930027,PANTS,F,quần tập rộng Eason màu đen,http://localhost:8083/products/3930027,quan_dai/3930027_nguoi.jpg,True
+quan_dai,7253471,PANTS,F,quần ống loe rib cozy 2 màu,http://localhost:8083/products/7253471,quan_dai/7253471_nguoi.jpg,True
+ao,1056322567,SHIRT,M,Áo Sơ Mi Nam kẻ sọc Aristino Business 1SS012AZ,http://localhost:8083/products/1056322567,ao/1056322567_nguoi.jpg,True
+ao,1056322902,SHIRT,M,Áo Sơ mi Nam Aristino Business 1SS003AZ,http://localhost:8083/products/1056322902,ao/1056322902_nguoi.jpg,True
+ao,1056323058,POLO,M,Áo Polo Nam Aristino Golf APSG41AZ,http://localhost:8083/products/1056323058,ao/1056323058_nguoi.jpg,True
+ao,1056325752,SWEATER,M,Áo len Nam Aristino dệt kim tay bo AWO007W3,http://localhost:8083/products/1056325752,ao/1056325752_nguoi.jpg,True
+ao,1056325759,POLO,M,Áo Polo Nam Aristino Oyster shell Regular Fit APS147S3,http://localhost:8083/products/1056325759,ao/1056325759_nguoi.jpg,True
+ao,1062111363,POLO,M,Áo Polo Nam Họa tiết Đan lát Aristino APS097AS2,http://localhost:8083/products/1062111363,ao/1062111363_nguoi.jpg,True
+ao,1062374579,T_SHIRT,M,Áo Ba Lỗ Tanktop Nam Aristino ATL010AS0,http://localhost:8083/products/1062374579,ao/1062374579_nguoi.jpg,True
+ao,1069255376,JACKET,M,Áo Khoác 2 Lớp Nam Aristino Regular Fit AJK012BS0,http://localhost:8083/products/1069255376,ao/1069255376_nguoi.jpg,True
+ao,1073889521,SHIRT,M,Áo Sơ Mi Ngắn Tay Nam Aristino Regular Fit ASS421SAH2,http://localhost:8083/products/1073889521,ao/1073889521_nguoi.jpg,True
+ao,1073889551,T_SHIRT,M,Áo Thun Ngắn Tay Nam Aristino Regular ATS002FAH0,http://localhost:8083/products/1073889551,ao/1073889551_nguoi.jpg,True
+ao,1073889553,SHIRT,M,Áo Sơ Mi Ngắn Tay Nam Aristino Business 1SS602EDP01,http://localhost:8083/products/1073889553,ao/1073889553_nguoi.jpg,True
+ao,1074066712,SHIRT,M,Áo Sơ Mi Ngắn Tay Nam Aristino Perfect Fit ASS170FAH2,http://localhost:8083/products/1074066712,ao/1074066712_nguoi.jpg,True
+ao,1074347534,SHIRT,M,Áo Sơ Mi Ngắn Tay Nam Aristino Slim Fit ASS622EDP01,http://localhost:8083/products/1074347534,ao/1074347534_nguoi.jpg,True
+ao,1075233084,SHIRT,M,Áo Sơ Mi Dài Tay Nam Aristino Business Regular Fit 1LS261S0H2,http://localhost:8083/products/1075233084,ao/1075233084_nguoi.jpg,True
+ao,2649315,SHIRT,F,áo sơ mi cổ điển xuyên thấu vải tencel nhiều màu,http://localhost:8083/products/2649315,ao/2649315_nguoi.jpg,True
+ao,3079397,SWEATER,F,áo nỉ modalike đen,http://localhost:8083/products/3079397,ao/3079397_nguoi.jpg,True
+ao,3170413,SHIRT,F,áo sơ mi tay ngắn pigment màu hồng bụi,http://localhost:8083/products/3170413,ao/3170413_nguoi.jpg,True
+ao,3229920,SHIRT,F,áo sơ mi sọc hai màu vàng,http://localhost:8083/products/3229920,ao/3229920_nguoi.jpg,True
+ao,3418605,T_SHIRT,F,áo sát nách xếp tầng đen atb1394w,http://localhost:8083/products/3418605,ao/3418605_nguoi.jpg,True
+ao,4137058,T_SHIRT,F,áo thun dài tay sọc xám,http://localhost:8083/products/4137058,ao/4137058_nguoi.jpg,True
+ao,4150126,SWEATER,F,áo sweatshirt riverside màu than,http://localhost:8083/products/4150126,ao/4150126_nguoi.jpg,True
+ao,4241281,HOODIE,F,áo hoodie hai lớp đen,http://localhost:8083/products/4241281,ao/4241281_nguoi.jpg,True
+ao,4265079,SWEATER,F,áo len pha cashmere cổ lọ màu xám bạc,http://localhost:8083/products/4265079,ao/4265079_nguoi.jpg,True
+ao,5442146,T_SHIRT,F,áo dài tay xếp tầng sọc,http://localhost:8083/products/5442146,ao/5442146_nguoi.jpg,True
+ao,7133400,SHIRT,F,áo blouse cổ tròn mùa thu màu xanh navy,http://localhost:8083/products/7133400,ao/7133400_nguoi.jpg,True

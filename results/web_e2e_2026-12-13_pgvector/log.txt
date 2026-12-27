@@ -1,0 +1,39 @@
+[shot] 01_home.png
+[OK]   home (1.1s)
+       Kết quả cho "áo len cổ lọ màu kem": 31 sản phẩm · Trang 1/3
+[shot] 02_search_text.png
+[OK]   search_text (0.9s)
+       lọc giá ≤ 1tr + sắp tăng dần: 5 sp, giá [617000.0, 617000.0, 794000.0, 852000.0, 960000.0]…
+[shot] 02b_search_filter_sort.png
+[OK]   search_filter_sort (1.0s)
+       gõ đúng tên «Áo sơ mi linen cổ đứng» → sp đầu tiên đúng 1033853
+[shot] 02c_search_exact_name.png
+[OK]   search_exact_name (0.9s)
+[shot] 03_search_image.png
+       tìm ảnh lần 2: sp đầu đổi /products/3959610 → /products/4192954
+[OK]   search_image (3.2s)
+[OK]   old_search_redirect (0.7s)
+[shot] 04_product_detail.png
+[shot] 05_similar_compatible.png
+[OK]   detail_recs (4.2s)
+[shot] 08_quick_search.png
+[OK]   quick_search (2.7s)
+[expected console] Failed to load resource: net::ERR_FAILED
+[shot] 09_quick_search_fallback.png
+[OK]   quick_search_fallback (1.8s)
+[shot] 10_chat_logged_out.png
+[OK]   logged_out_guards (2.0s)
+       sau đăng nhập: http://localhost:8083/profile
+[OK]   login (0.9s)
+       thử đồ trả ảnh sau 3.2s (tính từ lúc bấm)
+[shot] 11_tryon_upper.png
+[OK]   tryon_upper (5.0s)
+       thử đồ trả ảnh sau 3.3s (tính từ lúc bấm)
+[shot] 12_tryon_pants.png
+[OK]   tryon_pants (5.0s)
+       thử đồ trả ảnh sau 3.3s (tính từ lúc bấm)
+[shot] 13_tryon_skirt.png
+[OK]   tryon_skirt (5.0s)
+       chatbot trả lời sau 7.3s, thẻ sp: 5
+[shot] 14_chat.png
+[OK]   chat (8.1s)

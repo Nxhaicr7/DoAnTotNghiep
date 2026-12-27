@@ -1,0 +1,1119 @@
+% =====================================================================
+%  SLIDE BẢO VỆ ĐỒ ÁN TỐT NGHIỆP -- PTIT, Khoa CNTT
+%  Đề tài: Hệ thống Thương mại điện tử thời trang tích hợp AI thử đồ thông minh
+%
+%  Dựa trên mẫu Beamer của Hamza Ba-mohammed (ENSIAS UM5 Rabat, Morocco,
+%  2022/2023): giữ theme CambridgeUS, cấu trúc frame và objects.tex.
+%
+%  Biên dịch: pdfLaTeX (mặc định trên Overleaf) hoặc XeLaTeX đều được.
+%  Ảnh chưa có (logo, chụp màn hình, ERD...) tự hiện thành khung chờ ghi
+%  tên tệp; chỉ cần thả đúng tệp vào thư mục images/ là ảnh tự thay vào.
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+% Muốn tỉ lệ 4:3 như mẫu gốc: bỏ "aspectratio=169," (khi đó cần chỉnh lại
+% kích thước một số hình TikZ).
+
+% ---------------- Tiếng Việt ----------------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}% XeLaTeX/LuaLaTeX: Latin Modern (mặc định) đã đủ dấu tiếng Việt
+\fi
+\usepackage[vietnamese]{babel}
+
+% ---------------- Gói từ mẫu gốc ----------------
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{setspace}
+
+% ---------------- Gói bổ sung (yêu cầu của GVHD) ----------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,calc,backgrounds,shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fontawesome5}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+% ---------------- Màu sắc ----------------
+\definecolor{cRed}{RGB}{176,30,45}      % đỏ PTIT
+\definecolor{cBlue}{RGB}{30,90,160}
+\definecolor{cGreen}{RGB}{40,120,60}
+\definecolor{cOrange}{RGB}{214,110,20}
+\definecolor{cPurple}{RGB}{110,50,150}
+\definecolor{cTeal}{RGB}{0,121,128}
+\definecolor{cGray}{RGB}{110,110,110}
+
+% ---------------- Theme ----------------
+\usetheme{CambridgeUS}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamerfont{frametitle}{size=\large}
+\setbeamercolor{block title}{bg=cRed!85!black,fg=white}
+\setbeamerfont{block title}{size=\small}
+\setbeamercolor{block body}{bg=cRed!5}
+\setbeamercolor{block title alerted}{bg=cOrange,fg=white}
+\setbeamercolor{block body alerted}{bg=cOrange!8}
+\setbeamercolor{block title example}{bg=cGreen,fg=white}
+\setbeamercolor{block body example}{bg=cGreen!7}
+
+% ---------------- Thông tin chung ----------------
+\title[HT TMĐT thời trang tích hợp AI thử đồ]{Hệ thống Thương mại điện tử thời trang\\tích hợp AI thử đồ thông minh}
+\subtitle{Đồ án tốt nghiệp}
+\author[N.X. Hải \& T.Q. Vinh]{Nguyễn Xuân Hải -- B22DCCN271\\Trương Quang Vinh -- B22DCCN906}
+\institute[PTIT]{Học viện Công nghệ Bưu chính Viễn thông\\Khoa Công nghệ Thông tin}
+% TODO: sửa thành ngày bảo vệ chính thức
+\date[2026]{Hà Nội, 2026}
+
+% ---------------- Lệnh tiện ích ----------------
+% \hinh{rộng}{cao}{tệp}{mô tả}: có tệp thì chèn ảnh, chưa có thì vẽ khung chờ
+\newcommand{\hinh}[4]{%
+  \IfFileExists{#3}{\includegraphics[width=#1,height=#2,keepaspectratio]{#3}}{%
+    \begin{tikzpicture}
+      \node[draw=cGray!70,dashed,rounded corners=3pt,fill=gray!6,
+            minimum width=#1,minimum height=#2,text width=#1-8pt,align=center,
+            font=\scriptsize\color{cGray}]
+        {{\large\faImage}\\[2pt]\textbf{#4}\\[1pt]{\tiny\texttt{\detokenize{#3}}}};
+    \end{tikzpicture}}}
+
+% Logo PTIT: thả tệp images/logo-ptit.png vào là tự thay khung chờ
+\newcommand{\logoptit}[1]{%
+  \IfFileExists{images/logo-ptit.png}%
+    {\includegraphics[height=#1]{images/logo-ptit.png}}%
+    {\tikz\node[draw=cRed,dashed,rounded corners=2pt,minimum width=#1,minimum height=#1,
+                font=\tiny\bfseries\color{cRed},align=center,inner sep=1pt]{LOGO\\PTIT};}}
+
+\newcommand{\ch}[2]{{\scriptsize\bfseries\color{#1!75!black}#2}}
+\newcommand{\nguon}[1]{{\tiny\color{cGray}\faBookmark\ #1}}
+\newcommand{\co}{\textcolor{cGreen}{\faCheck}}
+\newcommand{\khong}{\textcolor{cRed}{\faTimes}}
+\newcommand{\motphan}{\tikz[baseline=-0.6ex]{\fill[cOrange] (0,0) -- (90:0.12) arc[start angle=90,end angle=270,radius=0.12] -- cycle;\draw[cOrange,line width=0.7pt] (0,0) circle[radius=0.12];}}
+\newcommand{\oco}[1]{\co\newline{\tiny\color{black!60}#1}}
+\newcommand{\omp}[1]{\motphan\newline{\tiny\color{black!60}#1}}
+\newcommand{\icon}[2][cRed]{\textcolor{#1}{#2}}
+
+\tikzset{
+  box/.style={draw=#1!75!black,fill=#1!10,rounded corners=2pt,align=center,
+              font=\scriptsize,inner sep=3pt},
+  box/.default=cGray,
+  arr/.style={-{Stealth[length=1.8mm]},thick,draw=gray!70!black},
+  darr/.style={arr,dashed},
+  msg/.style={-{Stealth[length=1.6mm]},semithick},
+  grp/.style={draw=#1!70!black,dashed,rounded corners=4pt,inner sep=5pt},
+  lbl/.style={font=\tiny\bfseries,text=#1!70!black},
+}
+
+\pgfplotsset{
+  every axis/.append style={font=\scriptsize},
+  /pgf/number format/use comma,
+  /pgf/number format/1000 sep={.},
+}
+
+% =====================================================================
+\tikzset{
+  stat/.style={box=#1,minimum width=5.6cm,minimum height=1.25cm,text width=5.4cm,align=left},
+  act/.style={box=#1,text width=5.6cm,align=left,minimum height=0.78cm},
+  nf/.style={box=#1,text width=6.0cm,align=left,minimum height=0.62cm},
+  actor/.style={box=#1,minimum width=2.7cm,minimum height=0.95cm,font=\footnotesize},
+  uc/.style={draw=#1!70!black,fill=#1!6,ellipse,font=\tiny,align=center,inner sep=1pt,minimum height=0.55cm},
+  n/.style={box=#1,minimum height=0.6cm},
+  svc/.style={box=#1,minimum width=1.55cm,minimum height=0.85cm,font=\tiny},
+  ll/.style={box=#1,minimum width=1.75cm,minimum height=0.7cm,font=\tiny\bfseries},
+  m/.style={msg,draw=#1},
+  st/.style={box=#1,text width=2.35cm,minimum height=0.95cm,font=\tiny},
+  hd/.style={font=\scriptsize\bfseries,text=#1!75!black,anchor=west},
+  db/.style={box=#1,text width=3.1cm,align=left,font=\tiny,minimum height=3.3cm,anchor=north},
+  dh/.style={box=#1,fill=#1!75!black,text=white,text width=3.1cm,font=\scriptsize\bfseries,anchor=south},
+  card/.style={box=#1,text width=3.15cm,minimum height=2.55cm,align=left,anchor=north,font=\tiny},
+  c/.style={box=#1,font=\tiny,minimum height=0.5cm,inner sep=2pt},
+  ct/.style={box=#1,text width=13.6cm,align=left,minimum height=0.85cm,font=\scriptsize},
+  g/.style={box=#1,text width=4.2cm,minimum height=3.4cm,anchor=north,align=left,font=\scriptsize}
+}
+
+% ---------------- Người trình bày (hiện ở góc phải thanh tiêu đề) ----------------
+\def\presenter{}
+\addtobeamertemplate{frametitle}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=east,inner sep=0pt] at ([xshift=-0.25cm,yshift=-0.77cm]current page.north east) {\logoptit{0.7cm}};
+    \ifx\presenter\empty\else
+    \node[anchor=east,font=\scriptsize\itshape,text=cRed!80!black,inner sep=1pt]
+      at ([xshift=-1.05cm,yshift=-0.77cm]current page.north east) {\faUserCircle\ \presenter};\fi
+  \end{tikzpicture}}
+
+% =====================================================================
+%  BẢN 19 TRANG CHO HAI NGƯỜI TRÌNH BÀY (bố cục chốt ngày 18/12)
+%  Phần 1 (trang 1-12):  Trương Quang Vinh -- bìa, thành viên, mục lục, động lực, vấn đề, khảo sát,
+%                        mục tiêu, phân tích yêu cầu, kiến trúc, CSDL, công nghệ và triển khai
+%  Phần 2 (trang 13-19): Nguyễn Xuân Hải   -- phương pháp AI, kết quả, đánh giá, tổng kết
+%  Demo hệ thống làm riêng sau phần thuyết trình.
+%  Câu nối giữa các trang nằm trong \note{...} của từng trang. Muốn xem ghi chú
+%  khi trình chiếu hai màn hình: bỏ dấu % ở dòng \setbeameroption dưới đây.
+% =====================================================================
+% \setbeameroption{show notes on second screen=right}
+
+% ---------------- Kiểu vẽ Use Case, kiến trúc, CSDL ----------------
+% ---- Kiểu vẽ Use Case ----
+\tikzset{
+  uce/.style={rounded rectangle,draw=#1!70!black,fill=#1!13,line width=0.5pt,
+              minimum width=2.7cm,minimum height=0.38cm,inner xsep=2pt,inner ysep=0.5pt,
+              font=\scriptsize},
+  ai/.style={uce=cGreen,fill=cGreen!22,font=\scriptsize\bfseries},
+  u/.style={uce=#1,minimum width=2.85cm,minimum height=0.36cm},
+  a/.style={uce=cGreen,fill=cGreen!22,minimum width=2.85cm,minimum height=0.36cm},
+  asc/.style={draw=gray!55!black,line width=0.4pt},
+  gen/.style={-{Triangle[open,length=1.9mm,width=1.9mm]},line width=0.5pt,draw=gray!45!black},
+  ac/.style={inner sep=0pt,minimum width=0.42cm,minimum height=0.62cm},
+  acl/.style={font=\scriptsize\bfseries,align=center,text=#1!75!black,inner sep=1pt,anchor=north},
+}
+% \nguoi[tuỳ chọn nhãn]{tên node}{toạ độ}{nhãn}{màu}: tác nhân hình người que
+\newcommand{\nguoi}[5][]{% [tuỳ chọn nhãn]{tên node}{toạ độ}{nhãn}{màu}
+  \node[ac] (#2) at #3 {};
+  \draw[line width=0.75pt,draw=#5!80!black,fill=#5!25] ([yshift=-0.11cm]#2.north) circle (0.1);
+  \draw[line width=0.75pt,draw=#5!80!black]
+    ([yshift=-0.21cm]#2.north) -- ([yshift=0.2cm]#2.south)
+    ([xshift=-0.19cm,yshift=-0.31cm]#2.north) -- ([xshift=0.19cm,yshift=-0.31cm]#2.north)
+    ([yshift=0.2cm]#2.south) -- (#2.south west)
+    ([yshift=0.2cm]#2.south) -- (#2.south east);
+  \node[acl=#5,#1] (#2-l) at (#2.south) {#4};}
+% \nhom{màu}{góc trên trái}{góc dưới phải}{tên nhóm}: khung gom use case của một tác nhân
+\newcommand{\nhom}[4]{%
+  \draw[draw=#1!55,fill=#1!5,rounded corners=3pt] #2 rectangle #3;
+  \node[anchor=north west,font=\scriptsize\bfseries,text=#1!75!black,inner sep=2.5pt] at #2 {#4};}
+% ---- Kiểu vẽ sơ đồ kiến trúc ----
+\tikzset{
+  lop/.style={draw=#1!70!black,fill=#1!8,rounded corners=3pt,align=center,inner sep=3pt,
+              font=\footnotesize,minimum height=0.62cm},
+  dv/.style={draw=#1!70!black,fill=white,rounded corners=3pt,align=center,inner sep=2pt,
+             font=\footnotesize\bfseries,minimum width=1.66cm,minimum height=1.05cm,text width=1.62cm},
+  mui/.style={-{Stealth[length=1.8mm]},line width=0.7pt,draw=gray!60!black},
+  khung/.style={draw=#1!60!black,dashed,rounded corners=5pt,line width=0.6pt},
+}
+\newcommand{\mo}{\scriptsize\mdseries\color{black!70}}
+\newcommand{\tlogo}[2][0.34cm]{\raisebox{-0.22\height}{\includegraphics[height=#1]{images/logo/#2.pdf}}}
+% ---- Khối CSDL (trang thiết kế chi tiết) ----
+\tikzset{
+  csdl/.style={draw=#1!70!black,fill=#1!6,rounded corners=3pt,text width=2.45cm,align=left,
+               font=\scriptsize,inner sep=3pt,anchor=north,minimum height=1.55cm},
+  td/.style={font=\scriptsize\bfseries,text=#1!75!black,anchor=south},
+}
+
+% ---- Kiểu vẽ cho các trang mới ----
+\tikzset{
+  mt/.style={box=#1,text width=6.4cm,minimum height=1.05cm,align=left,font=\footnotesize},
+  tnh/.style={box=#1,minimum height=0.5cm,font=\scriptsize,inner sep=3pt},
+  nh/.style={box=#1,text width=6.6cm,align=left,font=\scriptsize,minimum height=1.25cm,anchor=north},
+  csdl2/.style={draw=#1!70!black,fill=#1!6,rounded corners=3pt,align=left,
+                font=\scriptsize,inner sep=4pt,anchor=north},
+  tde/.style={font=\scriptsize\bfseries,text=#1!75!black,anchor=south},
+  thamchieu/.style={dashed,-{Stealth[length=1.8mm]},draw=gray!60!black,line width=0.6pt},
+  tv/.style={draw=#1!70!black,fill=#1!5,rounded corners=4pt,
+             align=left,font=\footnotesize,inner sep=6pt,anchor=north},
+  nx/.style={draw=#1!60!black,fill=#1!6,rounded corners=2pt,text width=4.3cm,align=left,
+             font=\scriptsize,inner sep=3pt},
+  so/.style={circle,fill=cRed!85!black,text=white,font=\footnotesize\bfseries,minimum size=0.55cm,inner sep=0pt},
+  muc/.style={anchor=west,font=\small,inner sep=2pt},
+  cn/.style={draw=#1!70!black,fill=#1!6,rounded corners=3pt,align=left,
+             font=\scriptsize,inner sep=3pt,anchor=north},
+  bc/.style={draw=cRed!60!black,fill=cRed!5,rounded corners=3pt,text width=2.45cm,align=left,
+             font=\scriptsize,inner sep=3pt,minimum height=0.95cm},
+}
+% \thanhvien{màu}{toạ độ x}{chữ viết tắt}{họ tên}{mã SV}{nhãn mảng việc}{các \item nhiệm vụ}
+\newcommand{\thanhvien}[7]{%
+  \begin{scope}[shift={(#2,0)}]
+    \node[draw=#1!70!black,fill=#1!4,rounded corners=5pt,minimum width=6.5cm,minimum height=5.0cm,anchor=north] (the) at (0,0) {};
+    \fill[#1!78!black,rounded corners=5pt] (the.north west) rectangle ([yshift=-1.35cm]the.north east);
+    \fill[#1!78!black] ([yshift=-0.7cm]the.north west) rectangle ([yshift=-1.35cm]the.north east);
+    \node[circle,fill=white,minimum size=0.95cm,inner sep=0pt,font=\footnotesize\bfseries,text=#1!78!black]
+      at ([xshift=0.75cm,yshift=-0.68cm]the.north west) {#3};
+    \node[anchor=west,text=white,font=\large\bfseries,inner sep=0pt] at ([xshift=1.4cm,yshift=-0.48cm]the.north west) {#4};
+    \node[anchor=west,fill=white,text=#1!78!black,rounded corners=2pt,font=\scriptsize\bfseries,inner xsep=3pt,inner ysep=2pt]
+      at ([xshift=1.4cm,yshift=-0.98cm]the.north west) {#5};
+    \node[anchor=east,draw=white,text=white,rounded corners=2pt,font=\scriptsize\bfseries,inner sep=3pt]
+      at ([xshift=-0.25cm,yshift=-0.98cm]the.north east) {#6};
+    \node[anchor=north west,text width=5.95cm,align=left,font=\footnotesize,inner sep=0pt]
+      at ([xshift=0.25cm,yshift=-1.6cm]the.north west) {%
+        \begin{list}{\textcolor{#1!78!black}{\faCheckCircle}}{\setlength{\leftmargin}{1.3em}\setlength{\labelwidth}{1em}%
+          \setlength{\labelsep}{0.35em}\setlength{\itemsep}{3pt}\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}
+          #7
+        \end{list}};
+  \end{scope}}
+
+% \vande{x}{y}{rộng}{màu}{biểu tượng}{tiêu đề}{nội dung}: thẻ vấn đề (góc trên trái tại x,y)
+% thẻ có chiều cao tùy chọn: x, y, rộng, cao, màu, biểu tượng, tiêu đề, nội dung
+\newcommand{\ocard}[8]{%
+  \node[draw=#5!55!black,fill=#5!5,rounded corners=3pt,anchor=north west,inner sep=0pt,
+        minimum width=#3cm,minimum height=#4cm] (oc) at (#1,#2) {};
+  \node[circle,fill=#5!80!black,text=white,minimum size=0.66cm,inner sep=0pt,font=\footnotesize]
+    at ([xshift=0.6cm]oc.west) {#6};
+  \node[anchor=west,inner sep=0pt] at ([xshift=1.1cm]oc.west)
+    {\parbox{\dimexpr #3cm-1.3cm\relax}{\raggedright
+      {\footnotesize\bfseries\color{#5!80!black}#7\par}\vspace{2pt}
+      {\scriptsize #8\par}}};}
+\newcommand{\otile}[5]{% x, y (góc trên trái), màu, biểu tượng, tên (2 dòng)
+  \node[draw=#3!55!black,fill=#3!7,rounded corners=3pt,anchor=north west,inner sep=0pt,
+        minimum width=1.4cm,minimum height=1.45cm] (ot) at (#1,#2) {};
+  \node[circle,fill=#3!80!black,text=white,minimum size=0.58cm,inner sep=0pt,font=\scriptsize]
+    at ([yshift=-0.42cm]ot.north) {#4};
+  \node[anchor=north,inner sep=0pt,align=center,font=\scriptsize,text=#3!50!black]
+    at ([yshift=-0.8cm]ot.north) {#5};}
+\newcommand{\tacnhan}[5]{% x, y, rộng, màu, nội dung
+  \node[draw=#4!55!black,fill=#4!8,rounded corners=3pt,minimum width=#3cm,minimum height=0.62cm,
+        inner sep=1pt,font=\scriptsize,anchor=north west] at (#1,#2) {#5};}
+\newcommand{\vande}[7]{%
+  \node[draw=#4!55!black,fill=#4!4,rounded corners=3pt,anchor=north west,inner sep=0pt,
+        minimum width=#3cm,minimum height=2.1cm] (vd) at (#1,#2) {};
+  \node[circle,fill=#4!80!black,text=white,minimum size=0.62cm,inner sep=0pt,font=\footnotesize]
+    at ([xshift=0.45cm,yshift=-0.45cm]vd.north west) {#5};
+  \node[anchor=north west,inner sep=0pt]
+    at ([xshift=0.9cm,yshift=-0.2cm]vd.north west)
+    {\parbox[t]{\dimexpr #3cm-1.15cm\relax}{\raggedright
+      {\footnotesize\bfseries\color{#4!80!black}#6\par}\vspace{2pt}
+      {\scriptsize #7\par}}};}
+
+\begin{document}
+
+% ===================== PHẦN 1: TRƯƠNG QUANG VINH =====================
+% (1) Trang bìa
+\begin{frame}[plain]
+  \note{Chào hội đồng. Giới thiệu tên đề tài và hai thành viên.
+  Nói rõ cách chia: "Em là Vinh, trình bày vấn đề, phân tích, thiết kế và triển khai hệ thống. Bạn Hải trình bày phương pháp, kết quả và đánh giá của phần AI."}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[cRed] (current page.north west) rectangle ([yshift=-0.35cm]current page.north east);
+    \fill[cRed] (current page.south west) rectangle ([yshift=0.25cm]current page.south east);
+    \fill[cRed!6] ([yshift=-0.35cm]current page.north west) rectangle ([xshift=0.25cm,yshift=0.25cm]current page.south west);
+    \fill[cRed!6] ([yshift=-0.35cm]current page.north east) rectangle ([xshift=-0.25cm,yshift=0.25cm]current page.south east);
+  \end{tikzpicture}
+  \centering
+  \vspace*{-0.1cm}
+  {\small\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\\[5pt] KHOA CÔNG NGHỆ THÔNG TIN\par}
+  \vspace{0.25cm}
+  \logoptit{1.7cm}\par
+  \vspace{0.25cm}
+  {\footnotesize\color{cGray} ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC\par}
+  \vspace{0.15cm}
+  {\Large\bfseries\color{cRed} HỆ THỐNG THƯƠNG MẠI ĐIỆN TỬ THỜI TRANG\\[2pt] TÍCH HỢP AI THỬ ĐỒ THÔNG MINH\par}
+  \vspace{0.45cm}
+  \begin{tabular}{@{}r@{\hspace{0.5em}}l@{}}
+    \small Giảng viên hướng dẫn: & \small\bfseries ThS. Nguyễn Quang Huy\\[3pt]
+    \small Sinh viên thực hiện:  & \small\bfseries Nguyễn Xuân Hải -- B22DCCN271\\
+                                 & \small\bfseries Trương Quang Vinh -- B22DCCN906\\
+  \end{tabular}\par
+  \vspace{0.4cm}
+  {\footnotesize Hà Nội, 2026\par}% TODO: thay bằng ngày bảo vệ chính thức
+\end{frame}
+
+
+
+% Giới thiệu thành viên và phân công nhiệm vụ (theo Bảng phân công nhiệm vụ đồ án)
+\section[Giới thiệu]{Thành viên và phân công nhiệm vụ}
+\begin{frame}{Thành viên và phân công nhiệm vụ}
+  \note{Giới thiệu ngắn hai thành viên và phần việc của từng người, theo bảng phân công trong quyển.
+  Nói luôn cách chia phần trình bày: em trình bày phần hệ thống, bạn Hải trình bày phần AI.
+  Câu nối: "Nội dung trình bày gồm các phần sau."}
+  \centering
+  \begin{tikzpicture}
+    \thanhvien{cGreen}{0}{NXH}{Nguyễn Xuân Hải}{B22DCCN271}{\faMagic\ AI}{%
+      \item Thu thập, xử lý dữ liệu trang phục
+      \item Xây dựng các mô-đun AI: thử đồ ảo, tìm kiếm sản phẩm bằng văn bản và hình ảnh, gợi ý sản phẩm, chatbot tư vấn
+      \item Tích hợp các tính năng AI vào website
+      \item Viết báo cáo phần AI}
+    \thanhvien{cBlue}{7.1}{TQV}{Trương Quang Vinh}{B22DCCN906}{\faServer\ Hệ thống web}{%
+      \item Phân tích, thiết kế hệ thống
+      \item Xây dựng backend theo kiến trúc microservices
+      \item Xây dựng website bán hàng và trang quản trị
+      \item Triển khai hệ thống
+      \item Viết báo cáo phần hệ thống web}
+  \end{tikzpicture}\\[6pt]
+  {\scriptsize\color{cGray}Giảng viên hướng dẫn: ThS. Nguyễn Quang Huy}\\[1pt]
+  \nguon{Bảng phân công nhiệm vụ đồ án}
+\end{frame}
+
+% Mục lục
+\section[Mục lục]{Mục lục}
+\begin{frame}{Mục lục}
+  \note{Đọc lướt, không đọc từng mục: "Bài trình bày đi từ động lực, vấn đề và khảo sát, qua phân tích và thiết kế hệ thống, đến phương pháp, kết quả của các tính năng AI và phần đánh giá."
+  Câu nối: "Đầu tiên là động lực và lý do chọn đề tài."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \foreach \i/\ic/\tx [count=\k from 0] in {
+        1/\faLightbulb/Động lực và lý do chọn đề tài,
+        2/\faExclamationCircle/Bối cảnh và vấn đề cần giải quyết,
+        3/\faSearch/Khảo sát các hệ thống tương tự,
+        4/\faBullseye/Mục tiêu và phạm vi đề tài,
+        5/\faListUl/Phân tích yêu cầu,
+        6/\faSitemap/Kiến trúc tổng thể hệ thống,
+        7/\faDatabase/Thiết kế chi tiết hệ thống}
+    {
+      \node[so] (n\i) at (0,-\k*0.74) {\i};
+      \node[muc] at ([xshift=4pt]n\i.east) {\makebox[0.5cm][c]{\textcolor{cRed!80!black}{\ic}}\ \tx};
+    }
+    \foreach \i/\ic/\tx [count=\k from 0] in {
+        8/\faDocker/Công nghệ và quá trình triển khai,
+        9/\faMagic/Phương pháp tiếp cận và giải pháp đề xuất,
+        10/\faChartBar/Kết quả thực nghiệm và minh họa,
+        11/\faBalanceScale/Đánh giá và thảo luận,
+        12/\faRocket/{Đóng góp chính, hạn chế và hướng phát triển},
+        13/\faFlagCheckered/Tổng kết}
+    {
+      \node[so] (n\i) at (7.4,-\k*0.74) {\i};
+      \node[muc] at ([xshift=4pt]n\i.east) {\makebox[0.5cm][c]{\textcolor{cRed!80!black}{\ic}}\ \tx};
+    }
+    \begin{pgfonlayer}{background}
+      \draw[cRed!35,line width=1.2pt] (n1.center) -- (n7.center);
+      \draw[cRed!35,line width=1.2pt] (n8.center) -- (n13.center);
+    \end{pgfonlayer}
+  \end{tikzpicture}
+\end{frame}
+
+% (2) Động lực và lý do chọn đề tài
+\section[Động lực]{Động lực và lý do chọn đề tài}
+\begin{frame}{Động lực và lý do chọn đề tài}
+  \note{Câu mở: "Thương mại điện tử Việt Nam tăng rất nhanh, và thời trang -- phụ kiện là một trong bốn ngành hàng chủ lực."
+  Biểu đồ trái: theo VECOM, quy mô năm 2025 là 38,5 tỷ USD, tăng 21\% so với 2024 và gấp gần 10 lần năm 2015.
+  Nếu bị hỏi con số 31 tỷ USD của Bộ Công Thương: đó là ước tính của Cục Thương mại điện tử, nhóm dẫn theo báo cáo EBI 2026 của VECOM.
+  Giữa: nhưng quần áo bị trả lại nhiều, khoảng một phần tư số đơn ở Mỹ; lý do hàng đầu là không vừa kích cỡ, dáng người, gấp hơn ba lần lý do màu sắc.
+  Bên phải: vì vậy nhóm xây dựng website bán hàng có công cụ AI giúp khách chọn đúng sản phẩm.
+  Câu nối: "Cụ thể khách gặp khó ở đâu, và hệ thống phải đáp ứng điều gì, em trình bày ở trang sau."}
+  \begin{columns}[T,onlytextwidth]
+    % ---- thị trường ----
+    \begin{column}{0.3\textwidth}
+      {\scriptsize\bfseries\color{cRed!85!black}\faChartLine\ Quy mô TMĐT Việt Nam (tỷ USD)}\\[2pt]
+      \begin{tikzpicture}
+        \begin{axis}[ybar,width=4.7cm,height=3.7cm,ymin=0,ymax=48,
+            symbolic x coords={2015,2025},xtick=data,bar width=20pt,enlarge x limits=0.55,
+            axis y line=none,axis x line*=bottom,x tick label style={font=\scriptsize},
+            nodes near coords={\pgfmathprintnumber[use comma]\pgfplotspointmeta},
+            every node near coord/.append style={font=\scriptsize\bfseries}]
+          \addplot[fill=cRed!70,draw=cRed] coordinates {(2015,4) (2025,38.5)};
+        \end{axis}
+        \draw[-{Stealth[length=2mm]},cRed!80!black,line width=0.8pt] (0.95,0.75) to[bend left=35] node[above left,font=\scriptsize\bfseries,text=cRed!80!black]{gấp gần 10 lần} (2.05,2.4);
+      \end{tikzpicture}\\[-2pt]
+      {\tiny\color{cGray} 2025 tăng 21\% so với 2024}\\[4pt]
+      \begin{tikzpicture}
+        \node[nx=cRed] {Thị trường gấp gần 10 lần sau 10 năm; thời trang -- phụ kiện là một trong bốn ngành hàng chủ lực.};
+      \end{tikzpicture}
+    \end{column}
+    % ---- trả hàng ----
+    \begin{column}{0.33\textwidth}
+      {\scriptsize\bfseries\color{cOrange!85!black}\faUndo\ Trả hàng quần áo trực tuyến (Mỹ)}\\[4pt]
+      \begin{tikzpicture}
+        \draw[line width=3mm,cGray!22] (0,0) circle (0.5);
+        \draw[line width=3mm,cOrange] (90:0.5) arc[start angle=90,end angle={90-360*0.244},radius=0.5];
+        \node[font=\scriptsize\bfseries,text=cOrange!85!black] at (0,0) {24,4\%};
+        \node[font=\scriptsize,anchor=west,text width=3.1cm] at (0.85,0) {đơn quần áo mua trực tuyến bị \textbf{trả lại}};
+      \end{tikzpicture}\\[4pt]
+      {\scriptsize Lý do trả hàng hàng đầu}\\[-1pt]
+      {\tiny\color{cGray}\% trong 100 doanh nghiệp được hỏi}\\[2pt]
+      \begin{tikzpicture}
+        \begin{axis}[xbar,width=5.1cm,height=3.1cm,xmin=0,xmax=70,
+            symbolic y coords={Hư hỏng,Màu sắc,{Kích cỡ, dáng}},ytick=data,bar width=6pt,
+            enlarge y limits=0.4,axis x line=none,axis y line*=left,y axis line style={draw=none},
+            major tick length=0pt,yticklabel style={font=\scriptsize},
+            nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+            every node near coord/.append style={font=\scriptsize\bfseries}]
+          \addplot[fill=cBlue!70,draw=cBlue] coordinates {(10,Hư hỏng) (16,Màu sắc) (53,{Kích cỡ, dáng})};
+        \end{axis}
+      \end{tikzpicture}\\[2pt]
+      \begin{tikzpicture}
+        \node[nx=cOrange] {Khoảng 1/4 số đơn bị trả lại; lý do hàng đầu là không vừa, gấp hơn ba lần lý do màu sắc.};
+      \end{tikzpicture}
+    \end{column}
+    % ---- lý do chọn đề tài ----
+    \begin{column}{0.34\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          buoc/.style={box=cGray,fill=white,text width=4.45cm,minimum height=0.85cm,align=left,font=\scriptsize}]
+        \node[buoc,draw=cGray!70] (x1) at (0,0)     {\faTshirt\ Quần áo phải \textbf{nhìn, mặc thử} mới chọn được};
+        \node[buoc,draw=cGray!70] (x2) at (0,-1.2)  {\faLaptop\ Mua trực tuyến: chỉ xem ảnh người mẫu, \textbf{khó chọn đúng}};
+        \node[buoc,draw=cOrange!80!black,fill=cOrange!8] (x3) at (0,-2.4) {\faUndo\ Mua sai kích cỡ, sai dáng nên \textbf{trả hàng nhiều}};
+        \node[buoc,draw=cRed!80!black,fill=cRed!7,minimum height=1.15cm] (x4) at (0,-3.75)
+          {\faStore\ \textbf{Lý do chọn đề tài}: xây dựng website bán quần áo có sẵn \textbf{công cụ AI} giúp khách chọn đúng ngay từ lần mua đầu};
+        \foreach \a/\b in {x1/x2,x2/x3,x3/x4} \draw[arr] (\a) -- (\b);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vfill
+  \nguon{VECOM, EBI 2026 [1]; Coresight Research 2023 [2]; mục 1.1 của đồ án}
+\end{frame}
+
+% (3) Bối cảnh và vấn đề cần giải quyết
+\section[Vấn đề]{Bối cảnh và vấn đề cần giải quyết}
+\begin{frame}{Bối cảnh và vấn đề cần giải quyết}
+  \note{Câu mở: "Vấn đề có hai phía: phía khách hàng và phía hệ thống."
+  Phía khách hàng: bốn khó khăn khi mua quần áo trực tuyến, mỗi khó khăn sau này ứng với một tính năng AI.
+  Phía hệ thống: tác vụ AI tốn nhiều tài nguyên và có độ trễ cao, trong khi luồng mua hàng, thanh toán cần phản hồi nhanh, ổn định; đơn hàng, tồn kho, thanh toán phải nhất quán kể cả khi nhiều khách cùng đặt.
+  Câu nối: "Các website thời trang hiện nay đã giải quyết được đến đâu? Nhóm khảo sát năm website."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % ---- phía khách hàng ----
+    \node[anchor=south west,font=\small\bfseries,text=cRed!85!black,inner sep=0pt] at (0,0.15) {\faUser\ Phía khách hàng};
+    \draw[cRed!70!black,line width=1.2pt] (0,0.05) -- (9.0,0.05);
+    \vande{0}{-0.2}{4.35}{cRed}{\faTshirt}{Không mặc thử được}{Chỉ xem đồ trên người mẫu, không biết mình mặc trông thế nào}
+    \vande{4.65}{-0.2}{4.35}{cRed}{\faSearch}{Khó mô tả bằng từ khóa}{Quần áo khác nhau ở kiểu dáng, chất liệu, họa tiết; tìm kiếm truyền thống chỉ khớp chữ trong tên sản phẩm}
+    \vande{0}{-2.55}{4.35}{cRed}{\faComments}{Thiếu người tư vấn}{Không ai gợi ý kích cỡ, cách phối đồ theo dịp mặc}
+    \vande{4.65}{-2.55}{4.35}{cRed}{\faThumbsUp}{Muốn được gợi ý}{Những món hợp với món đang xem, thay vì tự lướt cả danh mục}
+    % ---- phía hệ thống ----
+    \node[anchor=south west,font=\small\bfseries,text=cOrange!85!black,inner sep=0pt] at (9.6,0.15) {\faServer\ Phía hệ thống};
+    \draw[cOrange!80!black,line width=1.2pt] (9.6,0.05) -- (14.6,0.05);
+    \vande{9.6}{-0.2}{5.0}{cOrange}{\faMicrochip}{AI tốn nhiều tài nguyên, độ trễ cao}{AI lỗi hoặc phản hồi chậm thì khách \textbf{vẫn phải xem và mua hàng bình thường}}
+    \vande{9.6}{-2.55}{5.0}{cOrange}{\faBoxes}{Dữ liệu phải nhất quán}{Nhiều khách cùng đặt một biến thể thì \textbf{không được bán vượt tồn kho}; thanh toán thất bại hoặc quá hạn thì trả hàng về kho, hoàn tiền}
+  \end{tikzpicture}\\[8pt]
+  \raggedright\nguon{Mục 1.1, 1.4.3, 2.1.3 của đồ án}
+\end{frame}
+
+% (4) Khảo sát các hệ thống tương tự
+\section[Khảo sát]{Khảo sát các hệ thống tương tự}
+\begin{frame}{Khảo sát các hệ thống tương tự}
+  \note{Câu mở: "Nhóm khảo sát năm website thời trang lớn đang bán ở Việt Nam."
+  Cả năm đều làm tốt phần nền: danh mục, ảnh, đặt hàng, thanh toán, đổi trả, kênh liên hệ. Cột chọn size là cột có dấu tích: Coolmate gợi ý theo chiều cao, cân nặng; Uniqlo có MySize ASSIST và đo bằng camera điện thoại. Ba trang còn lại chỉ có bảng size hoặc trang hướng dẫn.
+  Cột tư vấn phối đồ chỉ đạt một phần: lookbook của IVY moda, StyleHint của Uniqlo, blog của YODY đều soạn sẵn cho mọi người, chưa tư vấn riêng cho từng khách.
+  Hai cột thử đồ ảo và tìm bằng câu, ảnh thì chưa trang nào có. Đây chính là phần đề tài bổ sung.
+  Câu nối: "Từ đó nhóm đặt ra mục tiêu và phạm vi cho đề tài."}
+  \centering\scriptsize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{1.4cm}}@{}}
+    \toprule
+    \textbf{Website} & \textbf{Điểm mạnh nổi bật} & \textbf{Hỗ trợ chọn size} & \textbf{Thử đồ ảo} & \textbf{Tìm bằng câu, ảnh} & \textbf{Tư vấn phối đồ}\\
+    \midrule
+    Coolmate  & \textbf{Gợi ý size theo chiều cao, cân nặng}; nhiều cách thanh toán trực tuyến; đổi trả tận nơi 60 ngày; hội viên CoolClub & \co & \khong & \khong & \khong\\
+    IVY moda  & \textbf{Khoảng 14 lookbook nữ}, có bộ chỉ bán trực tuyến; ô tìm kiếm kèm từ khóa phổ biến; hotline, chat, Zalo, ứng dụng & \motphan & \khong & \khong & \motphan\\
+    Uniqlo    & \textbf{MySize ASSIST}, \textbf{MySize CAMERA} đo bằng điện thoại; Order \& Pick nhận tại cửa hàng sau khoảng 2 giờ & \co & \khong & \khong & \motphan\\
+    Canifa    & \textbf{Hơn 60.000 sản phẩm}; giao diện điện thoại tối giản; tra cứu đơn; giao toàn quốc 2--7 ngày, COD & \motphan & \khong & \khong & \khong\\
+    YODY      & Hướng dẫn chọn size; \textbf{bán cả mẫu, size không có ở cửa hàng}; blog thời trang; đổi trả 15 ngày & \motphan & \khong & \khong & \motphan\\
+    \bottomrule
+  \end{tabularx}\\[2pt]
+  {\tiny\color{cGray}\co\ có \quad \motphan\ một phần \quad \khong\ chưa có \hfill \faBookmark\ Mục 1.2 của đồ án; [3]--[5]}\\[8pt]
+  \begin{tikzpicture}
+    \node[draw=cBlue!60!black,fill=cBlue!6,rounded corners=2pt,text width=14.3cm,inner sep=6pt,align=left,font=\scriptsize] {%
+      \textcolor{cBlue!80!black}{\faClipboardCheck\ \textbf{Nhận xét:}} các website đã làm tốt quy trình mua bán và đầu tư nhiều nhất cho khâu chọn size; tư vấn phối đồ chỉ ở dạng \textbf{soạn sẵn cho mọi người} (lookbook, blog, StyleHint); \textbf{chưa trang nào} có thử đồ ảo hay tìm bằng câu mô tả, hình ảnh.};
+  \end{tikzpicture}
+\end{frame}
+
+% (5) Mục tiêu và phạm vi đề tài
+\section[Mục tiêu, phạm vi]{Mục tiêu và phạm vi đề tài}
+\begin{frame}{Mục tiêu và phạm vi đề tài}
+  \note{Câu mở: "Đề tài có ba mục tiêu."
+  Mục tiêu một và ba là phần hệ thống em trình bày; mục tiêu hai là bốn tính năng AI, bạn Hải trình bày ở phần sau. Trang cuối sẽ đối chiếu lại ba mục tiêu này.
+  Phạm vi: một cửa hàng bán lẻ B2C với năm tác nhân, hai tác nhân phía khách và ba vai trò nội bộ. Giới hạn nói nhanh, nhấn hai ý: chưa thử đầm, chatbot chỉ đọc dữ liệu.
+  Câu nối: "Từ mục tiêu và phạm vi này, nhóm phân tích yêu cầu của hệ thống."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % ---- Mục tiêu ----
+    \node[anchor=south west,font=\small\bfseries,text=cRed!85!black,inner sep=0pt] at (0,0.15) {\faBullseye\ Mục tiêu};
+    \draw[cRed!70!black,line width=1.2pt] (0,0.05) -- (6.7,0.05);
+    \ocard{0}{-0.25}{6.7}{1.6}{cOrange}{\faShoppingCart}{1. Quy trình mua sắm đầy đủ}{Tìm kiếm, đặt hàng, thanh toán, giao hàng, trả hàng; trang quản trị cho nhân viên và quản trị viên}
+    \ocard{0}{-2.05}{6.7}{1.6}{cBlue}{\faMagic}{2. Bốn tính năng AI}{Tìm bằng câu mô tả và hình ảnh, gợi ý sản phẩm, chatbot tư vấn phong cách, thử đồ ảo}
+    \ocard{0}{-3.85}{6.7}{1.6}{cRed}{\faIcon{shield-alt}}{3. Tách AI khỏi nghiệp vụ bán hàng}{AI lỗi hay chậm không làm gián đoạn việc mua bán; đơn hàng, tồn kho, thanh toán luôn khớp}
+    % ---- Phạm vi ----
+    \node[anchor=south west,font=\small\bfseries,text=cBlue!85!black,inner sep=0pt] at (7.1,0.15) {\faUsers\ Phạm vi};
+    \draw[cBlue!70!black,line width=1.2pt] (7.1,0.05) -- (14.6,0.05);
+    \node[anchor=north west,font=\scriptsize,text=black!75,inner sep=0pt] at (7.1,-0.2)
+      {Một cửa hàng thời trang bán lẻ B2C, \textbf{năm tác nhân}:};
+    \otile{7.1}{-0.6}{cBlue}{\faUser}{Khách\\vãng lai}
+    \otile{8.625}{-0.6}{cBlue}{\faUserCheck}{Khách\\hàng}
+    \otile{10.15}{-0.6}{cOrange}{\faBoxOpen}{Nhân viên\\sản phẩm}
+    \otile{11.675}{-0.6}{cTeal}{\faWarehouse}{Nhân viên\\kho}
+    \otile{13.2}{-0.6}{cRed}{\faUserShield}{Quản trị\\viên}
+    \draw[black!45,line width=0.8pt] (7.15,-2.15) -- ++(0,0.08) (7.15,-2.15) -- (10.0,-2.15) -- ++(0,0.08);
+    \draw[black!45,line width=0.8pt] (10.2,-2.15) -- ++(0,0.08) (10.2,-2.15) -- (14.55,-2.15) -- ++(0,0.08);
+    \node[fill=white,inner sep=2pt,font=\tiny\bfseries,text=black!65] at (8.575,-2.15) {KHÁCH};
+    \node[fill=white,inner sep=2pt,font=\tiny\bfseries,text=black!65] at (12.375,-2.15) {NỘI BỘ};
+    % ---- Giới hạn ----
+    \node[draw=cGray!80,fill=black!3,rounded corners=3pt,anchor=north west,inner sep=0pt,
+          minimum width=7.5cm,minimum height=2.95cm] (gh) at (7.1,-2.5) {};
+    \node[anchor=north west,inner sep=0pt] at ([xshift=0.3cm,yshift=-0.22cm]gh.north west)
+      {\parbox{6.9cm}{\raggedright
+        {\footnotesize\bfseries\color{cRed!80!black}\faExclamationTriangle\ Giới hạn\par}\vspace{4pt}
+        \scriptsize
+                  \makebox[0.9em][l]{\textcolor{cRed!70!black}{\tiny\faCircle}}Không phải sàn nhiều người bán\par\vspace{3pt}
+          \makebox[0.9em][l]{\textcolor{cRed!70!black}{\tiny\faCircle}}Thử đồ: áo, quần dài, quần short, chân váy; \textbf{chưa có đầm}\par\vspace{3pt}
+          \makebox[0.9em][l]{\textcolor{cRed!70!black}{\tiny\faCircle}}Chatbot \textbf{chỉ đọc dữ liệu}, chỉ nhận câu hỏi văn bản\par\vspace{3pt}
+          \makebox[0.9em][l]{\textcolor{cRed!70!black}{\tiny\faCircle}}Gợi ý theo nội dung sản phẩm, chưa theo hành vi\par\vspace{3pt}
+          \makebox[0.9em][l]{\textcolor{cRed!70!black}{\tiny\faCircle}}Ba vai trò nhân viên cố định\par\vspace{3pt}}};
+  \end{tikzpicture}\\[6pt]
+  \raggedright\nguon{Mục 1.3 của đồ án}
+\end{frame}
+
+% (6) Phân tích yêu cầu (1/2): chức năng và phi chức năng
+\section[Phân tích yêu cầu]{Phân tích yêu cầu}
+\begin{frame}{Phân tích yêu cầu (1/2): chức năng và phi chức năng}
+  \note{Câu mở: "Yêu cầu chức năng chia thành ba nhóm nghiệp vụ."
+  Nhóm mua hàng là phần nền giống các website đã khảo sát: tìm kiếm, lọc, giỏ hàng, đặt hàng với tối đa hai mã giảm giá, thanh toán COD, payOS hoặc ví, nạp ví, theo dõi và hủy đơn, trả hàng trong 7 ngày, đánh giá, nhận thông báo. Nhất quán: thanh toán lỗi hoặc quá hạn thì trả hàng về kho, hoàn tiền. Nhóm AI là phần đề tài thêm vào. Nhóm quản lý cửa hàng dành cho nhân viên và quản trị viên.
+  Bên phải là sáu yêu cầu phi chức năng. Nhấn hàng giữa: nhất quán và sẵn sàng, vì hai yêu cầu này quyết định kiến trúc ở trang sau. Bảo mật: phân quyền theo vai trò, mật khẩu mã hóa một chiều, OTP cho nhân viên.
+  Câu nối: "Ai dùng chức năng nào thì được thể hiện trên biểu đồ Use Case."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % ---- Yêu cầu chức năng ----
+    \node[anchor=south west,font=\small\bfseries,text=cRed!85!black,inner sep=0pt] at (0,0.15) {\faListUl\ Yêu cầu chức năng};
+    \draw[cRed!70!black,line width=1.2pt] (0,0.05) -- (6.7,0.05);
+    \ocard{0}{-0.25}{6.7}{1.6}{cBlue}{\faShoppingCart}{Mua hàng}{Tìm kiếm, giỏ hàng, đặt hàng, mã giảm giá; thanh toán COD, payOS, ví; theo dõi, trả hàng}
+    \ocard{0}{-2.05}{6.7}{1.6}{cGreen}{\faMagic}{Tính năng AI}{Tìm bằng câu mô tả, ảnh; gợi ý sản phẩm; chatbot tư vấn; thử đồ ảo}
+    \ocard{0}{-3.85}{6.7}{1.6}{cOrange}{\faStore}{Quản lý cửa hàng}{Sản phẩm, tồn kho, đơn hàng, vận đơn GHN, trả hàng, mã giảm giá, tài khoản, thống kê}
+    % ---- Yêu cầu phi chức năng ----
+    \node[anchor=south west,font=\small\bfseries,text=cBlue!85!black,inner sep=0pt] at (7.1,0.15) {\faSlidersH\ Yêu cầu phi chức năng};
+    \draw[cBlue!70!black,line width=1.2pt] (7.1,0.05) -- (14.6,0.05);
+        \node[draw=cTeal!45!black,rounded corners=3pt,anchor=north west,inner sep=0pt,minimum width=7.5cm,minimum height=5.20cm] (pcn) at (7.1,-0.25) {};
+    \node[circle,fill=cTeal!80!black,text=white,minimum size=0.56cm,inner sep=0pt,font=\scriptsize] at (7.55,-0.683) {\faBolt};
+    \node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=cTeal!80!black] at (8.0,-0.683) {Hiệu năng};
+    \node[anchor=west,inner sep=0pt] at (9.6,-0.683) {\parbox{4.8cm}{\raggedright\scriptsize Thao tác thường dùng dưới 200 ms; tìm bằng ảnh trong 1,5 s}};
+    \draw[black!18] (7.25,-1.117) -- (14.45,-1.117);
+    \node[circle,fill=cTeal!80!black,text=white,minimum size=0.56cm,inner sep=0pt,font=\scriptsize] at (7.55,-1.550) {\faIcon{expand-arrows-alt}};
+    \node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=cTeal!80!black] at (8.0,-1.550) {Mở rộng};
+    \node[anchor=west,inner sep=0pt] at (9.6,-1.550) {\parbox{4.8cm}{\raggedright\scriptsize Tăng tài nguyên riêng cho sản phẩm, tồn kho}};
+    \fill[cRed!6] (7.13,-2.003) rectangle (14.57,-2.830);
+    \draw[black!18] (7.25,-1.983) -- (14.45,-1.983);
+    \node[circle,fill=cRed!80!black,text=white,minimum size=0.56cm,inner sep=0pt,font=\scriptsize] at (7.55,-2.417) {\faBoxes};
+    \node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=cRed!80!black] at (8.0,-2.417) {Nhất quán};
+    \node[anchor=west,inner sep=0pt] at (9.6,-2.417) {\parbox{4.8cm}{\raggedright\scriptsize Không bán vượt tồn kho; thanh toán lỗi thì trả kho, hoàn tiền}};
+    \fill[cRed!6] (7.13,-2.870) rectangle (14.57,-3.697);
+    \draw[black!18] (7.25,-2.850) -- (14.45,-2.850);
+    \node[circle,fill=cRed!80!black,text=white,minimum size=0.56cm,inner sep=0pt,font=\scriptsize] at (7.55,-3.283) {\faIcon{shield-alt}};
+    \node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=cRed!80!black] at (8.0,-3.283) {Sẵn sàng};
+    \node[anchor=west,inner sep=0pt] at (9.6,-3.283) {\parbox{4.8cm}{\raggedright\scriptsize AI lỗi hay chậm thì khách vẫn mua được, website ẩn tính năng đó}};
+    \draw[black!18] (7.25,-3.717) -- (14.45,-3.717);
+    \node[circle,fill=cTeal!80!black,text=white,minimum size=0.56cm,inner sep=0pt,font=\scriptsize] at (7.55,-4.150) {\faLock};
+    \node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=cTeal!80!black] at (8.0,-4.150) {Bảo mật};
+    \node[anchor=west,inner sep=0pt] at (9.6,-4.150) {\parbox{4.8cm}{\raggedright\scriptsize Phân quyền theo vai trò; mã hóa mật khẩu; OTP cho nhân viên}};
+    \draw[black!18] (7.25,-4.583) -- (14.45,-4.583);
+    \node[circle,fill=cTeal!80!black,text=white,minimum size=0.56cm,inner sep=0pt,font=\scriptsize] at (7.55,-5.017) {\faIcon{mobile-alt}};
+    \node[anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=cTeal!80!black] at (8.0,-5.017) {Giao diện};
+    \node[anchor=west,inner sep=0pt] at (9.6,-5.017) {\parbox{4.8cm}{\raggedright\scriptsize Hiển thị tốt trên máy tính, máy tính bảng, điện thoại}};
+    \node[anchor=north east,font=\tiny,text=cGray,inner sep=0pt] at (14.6,-5.6)
+      {\textcolor{cRed!80!black}{\faSquare}\ quyết định kiến trúc hệ thống};
+  \end{tikzpicture}\\[2pt]
+  \raggedright\nguon{Mục 2.1.2, 2.1.3 của đồ án}
+\end{frame}
+
+% Trang 5: Phân tích yêu cầu -- Use Case tổng quát rút gọn, gom theo tác nhân (đầy đủ ở Hình 2.1)
+\begin{frame}{Phân tích yêu cầu (2/2): biểu đồ Use Case}
+  \note{Câu mở: "Biểu đồ Use Case cho thấy tác nhân nào dùng chức năng nào."
+  Đi từ trái sang phải: khách vãng lai xem và tìm sản phẩm; khách hàng có thêm mua hàng, thanh toán, trả hàng và ba tính năng AI tô màu xanh lá.
+  Bên phải là phía cửa hàng: nhân viên sản phẩm, nhân viên kho, quản trị viên có toàn bộ quyền của hai nhóm và thêm quản lý nhân viên, thống kê. Use case quản lý yêu cầu trả hàng (tô tím) dùng chung: nhân viên sản phẩm duyệt, nhân viên kho nhận và kiểm tra hàng.
+  Nếu hội đồng hỏi về ký hiệu: đây là bản rút gọn để trình bày, biểu đồ UML đầy đủ là Hình 2.1 trong quyển.
+  Câu nối: "Để đáp ứng các yêu cầu này, nhóm thiết kế kiến trúc như sau."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % ---- khung hệ thống ----
+    \draw[draw=cGray!60,rounded corners=4pt] (0.95,0.0) rectangle (13.9,6.5);
+    \node[font=\scriptsize\bfseries,text=cGray,anchor=north west] at (1.05,6.48) {\faStore\ Hệ thống bán quần áo thời trang};
+    \node[anchor=north east,inner sep=2pt] at (13.85,6.46) {\nguon{Rút gọn từ Hình 2.1 (biểu đồ đầy đủ trong quyển)}};
+    % ================= PHÍA KHÁCH =================
+    \nhom{cBlue}{(1.15,5.95)}{(7.15,4.43)}{Khách vãng lai}
+    \node[u=cBlue] at (2.73,5.31) {Đăng ký tài khoản};
+    \node[a] at (5.63,5.31) {\faSearch\ Tìm kiếm sản phẩm};
+    \node[u=cBlue] at (2.73,4.79) {Xem chi tiết sản phẩm};
+    \nhom{cBlue}{(1.15,4.28)}{(7.15,0.68)}{Khách hàng}
+    \node[u=cBlue] at (2.73,3.64) {Quản lý giỏ hàng};
+    \node[u=cBlue] at (2.73,3.12) {Đặt hàng};
+    \node[u=cBlue] at (2.73,2.60) {Thanh toán online};
+    \node[u=cBlue] at (2.73,2.08) {Quản lý ví};
+    \node[u=cBlue] at (2.73,1.56) {Quản lý đơn hàng};
+    \node[u=cBlue] at (2.73,1.04) {Trả hàng};
+    \node[a] at (5.63,3.64) {\faMagic\ Thử đồ ảo};
+    \node[a] at (5.63,3.12) {\faThumbsUp\ Xem gợi ý sản phẩm};
+    \node[a] at (5.63,2.60) {\faRobot\ Chatbot};
+    \node[u=cBlue] at (5.63,2.08) {Đánh giá sản phẩm};
+    \node[u=cBlue] at (5.63,1.56) {Quản lý tài khoản};
+    % ================= PHÍA CỬA HÀNG =================
+    \nhom{cRed}{(7.3,5.95)}{(13.7,4.90)}{Quản trị viên}
+    \node[u=cRed] at (8.97,5.31) {Quản lý nhân viên};
+    \node[u=cRed] at (12.03,5.31) {Xem thống kê};
+    \nhom{cOrange}{(7.3,4.70)}{(13.7,2.59)}{Nhân viên sản phẩm}
+    \node[u=cOrange] at (8.97,4.06) {Quản lý sản phẩm};
+    \node[u=cOrange] at (8.97,3.54) {Quản lý danh mục};
+    \node[u=cOrange] at (8.97,3.02) {Quản lý khách hàng};
+    \node[u=cOrange] at (12.03,4.06) {Quản lý thương hiệu};
+    \node[u=cOrange] at (12.03,3.54) {Quản lý mã giảm giá};
+    \node[u=cPurple] at (12.03,3.02) {Quản lý yêu cầu trả hàng};
+    \nhom{cTeal}{(7.3,2.39)}{(13.7,0.68)}{Nhân viên kho}
+    \node[u=cTeal] at (8.97,1.75) {Quản lý tồn kho};
+    \node[u=cTeal] at (12.03,1.75) {Quản lý đơn đặt hàng};
+    \node[u=cPurple] at (8.97,1.23) {Quản lý yêu cầu trả hàng};
+    % ---- đăng nhập ----
+    \node[u=cGray] (dn) at (7.25,0.34) {Đăng nhập};
+    \node[font=\tiny\itshape,text=cGray,anchor=west] at ([xshift=4pt]dn.east) {dùng chung cho khách hàng và nhân viên};
+    % ---- tác nhân ----
+    \nguoi{kvl}{(0.4,5.35)}{Khách\\vãng lai}{cBlue}
+    \nguoi{kh}{(0.4,2.75)}{Khách\\hàng}{cBlue}
+    \nguoi{qtv}{(14.55,5.6)}{Quản trị\\viên}{cRed}
+    \nguoi{nvsp}{(14.55,3.65)}{Nhân viên\\sản phẩm}{cOrange}
+    \nguoi{nvk}{(14.55,1.6)}{Nhân viên\\kho}{cTeal}
+    % ---- mỗi tác nhân nối tới nhóm use case của mình ----
+    \draw[asc,line width=0.6pt] (kvl.east) -- (1.15,5.35);
+    \draw[asc,line width=0.6pt] (kh.east)  -- (1.15,2.75);
+    \draw[asc,line width=0.6pt] (qtv.west) -- (13.7,5.6);
+    \draw[asc,line width=0.6pt] (nvsp.west) -- (13.7,3.65);
+    \draw[asc,line width=0.6pt] (nvk.west) -- (13.7,1.6);
+    % ---- kế thừa ----
+    \draw[gen] (kh.north) -- (kvl-l.south);
+    \draw[gen] (qtv-l.south) -- (nvsp.north);
+    \draw[gen] (qtv.east) -- (15.35,5.6) |- (nvk.east);
+  \end{tikzpicture}
+\end{frame}
+
+
+
+% (8) Kiến trúc tổng thể
+\section[Kiến trúc]{Kiến trúc tổng thể hệ thống}
+% Trang 6: Kiến trúc tổng thể (vẽ lại bằng TikZ, theo mục 1.4.3, 4.1, 4.2 của quyển)
+\begin{frame}{Kiến trúc tổng thể hệ thống}
+  \note{Câu mở: "Kiến trúc chia thành bốn tầng, đi từ trên xuống."
+  Nói theo đường đi của một yêu cầu: trình duyệt chỉ giữ cookie phiên, BFF giữ token và gắn vào yêu cầu, cổng API kiểm tra token rồi chuyển tới dịch vụ.
+  Gắn với yêu cầu phi chức năng ở trang 8: khối AI nằm riêng bên phải, chỉ gọi qua cổng API có giới hạn thời gian chờ, nên AI lỗi thì khách vẫn mua được (sẵn sàng). Mỗi dịch vụ một cơ sở dữ liệu, trao đổi qua RabbitMQ, đặt hàng điều phối bằng Saga ở order (nhất quán). Keycloak và BFF lo đăng nhập, trình duyệt không giữ token (bảo mật).
+  Chi tiết nói miệng: BFF giữ token, trình duyệt chỉ có cookie phiên; Keycloak lo đăng nhập, OTP; cổng API kiểm tra token, định tuyến, giới hạn thời gian chờ 5--60 s cho AI; RabbitMQ chuyển sự kiện sản phẩm sang search để đồng bộ chỉ mục; Redis giữ phiên, lịch sử chatbot, bộ nhớ đệm; MinIO lưu ảnh. Ba dịch vụ AI chạy trên máy GPU 8 GB, ngoài Docker Compose.
+  Câu nối: "Dữ liệu của từng dịch vụ được thiết kế như sau."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      k/.style={draw=black!35,fill=white,rounded corners=3pt,align=center,inner sep=3pt,font=\footnotesize,minimum height=0.66cm},
+      sv/.style={draw=cOrange!70!black,fill=white,rounded corners=3pt,align=center,inner sep=2pt,
+                 font=\footnotesize\bfseries,minimum width=1.7cm,text width=1.66cm,minimum height=1.0cm},
+      av/.style={draw=cGreen!70!black,fill=white,rounded corners=3pt,align=center,inner sep=2pt,
+                 font=\footnotesize\bfseries,minimum width=1.5cm,text width=1.48cm,minimum height=1.0cm},
+      chip/.style={draw=black!25,fill=white,rounded corners=2pt,font=\scriptsize,inner sep=2.5pt,minimum height=0.48cm,anchor=west}]
+    % ---- tầng giao diện ----
+    \node[k,fill=cBlue!8,draw=cBlue!60!black,minimum width=3.2cm] (web) at (2.0,6.0) {\textbf{Website bán hàng}\ \ \tlogo{react}\,\tlogo{vite}};
+    \node[k,fill=cBlue!8,draw=cBlue!60!black,minimum width=3.2cm] (adm) at (8.0,6.0) {\textbf{Trang quản trị}\ \ \tlogo{nextdotjs}};
+    % ---- BFF + Keycloak ----
+    \node[k,fill=cTeal!8,draw=cTeal!60!black,minimum width=2.7cm] (bff1) at (2.0,4.95) {\tlogo{spring}\ \textbf{BFF website}};
+    \node[k,fill=cTeal!8,draw=cTeal!60!black,minimum width=2.7cm] (bff2) at (8.0,4.95) {\tlogo{spring}\ \textbf{BFF quản trị}};
+    \node[k,fill=cPurple!7,draw=cPurple!60!black,minimum width=1.9cm] (kc) at (5.0,4.95) {\tlogo{keycloak}\ \textbf{Keycloak}};
+    % ---- dịch vụ bên ngoài ----
+    \node[draw=cGray!60,fill=black!3,rounded corners=3pt,minimum width=4.9cm,minimum height=1.75cm,anchor=north west] (ng) at (10.0,6.38) {};
+    \node[anchor=north west,font=\scriptsize\bfseries,text=cGray,inner sep=0pt] at (10.15,6.25) {Dịch vụ bên ngoài};
+    \node[chip,minimum width=2.25cm] at (10.15,5.6)  {\faQrcode\ payOS};
+    \node[chip,minimum width=2.25cm] at (12.55,5.6)  {\faTruck\ GHN};
+    \node[chip,minimum width=2.25cm] at (10.15,5.0)  {\faRobot\ OpenAI};
+    \node[chip,minimum width=2.25cm] at (12.55,5.0)  {\tlogo[0.3cm]{googlegemini}\ Gemini};
+    % ---- cổng API ----
+    \node[k,fill=cRed!7,draw=cRed!60!black,minimum width=14.6cm] (gw) at (7.6,3.9) {\tlogo{springboot}\ \textbf{API Gateway}\ \ {\scriptsize\color{black!70}Spring Cloud Gateway}};
+    % ---- dịch vụ nghiệp vụ ----
+    \foreach \x/\ten/\nm in {1.25/identity/s1, 3.1/catalog/s2, 4.95/order/s3, 6.8/payment/s4, 8.65/notification/s5}
+      \node[sv] (\nm) at (\x,2.6) {\ten\\[3pt]\tlogo[0.3cm]{postgresql}};
+    \draw[cOrange!80!black,line width=1.6pt] (0.4,1.55) -- (9.55,1.55);
+    \foreach \nm in {s1,s2,s3,s4,s5} \draw[cOrange!70!black,line width=0.5pt] (\nm.south) -- (\nm.south|-0,1.55);
+    \node[fill=white,inner sep=2pt,font=\scriptsize\bfseries,text=cOrange!85!black] at (4.95,1.55) {\tlogo[0.3cm]{rabbitmq}\ RabbitMQ};
+    \draw[khung=cOrange] (0.25,1.25) rectangle (9.65,3.3);
+    \node[anchor=north west,font=\scriptsize\bfseries,text=cOrange!80!black,inner sep=0pt] at (0.3,1.1)
+      {5 dịch vụ nghiệp vụ\ \ \tlogo[0.3cm]{openjdk}\,\tlogo[0.3cm]{springboot}\,\tlogo[0.3cm]{docker}};
+    % ---- dịch vụ AI ----
+    \foreach \x/\ten/\mota/\nm in {10.72/tryon/{DeCo-VTON}/a1, 12.4/search/{SigLIP2}/a2, 14.08/chatbot/{gpt-4.1-mini}/a3}
+      \node[av] (\nm) at (\x,2.6) {\ten\\[1pt]{\mo\mbox{\mota}}};
+    \draw[khung=cGreen] (9.85,1.25) rectangle (14.95,3.3);
+    \node[anchor=north west,font=\scriptsize\bfseries,text=cGreen!70!black,inner sep=0pt] at (9.9,1.1)
+      {3 dịch vụ AI\ \ \tlogo[0.3cm]{python}\,\tlogo[0.3cm]{fastapi}\ \ \tlogo[0.3cm]{nvidia}\ GPU 8 GB};
+    \draw[cOrange!70!black,dashed,-{Stealth[length=1.6mm]},line width=0.6pt] (9.55,1.55) -- (12.4,1.55) -- (a2.south);
+    \node[font=\tiny,text=cOrange!80!black,anchor=south] at (11.1,1.57) {đồng bộ sản phẩm};
+    % ---- mũi tên ----
+    \draw[mui] (web) -- (bff1);
+    \draw[mui] (adm) -- (bff2);
+    \draw[mui] (bff1) -- (bff1|-gw.north);
+    \draw[mui] (bff2) -- (bff2|-gw.north);
+    \draw[mui,cPurple,dashed] (bff1.east) -- (kc.west);
+    \draw[mui,cPurple,dashed] (bff2.west) -- (kc.east);
+    \draw[mui] (gw.south-|s3) -- (4.95,3.3);
+    \draw[mui] (gw.south-|a2) -- (12.4,3.3);
+    % ---- hạ tầng dùng chung ----
+    \node[chip] (pg) at (0.25,0.3)  {\tlogo[0.3cm]{postgresql}\ PostgreSQL: mỗi dịch vụ một CSDL};
+    \node[chip] (rd) at ([xshift=0.25cm]pg.east)   {\tlogo[0.3cm]{redis}\ Redis: phiên, lịch sử chatbot, bộ nhớ đệm};
+    \node[chip] at ([xshift=0.25cm]rd.east)  {\tlogo[0.3cm]{minio}\ MinIO: lưu ảnh};
+  \end{tikzpicture}
+\end{frame}
+
+
+
+% (9) Thiết kế chi tiết hệ thống: cơ sở dữ liệu
+\section[Thiết kế CSDL]{Thiết kế chi tiết hệ thống}
+\begin{frame}{Thiết kế chi tiết hệ thống: cơ sở dữ liệu}
+  \note{Câu mở: "Mỗi dịch vụ có một cơ sở dữ liệu riêng, chỉ dịch vụ đó được đọc, ghi."
+  Đi từ trái sang phải: catalog giữ sản phẩm và tồn kho; order giữ giỏ hàng, đơn, vận đơn, trả hàng, mã giảm giá; payment giữ thanh toán và ví; identity giữ tài khoản.
+  Nhấn các mũi tên nét đứt: giữa hai dịch vụ không có khóa ngoại, bảng chỉ lưu mã tham chiếu; dữ liệu của dịch vụ khác lấy qua API hoặc RabbitMQ. ai\_database là bản sao sản phẩm và vector ảnh của dịch vụ tìm kiếm. Vì không có giao dịch chung giữa các cơ sở dữ liệu, luồng đặt hàng phải dùng Saga để giữ đơn, kho, tiền khớp nhau.
+  Nếu hội đồng hỏi chi tiết các bảng: xem Hình 2.22 và mục 2.3.2 trong quyển.
+  Câu nối: "Thiết kế này được triển khai và chạy như sau."}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[csdl2=cOrange] (c) at (0,0) {\parbox[t][3.45cm][t]{2.7cm}{\raggedright%
+      tblProduct\\ tblProductVariant\\ tblProductImage\\ tblCategory, tblBrand\\ tblSizeChart\\ tblInventory\\ tblInventoryLedger\\ tblReview\\ {\color{cGray}+ 8 bảng: màu, size, thuộc tính, dòng bảng size, sản phẩm -- danh mục, ảnh đánh giá}}};
+    \node[csdl2=cRed] (o) at (3.9,0) {\parbox[t][3.45cm][t]{2.7cm}{\raggedright%
+      tblCart, tblCartItem\\ tblOrder\\ tblOrderItem\\ tblOrderStatusHistory\\ tblOutboundShipment\\ tblReturnRequest\\ tblReturnItem\\ tblReturnShipment\\ tblPromotion, tblCouponUsage}};
+    \node[csdl2=cGreen] (p) at (7.8,0) {\parbox[t][3.45cm][t]{2.7cm}{\raggedright%
+      tblPayment\\ tblPaymentRefund\\ tblWalletAccount\\ tblWalletLedgerEntry}};
+    \node[csdl2=cBlue] (i) at (11.7,0) {\parbox[t][3.45cm][t]{2.7cm}{\raggedright%
+      tblUser\\ tblUserAddress}};
+    \node[tde=cOrange] at (c.north) {\faDatabase\ catalog \mdseries(17 bảng)};
+    \node[tde=cRed]    at (o.north) {\faDatabase\ order \mdseries(11 bảng)};
+    \node[tde=cGreen]  at (p.north) {\faDatabase\ payment \mdseries(4 bảng)};
+    \node[tde=cBlue]   at (i.north) {\faDatabase\ identity \mdseries(2 bảng)};
+    % mã tham chiếu chéo giữa các dịch vụ
+    \draw[thamchieu] ([yshift=-1.45cm]o.west) -- node[above,font=\tiny,text=black!70,align=center]{mã biến\\thể} ([yshift=-1.45cm]c.east);
+    \draw[thamchieu] ([yshift=-1.45cm]p.west) -- node[above,font=\tiny,text=black!70,align=center]{mã đơn\\hàng} ([yshift=-1.45cm]o.east);
+    \draw[thamchieu] ([yshift=-1.45cm]p.east) -- node[above,font=\tiny,text=black!70,align=center]{mã khách\\hàng} ([yshift=-1.45cm]i.west);
+    \draw[thamchieu] (o.south) -- ++(0,-0.35) -| node[pos=0.25,below,font=\tiny,text=black!70]{mã khách hàng} (i.south);
+  \end{tikzpicture}\\[4pt]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item \tikz[baseline=-0.6ex]\draw[thamchieu] (0,0) -- (0.6,0);\ \textbf{Mã tham chiếu}: bên gốc mũi tên lưu mã của dữ liệu bên đầu mũi tên
+        \item \textbf{Không có khóa ngoại giữa hai dịch vụ}; dữ liệu của dịch vụ khác lấy qua API hoặc RabbitMQ
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Ngoài bốn CSDL trên: notification, Keycloak, \texttt{ai\_database} (bản sao sản phẩm, vector ảnh)
+        \item Tổng cộng \textbf{7 CSDL PostgreSQL}, mỗi CSDL một container
+      \end{itemize}
+      \nguon{Mục 2.3.2, 4.2.1 của đồ án; Hình 2.22}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% (10) Công nghệ và quá trình triển khai
+\section[Triển khai]{Công nghệ và quá trình triển khai}
+\begin{frame}{Công nghệ và quá trình triển khai}
+  \note{Chi tiết nói miệng cho bảng: Vite cho website, Next.js cho trang quản trị; Spring Cloud Gateway làm cổng API và 2 BFF; PostgreSQL 16 gồm 7 CSDL; payOS thanh toán QR, GHN vận chuyển; Docker Compose chạy 19 container.
+  Câu mở: "Bảng bên trái là các công nghệ chính, chia theo thành phần của hệ thống."
+  Chi tiết lý do: sản phẩm, đơn hàng, thanh toán là các miền tách bạch; token nằm ở máy chủ BFF; AI viết bằng Python, FastAPI, có độ trễ cao; Docker Compose chạy giống nhau trên máy phát triển và máy chủ.
+  Không đọc hết bảng. Đi thẳng sang khối lý do lựa chọn: mỗi lựa chọn trả lời một yêu cầu đã nêu ở trang 8.
+  Vi dịch vụ vì nghiệp vụ chia thành các miền tách bạch. RabbitMQ và Saga vì mỗi dịch vụ một cơ sở dữ liệu nên không có giao dịch chung. Keycloak và BFF để không tự viết phần xác thực và không để token trong trình duyệt. AI tách riêng vì cần GPU và có độ trễ cao.
+  Phần triển khai: chạy trên máy local; giải thích vì sao payOS dùng tra cứu 30 giây một lần thay cho webhook.
+  Câu chuyển phần: "Bên trong khối AI trên sơ đồ kiến trúc là bốn tính năng. Em xin mời bạn Hải trình bày phương pháp và kết quả của phần AI."}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \scriptsize
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.4cm} >{\bfseries}l >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        & Thành phần & \textbf{Công nghệ}\\
+        \midrule
+        \icon[cBlue]{\faReact}            & Giao diện   & React, TypeScript, Vite; Next.js\\
+        \icon[cOrange]{\faJava}           & Backend     & Java 21, Spring Boot 3.5; Spring Cloud Gateway; OpenFeign, Resilience4j\\
+        \icon[cRed]{\faIcon{exchange-alt}} & Giao tiếp  & RabbitMQ; Saga, Transactional Outbox, Idempotent Consumer\\
+        \icon[cPurple]{\faIcon{shield-alt}} & Bảo mật   & Keycloak, OAuth 2.0, JWT, BFF, OTP\\
+        \icon[cTeal]{\faDatabase}         & Dữ liệu     & PostgreSQL 16, Flyway, Redis, MinIO, pgvector\\
+        \icon[cGreen]{\faPython}          & AI          & Python, FastAPI, PyTorch; OpenAI API, dự phòng Gemini\\
+        \icon[cGray]{\faPlug}             & Bên ngoài & payOS, GHN\\
+        \icon[cBlue]{\faDocker}           & Hạ tầng     & Docker Compose\\
+        \icon[cRed]{\faIcon{vial}}        & Kiểm thử & JUnit, Testcontainers\\
+        \bottomrule
+      \end{tabularx}\\[2pt]
+      \nguon{Mục 4.1, Bảng 4.1, 4.3 của đồ án}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\small\bfseries\color{cRed!85!black}\faBalanceScale\ Lý do lựa chọn chính}
+      \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+        \item \textbf{Vi dịch vụ}: các miền nghiệp vụ tách bạch, dữ liệu riêng
+        \item \textbf{RabbitMQ, Saga}: không có giao dịch chung giữa các CSDL
+        \item \textbf{Keycloak, BFF}: không tự viết xác thực, trình duyệt không giữ token
+        \item \textbf{AI tách riêng}: cần GPU, không làm chậm luồng mua hàng
+        \item \textbf{Docker Compose}: một lệnh dựng toàn bộ phần nghiệp vụ
+      \end{itemize}
+      \vspace{3pt}
+      {\small\bfseries\color{cRed!85!black}\faListOl\ Quá trình triển khai (local)}
+      \begin{enumerate}\scriptsize\setlength{\itemsep}{0pt}
+        \item Tạo \texttt{.env}; Maven đóng gói \texttt{.jar}
+        \item \texttt{docker compose up}; Flyway tạo bảng, nạp dữ liệu mẫu
+        \item Chạy website (:8083) và trang quản trị (:8084)
+        \item Nạp vector; chạy search, tryon, chatbot trên máy có GPU
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================== PHẦN 2: NGUYỄN XUÂN HẢI =====================
+
+% (11-12) Phương pháp tiếp cận và giải pháp cho các tính năng AI
+\section[Phương pháp]{Phương pháp tiếp cận và giải pháp đề xuất}
+\begin{frame}{Phương pháp tiếp cận và giải pháp (1/2): thử đồ ảo}
+  \note{Câu mở: "Em xin trình bày phần AI: phương pháp của bốn tính năng, sau đó là kết quả và đánh giá. Đầu tiên là thử đồ ảo."
+  Quy trình năm bước ở trên. Biểu đồ trái: nhóm chọn DeCo-VTON sau khi chấm mù bốn mô hình trên 150 ảnh đời thường; đây là tập dùng để chọn mô hình.
+  Biểu đồ giữa: 5.919 cặp ảnh tự thu thập từ cửa hàng châu Á. Khối phải: tinh chỉnh, trộn dữ liệu DressCode và trộn trọng số để mô hình không quên kiến thức cũ.
+  Câu nối: "Ba tính năng còn lại theo cùng một hướng: AI chỉ làm phần nó làm tốt, dữ liệu thật lấy từ hệ thống."}
+
+  \centering
+  \begin{tikzpicture}[node distance=0.33cm, st/.append style={font=\scriptsize,text width=2.4cm,minimum height=1.2cm}]
+    \node[st=cRed] (t1) at (0,0) {\textbf{1. Chuẩn hóa}\\ cắt ảnh người về tỉ lệ 3:4};
+    \node[st=cRed,right=of t1] (t2) {\textbf{2. Kiểm tra}\\ chỉ nhận ảnh có đúng một người};
+    \node[st=cRed,right=of t2] (t3) {\textbf{3. Mặt nạ}\\ xác định vùng cần thay đồ};
+    \node[st=cRed,right=of t3] (t4) {\textbf{4. Sinh ảnh}\\ DeCo-FT, 10 bước khử nhiễu};
+    \node[st=cRed,right=of t4] (t5) {\textbf{5. Dán lại}\\ giữ nguyên mặt, tay, nền};
+    \foreach \a/\b in {t1/t2,t2/t3,t3/t4,t4/t5} \draw[arr] (\a) -- (\b);
+    \node[hd=cRed,anchor=south west,font=\footnotesize\bfseries] at ([yshift=3pt]t1.north west) {\faMagic\ Quy trình thử đồ ảo (512$\times$384)};
+  \end{tikzpicture}\\[8pt]
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.33\textwidth}
+      \centering\scriptsize\textbf{Chọn mô hình: \% dùng được (150 ảnh)}\\[3pt]
+      \begin{tikzpicture}
+        \begin{axis}[xbar, width=4.8cm, height=3.4cm, xmin=0, xmax=100,
+            symbolic y coords={Mobile-VTON,CatVTON,FastFit,DeCo-VTON}, ytick=data,
+            bar width=7pt, nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+            nodes near coords align={horizontal},
+            axis x line*=bottom, axis y line*=left, enlarge y limits=0.2,
+            every node near coord/.append style={font=\scriptsize},
+            tick label style={font=\scriptsize}]
+          \addplot[fill=cRed!70,draw=cRed] coordinates {(12,Mobile-VTON) (19,CatVTON) (43,FastFit) (72,DeCo-VTON)};
+        \end{axis}
+      \end{tikzpicture}\\
+      \raggedright\scriptsize Chọn \textbf{DeCo-VTON}. Mobile-VTON chỉ chấm trên áo; IDM-VTON cần $\approx$ 16,4 GB nên loại.
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering\scriptsize\textbf{Tự thu thập 5.919 cặp ảnh}\\[3pt]
+      \begin{tikzpicture}
+        \begin{axis}[xbar, width=4.5cm, height=3.4cm, xmin=0, xmax=2500,
+            symbolic y coords={Nữ -- đầm,{Nữ -- quần, váy},Nữ -- áo,Nam -- quần,Nam -- áo}, ytick=data,
+            xtick={0,1000,2000},
+            bar width=7pt, nodes near coords, nodes near coords align={horizontal},
+            axis x line*=bottom, axis y line*=left, enlarge y limits=0.15,
+            every node near coord/.append style={font=\scriptsize}, tick label style={font=\scriptsize}]
+          \addplot[fill=cBlue!60,draw=cBlue] coordinates {(662,Nữ -- đầm) (1644,{Nữ -- quần, váy}) (1194,Nữ -- áo) (866,Nam -- quần) (1553,Nam -- áo)};
+        \end{axis}
+      \end{tikzpicture}\\
+      \raggedright\scriptsize Từ các cửa hàng thời trang châu Á; giữ riêng 137 sản phẩm để đánh giá cuối.
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Tinh chỉnh DeCo-VTON}
+        \scriptsize
+        \begin{itemize}
+          \item Toàn bộ UNet, 2.000 bước, batch 32
+          \item Trộn thêm \textbf{2.000 cặp DressCode} để bớt quên kiến thức cũ
+          \item Trộn trọng số với mô hình gốc (WiSE-FT, $\alpha$ = 0,7) $\to$ \textbf{DeCo-FT}
+          \item Chạy trong 8 GB VRAM ($\approx$ 4,2 GB)
+        \end{itemize}
+      \end{block}
+      \nguon{Mục 3.2; Bảng 3.2, 3.3}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phương pháp tiếp cận và giải pháp (2/2): tìm kiếm, gợi ý, chatbot}
+  \note{Tìm kiếm: tinh chỉnh LoRA trên dữ liệu song ngữ, 30--60 phút trên GPU 8 GB; chỉ tinh chỉnh bộ mã hóa chữ, nên vector ảnh của sản phẩm tính một lần là dùng được.
+  Gợi ý dùng lại chính các vector đó, lọc theo nhóm và giới tính. Khi chatbot bị ẩn, việc mua hàng không bị ảnh hưởng. Chatbot: mô hình chỉ chọn công cụ và viết câu trả lời, máy chủ kiểm tra từng mã sản phẩm trước khi hiển thị.
+  Câu nối: "Kết quả đo được của ba tính năng như sau."}
+
+  \centering
+  \begin{tikzpicture}[node distance=0.33cm, st/.append style={font=\scriptsize,text width=2.4cm,minimum height=1.45cm},
+      ghichu/.style={font=\scriptsize,text width=14.3cm,align=left,anchor=north west,inner sep=0pt}]
+    % Tìm kiếm
+    \node[st=cBlue] (s0) at (0,0) {\textbf{Chuẩn bị trước}\\ 6.437 ảnh của 6.020 sản phẩm $\to$ vector};
+    \node[st=cBlue,right=of s0] (s1) {\textbf{1. Truy vấn}\\ câu tiếng Việt, tiếng Anh hoặc ảnh};
+    \node[st=cBlue,right=of s1] (s2) {\textbf{2. Mã hóa}\\ chữ: bản tinh chỉnh; ảnh: bản gốc};
+    \node[st=cBlue,right=of s2] (s3) {\textbf{3. So khớp}\\ cosine và bộ lọc trong pgvector};
+    \node[st=cBlue,right=of s3] (s4) {\textbf{4. Xếp hạng}\\ khớp tên trước, rồi đến điểm AI};
+    \draw[darr] (s0) -- (s1);
+    \foreach \a/\b in {s1/s2,s2/s3,s3/s4} \draw[arr] (\a) -- (\b);
+    \node[hd=cBlue,anchor=south west,font=\footnotesize\bfseries] at ([yshift=3pt]s0.north west) {\faSearch\ Tìm kiếm và gợi ý (SigLIP2 so400m, $\approx$ 2,4 GB VRAM)};
+    \node[ghichu] at ([yshift=-5pt]s0.south west) {LoRA (r = 16), chỉ tinh chỉnh bộ mã hóa văn bản; \textbf{gợi ý} dùng lại vector ảnh.};
+    % Chatbot
+    \node[st=cPurple] (c1) at (0,-3.35) {\textbf{1. Ngữ cảnh}\\ 6 lượt gần nhất, sản phẩm đang xem};
+    \node[st=cPurple,right=of c1] (c2) {\textbf{2. Gọi công cụ}\\ 6 công cụ chỉ đọc, tối đa 3 vòng};
+    \node[st=cPurple,right=of c2] (c3) {\textbf{3. Trả lời}\\ JSON: câu trả lời, mã sản phẩm};
+    \node[st=cPurple,right=of c3] (c4) {\textbf{4. Kiểm tra mã}\\ chỉ giữ mã do công cụ trả về};
+    \node[st=cPurple,right=of c4] (c5) {\textbf{Redis}\\ lưu phiên, tự xóa sau 2 giờ};
+    \foreach \a/\b in {c1/c2,c2/c3,c3/c4} \draw[arr] (\a) -- (\b);
+    \draw[darr] (c4) -- (c5);
+    \node[hd=cPurple,anchor=south west,font=\footnotesize\bfseries] at ([yshift=3pt]c1.north west) {\faRobot\ Chatbot (gpt-4.1-mini, dự phòng Gemini Flash-Lite)};
+    \node[ghichu] at ([yshift=-5pt]c1.south west) {Máy chủ kiểm tra từng mã nên \textbf{không hiện sản phẩm bịa}; cả hai mô hình lỗi thì website ẩn chatbot.};
+  \end{tikzpicture}\\[6pt]
+  \raggedright\nguon{Mục 3.3--3.5 của đồ án}
+\end{frame}
+
+% (12) Kết quả thực nghiệm và minh họa (video demo trình chiếu riêng)
+\section[Kết quả]{Kết quả thực nghiệm và minh họa}
+\begin{frame}{Kết quả thực nghiệm và minh họa (1/2): số liệu}
+  \note{Ba biểu đồ ứng với ba tính năng.
+  Số phụ: 14 mẫu khác kết quả là 10 nghiêng về DeCo-FT, 4 về mô hình gốc; Success@1 đo trên 121 truy vấn gán nhãn; tìm bằng ảnh lọc đúng loại đồ đạt R@10 71,9\%; chatbot B1 đạt 65/70, B2 (RAG không công cụ) 58/70.
+  Lưu ý khi nói: 63\% ở đây đo trên 142 mẫu giữ riêng, khác 72\% ở trang trước là tập 150 ảnh dùng để chọn mô hình.
+  Câu nối: "Một vài ví dụ cụ thể."}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering\scriptsize\textbf{\color{cRed}Thử đồ: chấm mù 142 mẫu giữ riêng}\\[4pt]
+      \begin{tikzpicture}
+        \begin{axis}[ybar, area legend, width=5.3cm, height=4.9cm, ymin=0, ymax=100,
+            symbolic x coords={Tất cả,Áo,{Quần, váy},Đầm}, xtick=data,
+            bar width=8pt, nodes near coords={\pgfmathprintnumber\pgfplotspointmeta},
+            every node near coord/.append style={font=\tiny},
+            ylabel={\% dùng được}, legend style={font=\scriptsize,at={(0.5,1.02)},anchor=south,legend columns=2,draw=none},
+            axis x line*=bottom, axis y line*=left, enlarge x limits=0.18,
+            tick label style={font=\scriptsize}, x tick label style={font=\tiny}, label style={font=\scriptsize}]
+          \addplot[fill=cGray!50,draw=cGray] coordinates {(Tất cả,63) (Áo,69) ({Quần, váy},65) (Đầm,52)};
+          \addplot[fill=cRed!70,draw=cRed]   coordinates {(Tất cả,68) (Áo,79) ({Quần, váy},67) (Đầm,52)};
+          \legend{Gốc,DeCo-FT}
+        \end{axis}
+      \end{tikzpicture}\\[2pt]
+      \raggedright\scriptsize Áo tăng rõ nhất; 10/14 mẫu khác kết quả nghiêng về DeCo-FT.
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering\scriptsize\textbf{\color{cBlue}Tìm kiếm: 2.476 sản phẩm}\\[4pt]
+      \begin{tikzpicture}
+        \begin{axis}[ybar, area legend, width=5.3cm, height=4.9cm, ymin=0, ymax=65,
+            xtick={1,2,3}, xticklabels={Câu ngắn,{Câu ngắn,\\ảnh phẳng},Câu dài}, x tick label style={align=center},
+            bar width=10pt, nodes near coords={\pgfmathprintnumber[fixed,precision=1,fixed zerofill]\pgfplotspointmeta},
+            every node near coord/.append style={font=\tiny},
+            ylabel={R@10 (\%)}, legend style={font=\scriptsize,at={(0.5,1.02)},anchor=south,legend columns=2,draw=none},
+            axis x line*=bottom, axis y line*=left, enlarge x limits=0.25,
+            tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+          \addplot[fill=cGray!50,draw=cGray] coordinates {(1,38.0) (2,22.7) (3,33.5)};
+          \addplot[fill=cBlue!70,draw=cBlue] coordinates {(1,49.9) (2,37.5) (3,53.7)};
+          \legend{Gốc,Tinh chỉnh}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering\scriptsize\textbf{\color{cPurple}Chatbot: \% kịch bản đạt yêu cầu}\\[16pt]
+      \begin{tikzpicture}
+        \begin{axis}[ybar, width=5.3cm, height=4.9cm, ymin=0, ymax=110, ytick={0,20,...,100},
+            xtick={1,2,3}, xticklabels={{Hệ\\thống},{B1: ứng\\viên sẵn},{B2:\\RAG}}, x tick label style={align=center},
+            bar width=16pt, bar shift=0pt,
+            nodes near coords={\pgfmathprintnumber[fixed,precision=1]\pgfplotspointmeta},
+            every node near coord/.append style={font=\scriptsize},
+            axis x line*=bottom, axis y line*=left, enlarge x limits=0.25,
+            tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+          \addplot[fill=cPurple!75,draw=cPurple] coordinates {(1,97.1)};
+          \addplot[fill=cGray!60,draw=cGray]     coordinates {(2,92.9)};
+          \addplot[fill=cOrange!60,draw=cOrange] coordinates {(3,82.9)};
+        \end{axis}
+      \end{tikzpicture}\\[2pt]
+      \raggedright\scriptsize Đạt 68/70 kịch bản.
+    \end{column}
+  \end{columns}
+  \vspace{4pt}
+  \nguon{Bảng 3.5, 3.8, 3.12 của đồ án}
+\end{frame}
+
+\begin{frame}{Kết quả thực nghiệm và minh họa (2/2): ví dụ}
+  \note{Một ví dụ mô hình tinh chỉnh làm tốt hơn, một ví dụ cả hai đều hỏng vì tư thế khó.
+  Câu nối: "Nhìn lại các kết quả này, nhóm đánh giá như sau."}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \centering
+      \begin{tikzpicture}[im/.style={inner sep=0pt,anchor=north west},
+          h/.style={font=\scriptsize\bfseries,anchor=south}, kq/.style={font=\scriptsize,anchor=north west,inner sep=0pt}]
+        \foreach \tdrow/\y in {tot/0,hong/-2.95}
+          \foreach \tdcol/\x in {nguoi/0,do/1.95,goc/3.9,decoft/5.85}
+            \node[im] at (\x,\y) {\includegraphics[height=2.45cm]{images/thu-do-\tdrow-\tdcol.png}};
+        \foreach \nhan/\x in {Ảnh người/0.92,Sản phẩm/2.87,Mô hình gốc/4.82,DeCo-FT/6.77} \node[h] at (\x,0.03) {\nhan};
+        \node[kq] at (0,-2.53) {{\co}\ \textbf{Cải thiện}: số người chấm dùng được, gốc 1/3, DeCo-FT 3/3};
+        \node[kq] at (0,-5.48) {{\khong}\ \textbf{Cả hai hỏng} (0/3): tay giơ cao, áo khoác mở};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \centering\scriptsize
+      \textbf{\color{cBlue}Tìm ``ao so mi trang'' (không dấu)}\\[6pt]
+      SigLIP2 gốc\\[2pt]
+      \includegraphics[width=\linewidth]{images/tim-kiem-goc.png}\\[6pt]
+      Tinh chỉnh song ngữ\\[2pt]
+      \includegraphics[width=\linewidth]{images/tim-kiem-tinhchinh.png}\\[4pt]
+      {\color{cGreen}\faSquare}\ đúng ý\quad {\color{cOrange!70!black}\faSquare}\ gần đúng\\[8pt]
+      \raggedright Năm kết quả đầu của mỗi mô hình. Bản tinh chỉnh hiểu cả câu gõ không dấu.\\[4pt]
+      \nguon{Hình 3.4, 3.8 của đồ án}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% (13) Đánh giá và thảo luận
+\section[Đánh giá]{Đánh giá và thảo luận}
+\begin{frame}{Đánh giá và thảo luận}
+  \note{Câu mở: "Nhóm tách rõ phần đã chứng minh được và phần chưa đủ khẳng định."
+  Số phụ: chatbot 68/70 so với B1 65/70; câu hỏi nối tiếp đúng 51/51 sau khi sửa; trên 300 cặp DressCode, SSIM/LPIPS không kém mô hình gốc; kiểm thử website ngày 13/12, đo một lần.
+  Nói rõ: mức tăng của thử đồ (63\% $\to$ 68\%) đo trên ít mẫu nên chưa chắc chắn; vì đầm chỉ đạt 52\% nên website chưa cho thử đầm.
+  Câu nối: "Từ đó, đóng góp và hạn chế của đề tài như sau."}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.35\textwidth}
+      \centering\scriptsize\textbf{Thử đồ: 109 người xem 15 cặp ảnh}\\[4pt]
+      \begin{tikzpicture}
+        \begin{axis}[xbar stacked, width=5.2cm, height=3.8cm, xmin=0, xmax=100,
+            symbolic y coords={{Quần, váy},Áo,Tất cả}, ytick=data, bar width=11pt,
+            nodes near coords={\pgfmathprintnumber\pgfplotspointmeta},
+            every node near coord/.append style={font=\scriptsize},
+            legend style={font=\scriptsize,at={(0.4,1.03)},anchor=south,legend columns=3,draw=none},
+            xlabel={\% lượt chọn}, label style={font=\scriptsize},
+            axis x line*=bottom, axis y line*=left, enlarge y limits=0.25,
+            tick label style={font=\scriptsize}]
+          \addplot[fill=cRed!60,draw=cRed]   coordinates {(39,{Quần, váy}) (41,Áo) (40,Tất cả)};
+          \addplot[fill=cGray!60,draw=cGray] coordinates {(31,{Quần, váy}) (23,Áo) (27,Tất cả)};
+          \addplot[fill=cGray!20,draw=cGray] coordinates {(30,{Quần, váy}) (36,Áo) (33,Tất cả)};
+          \legend{DeCo-FT,Gốc,Ngang}
+        \end{axis}
+      \end{tikzpicture}\\[4pt]
+      \raggedright\scriptsize Theo cặp ảnh: DeCo-FT \textbf{thắng 10, thua 5}.\\[6pt]
+      \nguon{Bảng 3.4--3.12, 4.5; mục 3.2.8, 3.3.5}
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \begin{exampleblock}{\faCheckCircle\ So với phương án đối chứng}
+        \scriptsize
+        \begin{itemize}
+          \item Tìm kiếm: dịch sang tiếng Anh rồi tìm còn kém hơn (R@10 27,1\% so với 38,0\%)
+          \item Chatbot hơn rõ B2, nhỉnh hơn B1 nhưng chậm hơn khoảng 1,2 s
+          \item Câu hỏi nối tiếp về giá: 24/51 $\to$ \textbf{51/51}
+        \end{itemize}
+      \end{exampleblock}
+      \begin{alertblock}{\faExclamationTriangle\ Những điểm chưa đủ khẳng định}
+        \scriptsize
+        \begin{itemize}
+          \item Thử đồ: 142 mẫu, 15 cặp khảo sát còn ít
+          \item Đầm chỉ 52\% nên chưa hỗ trợ thử đầm
+          \item Tìm bằng ảnh đo trên ảnh cửa hàng; gợi ý chưa có người dùng đánh giá
+        \end{itemize}
+      \end{alertblock}
+      \begin{block}{\faDesktop\ Kiểm thử trên website: 9/9 chức năng đạt}
+        \scriptsize Thử đồ 3,2--3,3 s, chatbot 7,3 s; AI không phản hồi vẫn tìm được theo tên.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% (14)
+\section[Đóng góp, hạn chế]{Đóng góp, hạn chế và hướng phát triển}
+\begin{frame}{Đóng góp chính, hạn chế và hướng phát triển}
+  \note{Đọc theo hàng ngang: mỗi hạn chế có một hướng phát triển tương ứng.
+  Số liệu nhắc lại nếu được hỏi: tìm kiếm R@10 38,0\% $\to$ 49,9\%; chatbot 68/70 kịch bản; mô hình dự phòng của chatbot chưa đánh giá; chưa có khách thật nên chưa đo tỷ lệ trả hàng; triển khai dùng Nginx cho HTTPS, dịch vụ AI chạy container trên máy chủ GPU.
+  Phần hệ thống (Saga, triển khai local, chưa kiểm thử tải) nếu hội đồng hỏi sâu thì bạn Vinh trả lời.}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[draw=cRed!60!black,fill=cRed!5,rounded corners=4pt,anchor=north west,inner sep=0pt,minimum width=4.7cm,minimum height=5.1cm] (b0) at (0.0,0) {};
+    \fill[cRed!85!black,rounded corners=4pt] (0.0,0) rectangle (4.7,-0.62);
+    \fill[cRed!85!black] (0.0,-0.35) rectangle (4.7,-0.62);
+    \node[anchor=west,text=white,font=\small\bfseries,inner sep=0pt] at (0.25,-0.31) {\faStar\ \ Đóng góp chính};
+    \node[anchor=north west,inner sep=0pt] at (0.3,-0.85) {\parbox{4.1000000000000005cm}{\raggedright\scriptsize \makebox[1.1em][l]{\textcolor{cRed!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Hệ thống TMĐT đủ quy trình mua bán: 5 dịch vụ nghiệp vụ, 3 dịch vụ AI}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cRed!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Saga + Outbox + Idempotent Consumer giữ đơn, kho, tiền khớp nhau}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cRed!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Bộ 5.919 cặp ảnh châu Á; DeCo-VTON tinh chỉnh chạy trong 8 GB VRAM}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cRed!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Tự xây bộ đánh giá tìm kiếm tiếng Việt}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cRed!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Chatbot gọi công cụ, không hiện mã sản phẩm sai}\par\vspace{4pt}}};
+    \node[draw=cOrange!60!black,fill=cOrange!5,rounded corners=4pt,anchor=north west,inner sep=0pt,minimum width=4.7cm,minimum height=5.1cm] (b1) at (4.95,0) {};
+    \fill[cOrange!85!black,rounded corners=4pt] (4.95,0) rectangle (9.65,-0.62);
+    \fill[cOrange!85!black] (4.95,-0.35) rectangle (9.65,-0.62);
+    \node[anchor=west,text=white,font=\small\bfseries,inner sep=0pt] at (5.2,-0.31) {\faExclamationTriangle\ \ Hạn chế};
+    \node[anchor=north west,inner sep=0pt] at (5.25,-0.85) {\parbox{4.1000000000000005cm}{\raggedright\scriptsize \makebox[1.1em][l]{\textcolor{cOrange!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Thử đồ kém ở tư thế khó; chưa hỗ trợ đầm, áo dài}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cOrange!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Tìm bằng ảnh chưa tinh chỉnh; chưa có truy vấn thật}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cOrange!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Gợi ý phối đồ hay cùng tông màu}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cOrange!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Chatbot phụ thuộc LLM bên ngoài}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cOrange!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Mới chạy local, chưa kiểm thử tải}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cOrange!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Chưa đo được việc giảm tỷ lệ trả hàng}\par\vspace{4pt}}};
+    \node[draw=cGreen!60!black,fill=cGreen!5,rounded corners=4pt,anchor=north west,inner sep=0pt,minimum width=4.7cm,minimum height=5.1cm] (b2) at (9.9,0) {};
+    \fill[cGreen!85!black,rounded corners=4pt] (9.9,0) rectangle (14.600000000000001,-0.62);
+    \fill[cGreen!85!black] (9.9,-0.35) rectangle (14.600000000000001,-0.62);
+    \node[anchor=west,text=white,font=\small\bfseries,inner sep=0pt] at (10.15,-0.31) {\faRocket\ \ Hướng phát triển};
+    \node[anchor=north west,inner sep=0pt] at (10.200000000000001,-0.85) {\parbox{4.1000000000000005cm}{\raggedright\scriptsize \makebox[1.1em][l]{\textcolor{cGreen!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Thêm ảnh tư thế khó, đầm; tăng độ phân giải}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cGreen!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Dùng truy vấn, lượt bấm thật để tinh chỉnh}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cGreen!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Đưa lịch sử mua hàng vào gợi ý}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cGreen!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Đánh giá mô hình dự phòng của chatbot}\par\vspace{4pt}\makebox[1.1em][l]{\textcolor{cGreen!80!black}{\tiny\faCircle}}\parbox[t]{\dimexpr 4.7cm-0.6cm-1.1em\relax}{\raggedright Triển khai máy chủ: tên miền, HTTPS, webhook, GPU, sao lưu, giám sát}\par\vspace{4pt}}};
+  \end{tikzpicture}\\[4pt]
+  \raggedright\nguon{Phần Kết luận và hướng phát triển của đồ án}
+\end{frame}
+
+% (15)
+\section[Tổng kết]{Tổng kết và cảm ơn}
+\begin{frame}{Tổng kết và cảm ơn}
+  \note{Sau lời cảm ơn, nhóm chuyển sang phần demo. Cảm ơn hội đồng và mời đặt câu hỏi.}
+  \centering
+  \vspace*{\fill}
+  \logoptit{1.6cm}\par\vspace{10pt}
+  {\LARGE\bfseries\color{cRed} Em xin chân thành cảm ơn!\par}
+  \vspace{8pt}
+  {\small Kính mong nhận được câu hỏi và góp ý của các thầy trong Hội đồng\par}
+  \vspace{10pt}
+  {\scriptsize\color{cGray} Nguyễn Xuân Hải -- Trương Quang Vinh \quad\textbullet\quad GVHD: ThS. Nguyễn Quang Huy\par}
+  \vspace*{\fill}
+\end{frame}
+
+\end{document}
