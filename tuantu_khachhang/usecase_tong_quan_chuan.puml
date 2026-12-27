@@ -1,0 +1,85 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Khách vãng lai" as KVL
+actor "Khách hàng" as KH
+actor "Người dùng" as ND
+actor "Nhân viên" as NV
+actor "Quản trị viên" as QTV
+QTV --|> NV
+KH --|> KVL
+KH --|> ND
+NV --|> ND
+
+rectangle "Hệ thống thương mại điện tử thời trang" {
+  usecase "Đăng nhập" as UC_DangNhap
+
+  usecase "Đăng ký tài khoản" as KH1
+  usecase "Quản lý thông tin cá nhân" as KH2
+  usecase "Tìm kiếm sản phẩm" as KH3
+  usecase "Xem chi tiết sản phẩm" as KH4
+  usecase "Nhận gợi ý size" as KH5
+  usecase "Xem gợi ý sản phẩm" as KH6
+  usecase "Trò chuyện với AI Stylist" as KH7
+  usecase "Thử đồ ảo" as KH8
+  usecase "Quản lý danh sách yêu thích" as KH9
+  usecase "Quản lý giỏ hàng" as KH10
+  usecase "Đặt hàng và thanh toán" as KH11
+  usecase "Quản lý ví" as KH12
+  usecase "Quản lý đơn hàng" as KH13
+  usecase "Đánh giá sản phẩm" as KH14
+  usecase "Yêu cầu trả hàng" as KH15
+
+  usecase "Quản lý sản phẩm" as NV1
+  usecase "Quản lý danh mục" as NV2
+  usecase "Quản lý tồn kho" as NV3
+  usecase "Xử lý đơn hàng" as NV4
+  usecase "Xử lý yêu cầu trả hàng" as NV5
+  usecase "Quản lý đánh giá" as NV6
+  usecase "Xem mã giảm giá" as NV7
+  usecase "Xem thông tin khách hàng" as NV8
+
+  usecase "Quản lý mã giảm giá" as QT1
+  usecase "Quản lý người dùng" as QT2
+  usecase "Quản lý nhân viên và phân quyền" as QT3
+  usecase "Duyệt hoàn tiền" as QT4
+  usecase "Điều chỉnh số dư ví" as QT5
+  usecase "Xem thống kê" as QT6
+  usecase "Xem nhật ký thao tác" as QT7
+}
+
+ND --> UC_DangNhap
+KVL --> KH1
+KH --> KH2
+KVL --> KH3
+KVL --> KH4
+KVL --> KH5
+KVL --> KH6
+KH --> KH7
+KH --> KH8
+KH --> KH9
+KH --> KH10
+KH --> KH11
+KH --> KH12
+KH --> KH13
+KH --> KH14
+KH --> KH15
+
+NV --> NV1
+NV --> NV2
+NV --> NV3
+NV --> NV4
+NV --> NV5
+NV --> NV6
+NV --> NV7
+NV --> NV8
+
+QTV --> QT1
+QTV --> QT2
+QTV --> QT3
+QTV --> QT4
+QTV --> QT5
+QTV --> QT6
+QTV --> QT7
+@enduml
